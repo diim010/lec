@@ -1,0 +1,100 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Identity\Filament\Resources\Users\Tables;
+
+use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\RestoreAction;
+use Filament\Actions\RestoreBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Notifications\Notification;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\TrashedFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
+use Modules\Identity\Application\Actions\DeactivateUsers;
+use Modules\Identity\Domain\Models\User;
+
+final class UsersTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['roles.permissions', 'permissions']))
+            ->defaultSort('name')
+            ->columns([
+                TextColumn::make('name')
+                    ->label(__('identity::users.fields.name'))
+                    ->description(fn (User $record): string => $record->email)
+                    ->searchable(['name', 'email'])
+                    ->sortable(),
+                TextColumn::make('roles.name')
+                    ->label(__('identity::users.fields.roles'))
+                    ->badge()
+                    ->color('primary'),
+                IconColumn::make('is_active')
+                    ->label(__('identity::users.fields.is_active'))
+                    ->boolean()
+                    ->alignCenter(),
+                TextColumn::make('last_login_at')
+                    ->label(__('identity::users.fields.last_login_at'))
+                    ->since()
+                    ->dateTimeTooltip()
+                    ->placeholder(__('identity::users.placeholders.never'))
+                    ->sortable(),
+                TextColumn::make('created_at')
+                    ->label(__('identity::users.fields.created_at'))
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                SelectFilter::make('roles')
+                    ->label(__('identity::users.fields.roles'))
+                    ->relationship('roles', 'name')
+                    ->multiple()
+                    ->preload(),
+                TernaryFilter::make('is_active')->label(__('identity::users.fields.is_active')),
+                TrashedFilter::make(),
+            ])
+            ->recordActions([
+                ViewAction::make(),
+                ActionGroup::make([
+                    EditAction::make(),
+                    DeleteAction::make(),
+                    RestoreAction::make(),
+                ]),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    BulkAction::make('deactivate')
+                        ->label(__('identity::users.actions.deactivate'))
+                        ->icon('heroicon-o-no-symbol')
+                        ->color('warning')
+                        ->requiresConfirmation()
+                        ->authorize('deleteAny')
+                        ->authorizeIndividualRecords('update')
+                        ->action(function (Collection $records): void {
+                            /** @var User $actor */
+                            $actor = auth()->user();
+                            $count = DeactivateUsers::make()->handle($actor, $records);
+                            Notification::make()
+                                ->title(__('identity::users.notifications.deactivated', ['count' => $count]))
+                                ->success()
+                                ->send();
+                        })
+                        ->deselectRecordsAfterCompletion(),
+                    RestoreBulkAction::make()->authorizeIndividualRecords('restore'),
+                ]),
+            ]);
+    }
+}

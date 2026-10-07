@@ -1,0 +1,16 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan.modules.php
+
+parameters:
+    level: 6
+    paths:
+        - app
+        - modules
+    excludePaths:
+        - modules/*/tests/*
+    tmpDir: storage/framework/cache/phpstan
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        - identifier: missingType.iterableValue
+        - identifier: trait.unused

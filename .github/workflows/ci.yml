@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: lec_test
+          POSTGRES_USER: lec
+          POSTGRES_PASSWORD: secret
+        ports: ["5434:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lec" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pdo_pgsql, intl, bcmath, zip, gd
+          coverage: pcov
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ hashFiles('composer.lock') }}
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+
+      - name: Code style (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Module boundaries are in sync with module.json
+        run: php artisan module:boundaries && git diff --exit-code deptrac.yaml
+
+      - name: Architecture (deptrac)
+        run: vendor/bin/deptrac analyse --no-progress
+
+      - name: Static analysis (Larastan)
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+      - name: Tests
+        env:
+          PAO_DISABLE: 1
+        run: php artisan test --coverage --min=70
+
+      - name: Dependency audit
+        run: composer audit --no-interaction

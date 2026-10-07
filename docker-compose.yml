@@ -1,0 +1,29 @@
+services:
+  pgsql:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lec
+      POSTGRES_USER: lec
+      POSTGRES_PASSWORD: secret
+    ports: ["${FORWARD_DB_PORT:-5433}:5432"]
+    volumes: [pgsql-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lec"]
+      interval: 5s
+      retries: 10
+  pgsql-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lec_test
+      POSTGRES_USER: lec
+      POSTGRES_PASSWORD: secret
+    ports: ["${FORWARD_TEST_DB_PORT:-5434}:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    ports: ["${FORWARD_REDIS_PORT:-6380}:6379"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["${FORWARD_MAILPIT_PORT:-8026}:8025", "${FORWARD_MAILPIT_SMTP_PORT:-1026}:1025"]
+volumes:
+  pgsql-data:

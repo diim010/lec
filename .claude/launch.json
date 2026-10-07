@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lec",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "php artisan serve --port=${PORT:-8020}"],
+      "port": 8020,
+      "autoPort": true
+    }
+  ]
+}

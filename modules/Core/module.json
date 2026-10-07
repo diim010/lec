@@ -1,0 +1,8 @@
+{
+    "name": "Core",
+    "description": "Shared kernel: module system, Money, domain events, API infrastructure, shared Filament components.",
+    "version": "0.1.0",
+    "core": true,
+    "provider": "Modules\\Core\\Providers\\CoreServiceProvider",
+    "depends_on": []
+}

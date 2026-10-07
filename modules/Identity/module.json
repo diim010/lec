@@ -1,0 +1,8 @@
+{
+    "name": "Identity",
+    "description": "Admin users, roles & permissions, API tokens, audit log.",
+    "version": "0.1.0",
+    "core": true,
+    "provider": "Modules\\Identity\\Providers\\IdentityServiceProvider",
+    "depends_on": ["Core"]
+}
