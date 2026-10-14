@@ -26,6 +26,9 @@ final class WebhookDelivery extends Model
 
     protected $guarded = ['id'];
 
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [

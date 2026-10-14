@@ -1,0 +1,994 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../modules/*/src/Filament/**/*';
+
+/* ============================================================
+   Liquid Glass — iOS 27-inspired Filament theme
+   ============================================================ */
+
+@layer base {
+    :root {
+        /* --- Glass surfaces --- */
+        --lg-bg-base: #f2f2f7;
+        --lg-bg-glass: rgba(255, 255, 255, 0.72);
+        --lg-bg-glass-thick: rgba(255, 255, 255, 0.88);
+        --lg-bg-glass-thin: rgba(255, 255, 255, 0.44);
+        --lg-bg-solid: #ffffff;
+        --lg-bg-grouped: #f2f2f7;
+        --lg-bg-grouped-secondary: #ffffff;
+
+        /* --- Borders --- */
+        --lg-border-glass: rgba(0, 0, 0, 0.06);
+        --lg-border-separator: rgba(60, 60, 67, 0.12);
+        --lg-border-opaque: #c6c6c8;
+
+        /* --- Ink --- */
+        --lg-ink: #000000;
+        --lg-ink-secondary: rgba(60, 60, 67, 0.6);
+        --lg-ink-tertiary: rgba(60, 60, 67, 0.3);
+        --lg-ink-quaternary: rgba(60, 60, 67, 0.18);
+
+        /* --- Accent --- */
+        --lg-accent: #007aff;
+        --lg-accent-hover: #0071eb;
+        --lg-accent-soft: rgba(0, 122, 255, 0.12);
+
+        /* --- Status --- */
+        --lg-success: #34c759;
+        --lg-success-soft: rgba(52, 199, 89, 0.12);
+        --lg-warning: #ff9500;
+        --lg-warning-soft: rgba(255, 149, 0, 0.12);
+        --lg-danger: #ff3b30;
+        --lg-danger-soft: rgba(255, 59, 48, 0.12);
+        --lg-info: #5856d6;
+        --lg-info-soft: rgba(88, 86, 214, 0.12);
+
+        /* --- Fills --- */
+        --lg-fill-primary: rgba(120, 120, 128, 0.2);
+        --lg-fill-secondary: rgba(120, 120, 128, 0.16);
+        --lg-fill-tertiary: rgba(118, 118, 128, 0.12);
+        --lg-fill-quaternary: rgba(118, 118, 128, 0.08);
+
+        /* --- Shadows --- */
+        --lg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --lg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --lg-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+        --lg-shadow-glass: 0 2px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+        /* --- Blur --- */
+        --lg-blur-glass: 20px;
+        --lg-blur-thick: 40px;
+        --lg-blur-thin: 12px;
+
+        /* --- Radius --- */
+        --lg-radius-xs: 4px;
+        --lg-radius-sm: 8px;
+        --lg-radius-md: 12px;
+        --lg-radius-lg: 16px;
+        --lg-radius-xl: 22px;
+        --lg-radius-pill: 9999px;
+    }
+
+    :root.dark {
+        --lg-bg-base: #000000;
+        --lg-bg-glass: rgba(44, 44, 46, 0.65);
+        --lg-bg-glass-thick: rgba(44, 44, 46, 0.82);
+        --lg-bg-glass-thin: rgba(44, 44, 46, 0.36);
+        --lg-bg-solid: #1c1c1e;
+        --lg-bg-grouped: #000000;
+        --lg-bg-grouped-secondary: #1c1c1e;
+
+        --lg-border-glass: rgba(255, 255, 255, 0.08);
+        --lg-border-separator: rgba(84, 84, 88, 0.36);
+        --lg-border-opaque: #38383a;
+
+        --lg-ink: #ffffff;
+        --lg-ink-secondary: rgba(235, 235, 245, 0.6);
+        --lg-ink-tertiary: rgba(235, 235, 245, 0.3);
+        --lg-ink-quaternary: rgba(235, 235, 245, 0.18);
+
+        --lg-accent: #0a84ff;
+        --lg-accent-hover: #409cff;
+        --lg-accent-soft: rgba(10, 132, 255, 0.18);
+
+        --lg-success: #30d158;
+        --lg-success-soft: rgba(48, 209, 88, 0.18);
+        --lg-warning: #ff9f0a;
+        --lg-warning-soft: rgba(255, 159, 10, 0.18);
+        --lg-danger: #ff453a;
+        --lg-danger-soft: rgba(255, 69, 58, 0.18);
+        --lg-info: #5e5ce6;
+        --lg-info-soft: rgba(94, 92, 230, 0.18);
+
+        --lg-fill-primary: rgba(120, 120, 128, 0.36);
+        --lg-fill-secondary: rgba(120, 120, 128, 0.32);
+        --lg-fill-tertiary: rgba(118, 118, 128, 0.24);
+        --lg-fill-quaternary: rgba(118, 118, 128, 0.18);
+
+        --lg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+        --lg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36);
+        --lg-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.48);
+        --lg-shadow-glass: 0 2px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+}
+
+/* ============================================================
+   Glass mixin — reused across all elevated surfaces
+   ============================================================ */
+
+@layer components {
+
+    /* --- Body / Layout --- */
+    .fi-body {
+        background-color: var(--lg-bg-base) !important;
+        color: var(--lg-ink) !important;
+    }
+
+    /* --- Main content area --- */
+    .fi-main-ctn {
+        background: transparent !important;
+    }
+
+    /* ==========================================================
+       SIDEBAR
+       ========================================================== */
+    .fi-sidebar {
+        background: var(--lg-bg-glass-thin) !important;
+        backdrop-filter: blur(var(--lg-blur-thin));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thin));
+        border-right: 1px solid var(--lg-border-glass) !important;
+        box-shadow: none !important;
+    }
+
+    .fi-sidebar-nav {
+        scrollbar-color: var(--lg-fill-tertiary) transparent;
+    }
+
+    .fi-sidebar-item-btn {
+        border-radius: var(--lg-radius-sm) !important;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+        background: var(--lg-accent-soft) !important;
+    }
+
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+        color: var(--lg-accent) !important;
+    }
+
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-grouped-border > .fi-sidebar-item-grouped-border-part {
+        background: var(--lg-accent) !important;
+    }
+
+    .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+    .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    .fi-sidebar-group-label {
+        color: var(--lg-ink-secondary) !important;
+        text-transform: uppercase;
+        font-size: 11px !important;
+        letter-spacing: 0.06em;
+    }
+
+    .fi-sidebar-item-label {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-sidebar-item-btn > .fi-icon {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-sidebar-group-btn .fi-icon,
+    .fi-sidebar-group-dropdown-trigger-btn .fi-icon {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    .fi-sidebar-item-grouped-border-part {
+        background: var(--lg-ink-quaternary) !important;
+    }
+
+    .fi-sidebar-item-grouped-border-part-not-first,
+    .fi-sidebar-item-grouped-border-part-not-last {
+        background: var(--lg-border-separator) !important;
+    }
+
+    .fi-sidebar-header-controls::after {
+        border-color: var(--lg-border-separator) !important;
+    }
+
+    .fi-sidebar-footer {
+        border-color: var(--lg-border-separator) !important;
+    }
+
+    .fi-sidebar-database-notifications-btn > .fi-icon {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-sidebar-database-notifications-btn > .fi-sidebar-database-notifications-btn-label {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-sidebar-database-notifications-btn:hover,
+    .fi-sidebar-database-notifications-btn:focus-visible {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    /* User menu in sidebar */
+    .fi-sidebar .fi-user-menu-trigger {
+        transition: background 0.15s ease;
+    }
+
+    .fi-sidebar .fi-user-menu-trigger:hover,
+    .fi-sidebar .fi-user-menu-trigger:focus-visible {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    .fi-sidebar .fi-user-menu-trigger .fi-icon {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    /* ==========================================================
+       TOPBAR
+       ========================================================== */
+    .fi-topbar {
+        background: var(--lg-bg-glass-thin) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border-bottom: 1px solid var(--lg-border-glass) !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    .fi-body-has-topbar .fi-sidebar-header {
+        background: var(--lg-bg-glass-thin) !important;
+        backdrop-filter: blur(var(--lg-blur-thin));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thin));
+        border-bottom: 1px solid var(--lg-border-glass) !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    /* ==========================================================
+       SECTIONS (cards, widget frames)
+       ========================================================== */
+    .fi-section:not(.fi-section-not-contained):not(.fi-aside) {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-glass) !important;
+        ring: unset !important;
+    }
+
+    .fi-section:not(.fi-section-not-contained):not(.fi-aside).fi-compact {
+        border-radius: var(--lg-radius-sm) !important;
+    }
+
+    .fi-section:not(.fi-section-not-contained):not(.fi-aside).fi-secondary {
+        background: var(--lg-fill-quaternary) !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none !important;
+    }
+
+    .fi-section.fi-aside > .fi-section-content-ctn {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-glass) !important;
+    }
+
+    .fi-section-header {
+        border-bottom-color: var(--lg-border-separator) !important;
+    }
+
+    .fi-section:not(.fi-section-not-contained) > .fi-section-content-ctn > .fi-section-footer {
+        border-color: var(--lg-border-separator) !important;
+    }
+
+    /* ==========================================================
+       STAT WIDGETS
+       ========================================================== */
+    .fi-wi-stats-overview-stat {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-glass) !important;
+        outline: none !important;
+    }
+
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-label {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-wi-stats-overview-stat .fi-icon {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    .fi-wi-stats-overview-stat:focus-visible {
+        outline: 2px solid var(--lg-accent) !important;
+        outline-offset: 2px;
+    }
+
+    /* ==========================================================
+       CHART WIDGETS
+       ========================================================== */
+    .fi-wi-chart .fi-wi-chart-tooltip-bg-color {
+        color: var(--lg-bg-glass-thick) !important;
+    }
+
+    .fi-wi-chart .fi-wi-chart-tooltip-text-color {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-wi-chart .fi-wi-chart-tooltip-border-color {
+        color: var(--lg-border-glass) !important;
+    }
+
+    .fi-wi-chart .fi-wi-chart-grid-color {
+        color: var(--lg-border-separator) !important;
+    }
+
+    .fi-wi-chart .fi-wi-chart-text-color {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       TABLES
+       ========================================================== */
+    .fi-ta {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-glass) !important;
+        overflow: hidden;
+    }
+
+    .fi-ta-header-cell {
+        color: var(--lg-ink-secondary) !important;
+        font-weight: 600 !important;
+        font-size: 12px !important;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .fi-ta-row {
+        border-bottom: 1px solid var(--lg-border-separator);
+        transition: background 0.1s ease;
+    }
+
+    .fi-ta-row:hover {
+        background: var(--lg-fill-quaternary) !important;
+    }
+
+    .fi-ta-row:last-child {
+        border-bottom: none;
+    }
+
+    .fi-ta-row.fi-striped:nth-child(even) {
+        background: var(--lg-fill-quaternary) !important;
+    }
+
+    .fi-ta-row.fi-striped:nth-child(even):hover {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    /* Table group headers */
+    .fi-ta-group-header {
+        background: var(--lg-fill-quaternary) !important;
+        border-bottom: 1px solid var(--lg-border-separator);
+    }
+
+    /* Table empty state */
+    .fi-ta .fi-empty-state:not(.fi-empty-state-not-contained) {
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* ==========================================================
+       MODALS
+       ========================================================== */
+    .fi-modal-window {
+        background: var(--lg-bg-glass-thick) !important;
+        backdrop-filter: blur(var(--lg-blur-thick));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-lg) !important;
+        box-shadow: var(--lg-shadow-lg) !important;
+    }
+
+    /* Slide-over modals: no radius on the docked edge */
+    .fi-modal.fi-modal-slide-over.fi-modal-slide-over-from-end > .fi-modal-window-ctn > .fi-modal-window {
+        border-radius: var(--lg-radius-lg) 0 0 var(--lg-radius-lg) !important;
+    }
+
+    .fi-modal.fi-modal-slide-over.fi-modal-slide-over-from-start > .fi-modal-window-ctn > .fi-modal-window {
+        border-radius: 0 var(--lg-radius-lg) var(--lg-radius-lg) 0 !important;
+    }
+
+    .fi-modal-close-overlay {
+        background: rgba(0, 0, 0, 0.25) !important;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    :root.dark .fi-modal-close-overlay {
+        background: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .fi-modal-heading {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-modal-description {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       DROPDOWNS
+       ========================================================== */
+    .fi-dropdown-panel {
+        background: var(--lg-bg-glass-thick) !important;
+        backdrop-filter: blur(var(--lg-blur-thick));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-md) !important;
+    }
+
+    .fi-dropdown-list-item-btn {
+        border-radius: var(--lg-radius-xs) !important;
+        transition: background 0.1s ease;
+    }
+
+    .fi-dropdown-list-item-btn:hover,
+    .fi-dropdown-list-item-btn:focus-visible {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    .fi-dropdown-header {
+        border-bottom-color: var(--lg-border-separator) !important;
+    }
+
+    /* ==========================================================
+       INPUTS
+       ========================================================== */
+    .fi-input-wrp {
+        background: var(--lg-bg-grouped-secondary) !important;
+        border: 1px solid var(--lg-border-opaque) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        box-shadow: none !important;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .fi-input-wrp:focus-within {
+        border-color: var(--lg-accent) !important;
+        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+    }
+
+    .fi-input {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-input::placeholder {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    /* Select wrapper */
+    .fi-select-wrp {
+        border-radius: var(--lg-radius-sm) !important;
+    }
+
+    /* Checkbox */
+    input[type='checkbox'].fi-checkbox-input {
+        border-radius: var(--lg-radius-xs) !important;
+        background: var(--lg-bg-grouped-secondary) !important;
+        box-shadow: none !important;
+        outline: 1px solid var(--lg-border-opaque) !important;
+        outline-offset: -1px;
+    }
+
+    input[type='checkbox'].fi-checkbox-input:checked {
+        background: var(--lg-accent) !important;
+        outline-color: var(--lg-accent) !important;
+    }
+
+    input[type='checkbox'].fi-checkbox-input:focus {
+        outline-color: var(--lg-accent) !important;
+        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+    }
+
+    input[type='checkbox'].fi-checkbox-input:indeterminate {
+        background: var(--lg-accent) !important;
+        outline-color: var(--lg-accent) !important;
+    }
+
+    /* Radio */
+    input[type='radio'].fi-radio-input {
+        background: var(--lg-bg-grouped-secondary) !important;
+        box-shadow: none !important;
+        outline: 1px solid var(--lg-border-opaque) !important;
+        outline-offset: -1px;
+    }
+
+    input[type='radio'].fi-radio-input:checked {
+        background: var(--lg-accent) !important;
+        outline-color: var(--lg-accent) !important;
+    }
+
+    input[type='radio'].fi-radio-input:focus {
+        outline-color: var(--lg-accent) !important;
+        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+    }
+
+    /* Toggle / Switch */
+    .fi-toggle {
+        background: var(--lg-fill-primary) !important;
+        border-radius: var(--lg-radius-pill) !important;
+        transition: background 0.2s ease;
+    }
+
+    .fi-toggle.fi-toggle-on:not(.fi-color) {
+        background: var(--lg-accent) !important;
+    }
+
+    .fi-toggle:focus-visible {
+        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+    }
+
+    .fi-toggle > :first-child {
+        border-radius: 50% !important;
+    }
+
+    /* ==========================================================
+       BUTTONS
+       ========================================================== */
+    .fi-btn {
+        border-radius: var(--lg-radius-sm) !important;
+        font-weight: 600 !important;
+        transition: filter 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .fi-btn:focus-visible {
+        outline: 2px solid var(--lg-accent) !important;
+        outline-offset: 2px !important;
+        box-shadow: none !important;
+    }
+
+    .fi-btn:hover {
+        filter: brightness(1.06);
+    }
+
+    /* Icon buttons */
+    .fi-icon-btn {
+        border-radius: var(--lg-radius-sm) !important;
+        color: var(--lg-ink-secondary) !important;
+        transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .fi-icon-btn:hover,
+    .fi-icon-btn:focus-visible {
+        color: var(--lg-ink) !important;
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    .fi-icon-btn:focus-visible {
+        outline: 2px solid var(--lg-accent) !important;
+        outline-offset: 0;
+    }
+
+    /* ==========================================================
+       NOTIFICATIONS
+       ========================================================== */
+    .fi-no-notification:not(.fi-inline) {
+        background: var(--lg-bg-glass-thick) !important;
+        backdrop-filter: blur(var(--lg-blur-thick));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-md) !important;
+    }
+
+    .fi-no-notification .fi-no-notification-title {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-no-notification .fi-no-notification-body {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-no-notification .fi-no-notification-date {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    .fi-no-notification .fi-no-notification-icon {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    /* Database notification modal */
+    .fi-no-database.fi-modal .fi-modal-window {
+        background: var(--lg-bg-glass-thick) !important;
+        backdrop-filter: blur(var(--lg-blur-thick));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+    }
+
+    /* ==========================================================
+       BADGES
+       ========================================================== */
+    .fi-badge {
+        border-radius: var(--lg-radius-pill) !important;
+        font-weight: 500 !important;
+    }
+
+    /* ==========================================================
+       TABS
+       ========================================================== */
+    .fi-tabs {
+        border-bottom-color: var(--lg-border-separator) !important;
+    }
+
+    .fi-tabs-item-btn {
+        transition: color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .fi-tabs-item-btn.fi-active {
+        color: var(--lg-accent) !important;
+        border-bottom-color: var(--lg-accent) !important;
+    }
+
+    .fi-tabs-item-btn:not(.fi-active):hover {
+        color: var(--lg-ink) !important;
+    }
+
+    /* ==========================================================
+       CALLOUTS
+       ========================================================== */
+    .fi-callout {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: none !important;
+    }
+
+    .fi-callout .fi-callout-heading {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-callout .fi-callout-description {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-callout .fi-callout-icon {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    /* ==========================================================
+       TOOLTIPS
+       ========================================================== */
+    .tippy-box {
+        background-color: var(--lg-bg-glass-thick) !important;
+        backdrop-filter: blur(var(--lg-blur-thick));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+        border: 1px solid var(--lg-border-glass);
+        border-radius: var(--lg-radius-sm) !important;
+        box-shadow: var(--lg-shadow-md);
+        color: var(--lg-ink) !important;
+        font-size: 13px;
+    }
+
+    .tippy-arrow {
+        color: var(--lg-bg-glass-thick) !important;
+    }
+
+    .tippy-box[data-theme~='light'] {
+        --tippy-background-color: var(--lg-bg-glass-thick);
+        --tippy-box-shadow: var(--lg-shadow-md);
+    }
+
+    /* ==========================================================
+       EMPTY STATES
+       ========================================================== */
+    .fi-empty-state:not(.fi-empty-state-not-contained) {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-glass) !important;
+    }
+
+    .fi-empty-state .fi-empty-state-icon-bg {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    .fi-empty-state .fi-empty-state-icon-bg .fi-icon {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-empty-state .fi-empty-state-heading {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-empty-state .fi-empty-state-description {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       GLOBAL SEARCH
+       ========================================================== */
+    .fi-global-search-field {
+        background: var(--lg-fill-secondary) !important;
+        border-radius: var(--lg-radius-pill) !important;
+        border: none !important;
+        transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .fi-global-search-field:focus-within {
+        background: var(--lg-bg-grouped-secondary) !important;
+        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+    }
+
+    .fi-global-search-results-ctn {
+        background: var(--lg-bg-glass-thick) !important;
+        backdrop-filter: blur(var(--lg-blur-thick));
+        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-lg) !important;
+    }
+
+    .fi-global-search-results {
+        border-color: var(--lg-border-separator) !important;
+    }
+
+    .fi-global-search-result-group-header {
+        background: var(--lg-fill-quaternary) !important;
+        border-bottom-color: var(--lg-border-separator) !important;
+        color: var(--lg-ink-secondary) !important;
+        text-transform: uppercase;
+        font-size: 11px !important;
+        letter-spacing: 0.04em;
+    }
+
+    .fi-global-search-result-group-results {
+        border-color: var(--lg-border-separator) !important;
+    }
+
+    .fi-global-search-result:hover,
+    .fi-global-search-result:focus-within {
+        background: var(--lg-fill-quaternary) !important;
+    }
+
+    .fi-global-search-result-heading {
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-global-search-result-detail {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    .fi-global-search-no-results-message {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       THEME SWITCHER
+       ========================================================== */
+    .fi-theme-switcher-btn {
+        border-radius: var(--lg-radius-sm) !important;
+        transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .fi-theme-switcher-btn:hover,
+    .fi-theme-switcher-btn:focus-visible {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    .fi-theme-switcher-btn.fi-active {
+        background: var(--lg-accent-soft) !important;
+        color: var(--lg-accent) !important;
+    }
+
+    .fi-theme-switcher-btn:not(.fi-active) {
+        color: var(--lg-ink-tertiary) !important;
+    }
+
+    .fi-theme-switcher-btn:not(.fi-active):hover {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       PAGINATION
+       ========================================================== */
+    .fi-pagination-item-btn {
+        border-radius: var(--lg-radius-sm) !important;
+        transition: background 0.1s ease;
+    }
+
+    .fi-pagination-item-btn:hover {
+        background: var(--lg-fill-tertiary) !important;
+    }
+
+    /* ==========================================================
+       BREADCRUMBS
+       ========================================================== */
+    .fi-breadcrumbs li {
+        color: var(--lg-ink-secondary);
+    }
+
+    .fi-breadcrumbs li:last-child {
+        color: var(--lg-ink);
+    }
+
+    .fi-breadcrumbs .fi-icon {
+        color: var(--lg-ink-quaternary) !important;
+    }
+
+    /* ==========================================================
+       LINKS
+       ========================================================== */
+    .fi-link:not(.fi-color) {
+        color: var(--lg-accent) !important;
+    }
+
+    .fi-link:not(.fi-color) > .fi-icon {
+        color: var(--lg-accent) !important;
+    }
+
+    /* ==========================================================
+       FIELDSET / FIELD WRAPPER
+       ========================================================== */
+    .fi-fieldset {
+        border: 1px solid var(--lg-border-separator) !important;
+        border-radius: var(--lg-radius-md) !important;
+    }
+
+    /* ==========================================================
+       AVATARS
+       ========================================================== */
+    .fi-avatar {
+        border-radius: var(--lg-radius-sm) !important;
+    }
+
+    .fi-avatar.fi-circular {
+        border-radius: 50% !important;
+    }
+
+    /* ==========================================================
+       PAGE HEADERS
+       ========================================================== */
+    .fi-header-heading {
+        font-weight: 700 !important;
+        letter-spacing: -0.02em;
+        color: var(--lg-ink) !important;
+    }
+
+    .fi-header-subheading {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* Simple page headers (login, register) */
+    .fi-simple-header-heading {
+        color: var(--lg-ink) !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em;
+    }
+
+    .fi-simple-header-subheading {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       LOGIN / SIMPLE PAGES
+       ========================================================== */
+    .fi-simple-page-content {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-xl) !important;
+        box-shadow: var(--lg-shadow-lg) !important;
+        padding: 32px !important;
+    }
+
+    /* ==========================================================
+       FORM COMPONENTS — repeater, builder, key-value, file upload
+       ========================================================== */
+    .fi-fo-repeater-item,
+    .fi-fo-builder-block {
+        background: var(--lg-bg-glass) !important;
+        backdrop-filter: blur(var(--lg-blur-glass));
+        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
+        border: 1px solid var(--lg-border-glass) !important;
+        border-radius: var(--lg-radius-md) !important;
+        box-shadow: var(--lg-shadow-sm) !important;
+    }
+
+    .fi-fo-key-value {
+        border: 1px solid var(--lg-border-opaque) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        overflow: hidden;
+    }
+
+    /* File upload — FilePond */
+    .filepond--panel-root {
+        background: var(--lg-bg-grouped-secondary) !important;
+        border: 2px dashed var(--lg-border-opaque) !important;
+        border-radius: var(--lg-radius-md) !important;
+    }
+
+    .filepond--drop-label {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       SIDEBAR COLLAPSE OVERLAY
+       ========================================================== */
+    .fi-sidebar-close-overlay {
+        background: rgba(0, 0, 0, 0.25) !important;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    :root.dark .fi-sidebar-close-overlay {
+        background: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* ==========================================================
+       WIZARD
+       ========================================================== */
+    .fi-wizard-header {
+        border-bottom-color: var(--lg-border-separator) !important;
+    }
+
+    /* ==========================================================
+       LOADING INDICATOR
+       ========================================================== */
+    .fi-loading-section {
+        background: var(--lg-fill-quaternary) !important;
+        border-radius: var(--lg-radius-md) !important;
+    }
+
+    /* ==========================================================
+       SORTABLE DRAG HANDLE
+       ========================================================== */
+    .fi-sortable-handle {
+        color: var(--lg-ink-quaternary) !important;
+        cursor: grab;
+    }
+
+    .fi-sortable-handle:hover {
+        color: var(--lg-ink-secondary) !important;
+    }
+
+    /* ==========================================================
+       SMOOTH GLOBAL TRANSITIONS
+       ========================================================== */
+    .fi-section,
+    .fi-ta,
+    .fi-wi-stats-overview-stat,
+    .fi-empty-state,
+    .fi-callout {
+        transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+}

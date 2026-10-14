@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'invalid_quantity' => 'The quantity must be a decimal number with at most 9 integer and 4 fractional digits.',
+    'quantity_must_be_positive' => 'The quantity must be greater than zero.',
+    'insufficient_stock' => 'Not enough free stock: :available available, :requested requested.',
+    'unknown_variant' => 'The product variant does not exist.',
+    'unknown_warehouse' => 'The warehouse does not exist.',
+    'warehouse_inactive' => 'The warehouse is inactive and cannot receive stock.',
+    'invalid_movement_type' => 'This movement type is not allowed here.',
+    'reason_required' => 'A reason is required.',
+    'reason_too_long' => 'The reason may not be longer than 255 characters.',
+    'same_warehouse' => 'The source and destination warehouses must differ.',
+    'invalid_reference' => 'The document reference is invalid.',
+    'invalid_unit_cost' => 'The unit cost needs a non-negative amount in minor units and a 3-letter currency code.',
+    'idempotency_conflict' => 'This idempotency key was already used for a different movement.',
+    'idempotency_key_too_long' => 'The idempotency key is too long.',
+    'on_hand_limit' => 'The resulting stock level is out of the supported range.',
+    'reserved_negative' => 'The reserved quantity cannot become negative.',
+    'no_active_reservation' => 'There is no active reservation for this line.',
+    'exceeds_reservation' => 'More than the reserved quantity (:reserved) was requested.',
+    'invalid_source' => 'The reservation source is invalid.',
+    'too_many_lines' => 'Too many lines in one reservation.',
+    'duplicate_line' => 'Reservation line ids must be unique positive integers.',
+    'too_many_warehouses' => 'Too many warehouses for one channel.',
+    'invalid_country' => 'The country code is not valid.',
+];

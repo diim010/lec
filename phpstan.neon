@@ -11,6 +11,7 @@ parameters:
         - modules/*/tests/*
     tmpDir: storage/framework/cache/phpstan
     treatPhpDocTypesAsCertain: false
+    parseModelCastsMethod: true
     ignoreErrors:
         - identifier: missingType.iterableValue
         - identifier: trait.unused

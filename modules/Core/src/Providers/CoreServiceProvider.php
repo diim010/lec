@@ -6,6 +6,7 @@ namespace Modules\Core\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -55,6 +56,13 @@ final class CoreServiceProvider extends ModuleServiceProvider
     protected function bootModule(): void
     {
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Module models: Modules\<Name>\Domain\Models\<Model> → Modules\<Name>\Database\Factories\<Model>Factory
+        Factory::guessFactoryNamesUsing(fn (string $model): string => preg_replace(
+            '/^Modules\\\\(\w+)\\\\Domain\\\\Models\\\\(\w+)$/',
+            'Modules\\\\$1\\\\Database\\\\Factories\\\\$2Factory',
+            $model,
+        ) ?? $model.'Factory');
 
         $this->app['router']->aliasMiddleware('idempotent', EnsureIdempotency::class);
 

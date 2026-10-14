@@ -13,32 +13,120 @@ deptrac:
           type: classNameRegex
           value: '#^App\\#'
     -
+      name: Catalog
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Catalog\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Catalog\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Catalog.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Catalog\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
       name: Core
       collectors:
         -
           type: classNameRegex
           value: '#^Modules\\Core\\#'
     -
+      name: Customer
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Customer\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Customer\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Customer.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Customer\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
       name: Identity
       collectors:
         -
           type: bool
           must: [{ type: classNameRegex, value: '#^Modules\\Identity\\#' }]
-          must_not: [{ type: classNameRegex, value: '#^Modules\\Identity\\(Domain\\(Contracts|Events|Enums|ValueObjects)|Application\\Data)\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Identity\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
     -
       name: Identity.Public
       collectors:
         -
           type: classNameRegex
-          value: '#^Modules\\Identity\\(Domain\\(Contracts|Events|Enums|ValueObjects)|Application\\Data)\\#'
+          value: '#^Modules\\Identity\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
+      name: Localization
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Localization\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Localization\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Localization.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Localization\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
+      name: Tax
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Tax\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Tax\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Tax.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Tax\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
   ruleset:
     App:
+      - Catalog
+      - Catalog.Public
       - Core
+      - Customer
+      - Customer.Public
       - Identity
       - Identity.Public
+      - Localization
+      - Localization.Public
+      - Tax
+      - Tax.Public
+    Catalog:
+      - Core
+      - Catalog.Public
+      - Localization.Public
+      - Tax.Public
+    Catalog.Public:
+      - Core
+      - Localization.Public
+      - Tax.Public
     Core: {}
+    Customer:
+      - Core
+      - Customer.Public
+      - Localization.Public
+    Customer.Public:
+      - Core
+      - Localization.Public
     Identity:
       - Core
       - Identity.Public
     Identity.Public:
       - Core
+    Localization:
+      - Core
+      - Localization.Public
+    Localization.Public:
+      - Core
+    Tax:
+      - Core
+      - Tax.Public
+      - Localization.Public
+    Tax.Public:
+      - Core
+      - Localization.Public

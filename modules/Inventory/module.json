@@ -1,0 +1,11 @@
+{
+    "name": "Inventory",
+    "description": "",
+    "version": "0.1.0",
+    "provider": "Modules\\Inventory\\Providers\\InventoryServiceProvider",
+    "depends_on": [
+        "Core",
+        "Localization",
+        "Catalog"
+    ]
+}

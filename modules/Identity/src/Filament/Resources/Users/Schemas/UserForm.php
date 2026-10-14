@@ -53,6 +53,9 @@ final class UserForm
                         Section::make(__('identity::users.sections.security'))
                             ->icon('heroicon-o-lock-closed')
                             ->description(__('identity::users.hints.password'))
+                            // On edit the password is only changed occasionally; keep the profile above the fold.
+                            ->collapsible()
+                            ->collapsed(fn (string $operation): bool => $operation === 'edit')
                             ->columns(2)
                             ->schema([
                                 TextInput::make('password')

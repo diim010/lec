@@ -14,7 +14,7 @@ use Symfony\Component\Yaml\Yaml;
  * the declared dependency graph:
  *
  *  - Core (shared kernel) may be used by everyone.
- *  - "<Module>.Public" = Domain\Contracts, Domain\Events, Domain\Enums, Domain\ValueObjects, Application\Data.
+ *  - "<Module>.Public" = Domain\Contracts, Domain\Events, Domain\Enums, Domain\ValueObjects, Domain\Exceptions, Application\Data.
  *  - A module may use its own internals, Core, and the Public layer of modules it
  *    (transitively) depends on in module.json. Nothing else.
  */
@@ -24,7 +24,7 @@ final class ModuleBoundariesCommand extends Command
 
     protected $description = 'Generate deptrac.yaml module boundary rules from module.json manifests';
 
-    private const PUBLIC_NAMESPACES = '(Domain\\\\(Contracts|Events|Enums|ValueObjects)|Application\\\\Data)\\\\';
+    private const PUBLIC_NAMESPACES = '(Domain\\\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\\\Data)\\\\';
 
     public function handle(ModuleRegistry $registry): int
     {

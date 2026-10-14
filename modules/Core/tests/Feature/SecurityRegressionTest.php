@@ -62,7 +62,7 @@ it('P7b: rejects SSRF targets in the admin form', function () {
 });
 
 it('P10: empty shared clusters are not reachable by URL', function () {
-    $this->actingAs($this->superAdmin())->get('/admin/catalog')->assertForbidden();
+    $this->actingAs($this->superAdmin())->get('/admin/warehouse')->assertForbidden();
 });
 
 it('H4: API routes are rate limited', function () {

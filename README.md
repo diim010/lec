@@ -1,4 +1,4 @@
-# LEC Foundation
+ w# LEC Foundation
 
 Фундамент для клиентских решений: e-commerce (движок опций товара), B2B, ERP, маркетинг.
 Модульный монолит (DDD) на **Laravel 13**, **Filament 5**, **PostgreSQL 16**, REST API на **Sanctum**.
@@ -7,7 +7,7 @@
 ## Быстрый старт
 
 ```bash
-docker compose up -d                 # pgsql :5433, pgsql-test :5434, redis :6380, mailpit :8026
+docker compose up -d             w          # pgsql :5433, pgsql-test :5434, redis :6380, mailpit :8026
 composer install && cp .env.example .env && php artisan key:generate
 php artisan migrate --seed           # + permissions:sync и демо-админ из SEED_ADMIN_EMAIL/SEED_ADMIN_PASSWORD
 php artisan serve --port=8020        # админка: /admin

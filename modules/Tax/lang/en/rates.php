@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'matrix_nav' => 'Rates (matrix)', 'matrix_title' => 'Tax rates',
+    'matrix_subheading' => 'Zone × class. Click a cell to set or change a rate.',
+    'as_of' => 'Rates as of', 'search_zone' => 'Find zone', 'zone' => 'Zone',
+    'add_zone' => 'Add zone', 'add_class' => 'Add class',
+    'set_rate' => 'Set rate', 'compound_short' => 'compound',
+    'upcoming' => 'From :date: :rate %',
+    'empty' => ['heading' => 'No tax zones configured', 'description' => 'Create a zone (country/region) and a tax class, then set rates.'],
+    'cell_heading' => ':zone · :class',
+    'callout' => ['heading' => 'Changing a rate creates a new record', 'description' => 'The new rate applies from the given date and the previous one ends on that date, so old documents stay reproducible.'],
+    'mode' => 'Action', 'mode_new' => 'New rate from a date', 'mode_correct' => 'Correct the current record',
+    'rate' => 'Rate', 'valid_from' => 'Valid from', 'valid_to' => 'Valid until', 'valid_to_hint' => 'Exclusive. Leave empty for open-ended.',
+    'must_start_after' => 'The start date must be after :date, when the current rate begins.',
+    'is_compound' => 'Compound tax', 'is_compound_hint' => 'Calculated on the amount including taxes of lower priority already charged (like QST in Canada).',
+    'priority_hint' => 'Order of compound taxes. Periods of rates with the same priority cannot overlap.',
+    'advanced' => 'Advanced', 'code_hint' => 'Leave empty to generate a code.',
+    'external_code' => 'External code', 'external_code_hint' => 'Rate code for fiscalisation and external systems.',
+    'printed_name' => 'Printed name', 'default_name' => 'Tax :rate%',
+    'history' => 'Rate history', 'history_empty' => 'No rates set for this cell yet.',
+    'save' => 'Save', 'saved' => 'Rate saved',
+    'overlap' => 'The period overlaps another rate of this zone and class.',
+    'invalid_period' => 'The end date must be after the start date.',
+];

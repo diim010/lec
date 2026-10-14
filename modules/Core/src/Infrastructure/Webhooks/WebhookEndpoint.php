@@ -36,6 +36,9 @@ final class WebhookEndpoint extends Model
 
     protected $attributes = ['is_active' => true, 'consecutive_failures' => 0, 'events' => '["*"]'];
 
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [

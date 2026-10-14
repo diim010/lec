@@ -1,0 +1,7 @@
+{
+    "name": "Catalog",
+    "description": "Products & variants (every sellable unit is a variant), categories, brands, attributes, and the product option engine: option library, rules (requires/excludes/shows_if), variant generator, configuration resolver.",
+    "version": "0.1.0",
+    "provider": "Modules\\Catalog\\Providers\\CatalogServiceProvider",
+    "depends_on": ["Core", "Localization", "Tax"]
+}

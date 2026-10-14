@@ -1,0 +1,7 @@
+{
+    "name": "Tax",
+    "description": "Tax zones, classes, rates (inclusive/exclusive), rules (reverse charge, exemptions), exemption certificates, TaxCalculator contract.",
+    "version": "0.1.0",
+    "provider": "Modules\\Tax\\Providers\\TaxServiceProvider",
+    "depends_on": ["Core", "Localization"]
+}

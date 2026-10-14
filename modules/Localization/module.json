@@ -1,0 +1,7 @@
+{
+    "name": "Localization",
+    "description": "Locales, currencies & exchange rates, countries & regions, sales channels, units of measure. Rebinds Core LocaleProvider/CurrencyProvider to the database.",
+    "version": "0.1.0",
+    "provider": "Modules\\Localization\\Providers\\LocalizationServiceProvider",
+    "depends_on": ["Core"]
+}

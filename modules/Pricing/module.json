@@ -1,0 +1,13 @@
+{
+    "name": "Pricing",
+    "description": "",
+    "version": "0.1.0",
+    "provider": "Modules\\Pricing\\Providers\\PricingServiceProvider",
+    "depends_on": [
+        "Core",
+        "Localization",
+        "Tax",
+        "Catalog",
+        "Customer"
+    ]
+}

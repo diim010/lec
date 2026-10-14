@@ -1,0 +1,10 @@
+{
+    "name": "Customer",
+    "description": "",
+    "version": "0.1.0",
+    "provider": "Modules\\Customer\\Providers\\CustomerServiceProvider",
+    "depends_on": [
+        "Core",
+        "Localization"
+    ]
+}
