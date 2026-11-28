@@ -138,9 +138,15 @@ final class ImpersonationSession
         return $this->restoreActor($this->requireGrant(), 'manual');
     }
 
-    public function expire(ImpersonationGrant $grant): User
+    /**
+     * An expired grant must never log the original super-admin back into the same browser
+     * session: a stolen partner session could otherwise be replayed after the TTL to gain
+     * full admin. Expiry always logs out and forces a fresh, password-authenticated login.
+     */
+    public function expire(ImpersonationGrant $grant): void
     {
-        return $this->restoreActor($grant, 'expired');
+        $this->terminate($grant, 'expired');
+        app('session.store')->invalidate();
     }
 
     public function terminate(ImpersonationGrant $grant, string $reason): void

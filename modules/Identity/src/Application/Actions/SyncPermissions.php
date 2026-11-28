@@ -34,8 +34,12 @@ final class SyncPermissions extends Action
         Role::findOrCreate(Roles::SUPER_ADMIN, $guard);
 
         // Partner roles carry no permissions: they only select the Filament panel a
-        // super-admin may impersonate into.
-        foreach (['dealer', 'distributor', 'sales-rep'] as $partnerRole) {
+        // super-admin may impersonate into. The list follows the panel config so adding
+        // a partner panel needs no second code change here.
+        /** @var array<string, array{role: string, path: string}> $panels */
+        $panels = config('identity.impersonation.panels', []);
+
+        foreach (array_column($panels, 'role') as $partnerRole) {
             Role::findOrCreate($partnerRole, $guard);
         }
 

@@ -45,6 +45,38 @@ final class IdentityServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom($this->manifest()->path('config/identity.php'), 'identity');
+
+        // This must be registered before Spatie Permission's own Gate::before, which
+        // otherwise grants permission-named abilities before our denial can run.
+        Gate::before(function (?Authenticatable $user, string $ability): ?bool {
+            if ($user === null || ImpersonationSession::make()->current() === null) {
+                return null;
+            }
+
+            // Filament calls policies with short abilities (update/delete/...), while
+            // direct Gate checks use the permission-style names. Deny both forms.
+            $denied = str_starts_with($ability, 'identity.roles.')
+                || str_starts_with($ability, 'identity.tokens.')
+                || in_array($ability, [
+                    'impersonate',
+                    'identity.users.create',
+                    'identity.users.delete',
+                    'identity.users.restore',
+                    'identity.users.update',
+                    'create',
+                    'replicate',
+                    'update',
+                    'reorder',
+                    'delete',
+                    'deleteAny',
+                    'restore',
+                    'restoreAny',
+                    'forceDelete',
+                    'forceDeleteAny',
+                ], true);
+
+            return $denied ? false : null;
+        });
     }
 
     protected function bootModule(): void
@@ -55,25 +87,6 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         Gate::policy(PersonalAccessToken::class, TokenPolicy::class);
 
         $this->loadViewsFrom($this->manifest()->path('resources/views'), 'identity');
-
-        // Impersonation is deny-only: it narrows rights for the duration of the support
-        // session and can never be used to grant an ability, even to a super-admin.
-        Gate::before(function (?Authenticatable $user, string $ability): ?bool {
-            if ($user === null || ImpersonationSession::make()->current() === null) {
-                return null;
-            }
-
-            $denied = str_starts_with($ability, 'identity.roles.')
-                || str_starts_with($ability, 'identity.tokens.')
-                || in_array($ability, [
-                    'impersonate',
-                    'identity.users.delete',
-                    'identity.users.restore',
-                    'identity.users.update',
-                ], true);
-
-            return $denied ? false : null;
-        });
 
         // Tokens of inactive or deleted users stop working immediately (no Gate::before
         // super-admin bypass either: ResourcePolicy handles super-admin explicitly so

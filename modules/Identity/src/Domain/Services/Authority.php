@@ -144,8 +144,8 @@ final class Authority
 
     /**
      * Impersonation is a privileged read-only support mode: only a super-admin may enter it,
-     * and only exactly one active, non-deleted partner user can be the target. The role list
-     * mirrors PartnerPanels::definitions(); the Domain layer must not import Application classes.
+     * and only exactly one active, non-deleted partner user can be the target. Eligible roles
+     * come from the impersonation panel config; the Domain layer must not import Application classes.
      */
     public function canImpersonate(User $actor, User $target): bool
     {
@@ -153,7 +153,9 @@ final class Authority
             return false;
         }
 
-        $partnerRoles = ['dealer', 'distributor', 'sales-rep'];
+        /** @var array<string, array{role: string, path: string}> $panels */
+        $panels = config('identity.impersonation.panels', []);
+        $partnerRoles = array_column($panels, 'role');
 
         return $target->roles->pluck('name')
             ->filter(static fn (string $role): bool => in_array($role, $partnerRoles, true))

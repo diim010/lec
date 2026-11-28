@@ -87,7 +87,8 @@ class User extends Authenticatable implements FilamentUser, HasName
                 && $this->hasRole($partnerPanels[$panel->getId()]['role']);
         }
 
-        return $panel->getId() !== 'admin' || $this->roles()->exists();
+        // Unknown or removed panels never grant access by default.
+        return $panel->getId() === 'admin' && $this->roles()->exists();
     }
 
     public function getFilamentName(): string

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Http\Controllers;
 
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
@@ -31,6 +32,15 @@ final class ImpersonationController
             throw ValidationException::withMessages([
                 'panel' => __('identity::impersonation.invalid_target_panel'),
             ]);
+        } catch (AuthorizationException $exception) {
+            activity('identity')
+                ->performedOn($target)
+                ->causedBy($actor)
+                ->event('impersonation.denied')
+                ->withProperties(['reason' => 'authorization_failed', 'target' => $target->public_id])
+                ->log('Impersonation denied');
+
+            throw $exception;
         }
 
         return redirect()->to(PartnerPanels::url($grant->target_panel));

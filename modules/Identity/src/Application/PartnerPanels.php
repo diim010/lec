@@ -88,6 +88,17 @@ final class PartnerPanels
         return self::definitions()[$panelId]['role'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
     }
 
+    /**
+     * Non-throwing variant for display code: a panel removed from config while grants are
+     * still active must not turn every partner page into a 500.
+     */
+    public static function tryRole(string $panelId): ?string
+    {
+        $role = self::definitions()[$panelId]['role'] ?? null;
+
+        return is_string($role) ? $role : null;
+    }
+
     public static function normalizePanel(?string $panelId): ?string
     {
         if ($panelId === null) {
@@ -96,12 +107,9 @@ final class PartnerPanels
 
         $normalized = strtolower(trim($panelId));
 
-        if ($normalized === 'sales-rep') {
-            return 'seller';
-        }
-
-        foreach (array_keys(self::definitions()) as $id) {
-            if ($normalized === strtolower($id)) {
+        foreach (self::definitions() as $id => $definition) {
+            // Accept both the panel id and its configured role name (e.g. sales-rep → seller).
+            if ($normalized === strtolower($id) || $normalized === strtolower((string) $definition['role'])) {
                 return $id;
             }
         }

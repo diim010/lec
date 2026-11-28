@@ -8,7 +8,8 @@
 
     $partnerType = null;
     if ($grant !== null && is_string($grant->target_panel)) {
-        $partnerType = PartnerType::tryFrom(PartnerPanels::role($grant->target_panel));
+        $role = PartnerPanels::tryRole($grant->target_panel);
+        $partnerType = $role !== null ? PartnerType::tryFrom($role) : null;
     }
 @endphp
 

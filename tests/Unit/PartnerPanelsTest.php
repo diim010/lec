@@ -9,6 +9,7 @@ test('normalizes panel identifiers without trusting their case or alias', functi
     'uppercase distributor' => ['DISTRIBUTOR', 'distributor'],
     'padded seller' => ['  seller  ', 'seller'],
     'sales representative alias' => ['sales-rep', 'seller'],
+    'uppercase configured role' => ['SALES-REP', 'seller'],
     'unknown panel' => ['admin', null],
     'path traversal' => ['../dealer', null],
     'null' => [null, null],
@@ -23,3 +24,8 @@ test('resolves canonical paths and roles for every panel', function (string $pan
     'distributor' => ['distributor', 'distributor', 'distributor'],
     'seller' => ['seller', 'seller', 'sales-rep'],
 ]);
+
+test('tryRole does not throw when a configured panel disappears', function () {
+    expect(PartnerPanels::tryRole('dealer'))->toBe('dealer')
+        ->and(PartnerPanels::tryRole('removed-panel'))->toBeNull();
+});

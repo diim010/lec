@@ -12,7 +12,6 @@ use Modules\Identity\Application\PartnerPanels;
 use Modules\Identity\Application\Services\ImpersonationSession;
 use Modules\Identity\Domain\Models\ImpersonationGrant;
 use Modules\Identity\Domain\Models\User;
-use RuntimeException;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -32,13 +31,14 @@ final class EnsureImpersonationContext
 
         $sessions = ImpersonationSession::make();
         $grant = ImpersonationGrant::findByPublicId($publicId);
+        $causer = $this->resolveCauser($request, $grant);
 
         if ($grant === null) {
             // A stale pointer has no recoverable grant: clear it and log out so the
             // request cannot fall into a permanent 403 loop with no visible exit.
             $sessions->forgetPointer();
             Auth::guard('web')->logout();
-            $this->deny($request, null, 'grant_missing');
+            $this->deny(null, 'grant_missing', $causer);
         }
 
         $active = $sessions->current();
@@ -47,20 +47,18 @@ final class EnsureImpersonationContext
             if ($grant->ended_at === null && ! $grant->isActiveAt(now())) {
                 if (! hash_equals($grant->session_id_hash, hash('sha256', $request->session()->getId()))) {
                     $sessions->terminate($grant, 'context_mismatch');
-                    $this->deny($request, $grant, 'expired_context_mismatch');
+                    $this->deny($grant, 'expired_context_mismatch', $causer);
                 }
 
-                try {
-                    $sessions->expire($grant);
-                } catch (RuntimeException) {
-                    $this->deny($request, $grant, 'expired_context_mismatch');
-                }
+                // Expiry logs out rather than restoring the actor; replaying a stolen
+                // partner session must never silently promote it back to super-admin.
+                $sessions->expire($grant);
 
                 return redirect()->to(url('admin'))->with('error', __('identity::impersonation.expired'));
             }
 
             $sessions->terminate($grant, 'context_mismatch');
-            $this->deny($request, $grant, 'session_mismatch');
+            $this->deny($grant, 'session_mismatch', $causer);
         }
 
         $target = User::withTrashed()->find($active->target_id);
@@ -72,10 +70,29 @@ final class EnsureImpersonationContext
             || ! $this->isAllowedPath($request, $active->target_panel)
         ) {
             $sessions->terminate($active, 'context_mismatch');
-            $this->deny($request, $active, 'context_mismatch');
+            $this->deny($active, 'context_mismatch', $causer);
         }
 
         return $next($request);
+    }
+
+    /**
+     * Attribution is captured before terminate()/logout(), otherwise the denial would be
+     * logged against the impersonated partner instead of the super-admin who started it.
+     */
+    private function resolveCauser(Request $request, ?ImpersonationGrant $grant): ?User
+    {
+        if ($grant !== null) {
+            $actor = User::withTrashed()->find($grant->actor_id);
+
+            if ($actor instanceof User) {
+                return $actor;
+            }
+        }
+
+        $user = $request->user();
+
+        return $user instanceof User ? $user : null;
     }
 
     private function isAllowedPath(Request $request, string $panelId): bool
@@ -89,12 +106,10 @@ final class EnsureImpersonationContext
         return $request->is($path) || $request->is($path.'/*');
     }
 
-    private function deny(Request $request, ?ImpersonationGrant $grant, string $reason): never
+    private function deny(?ImpersonationGrant $grant, string $reason, ?User $causer): never
     {
-        $user = $request->user();
-
         $logger = activity('identity')
-            ->causedBy($user instanceof User ? $user : null)
+            ->causedBy($causer)
             ->event('impersonation.denied')
             ->withProperties(['reason' => $reason, 'grant' => $grant?->public_id]);
 
