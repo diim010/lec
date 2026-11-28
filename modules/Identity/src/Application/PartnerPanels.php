@@ -36,7 +36,7 @@ final class PartnerPanels
      */
     public static function panelFor(User $user): ?string
     {
-        if (! $user->is_active || $user->trashed() || app(Authority::class)->isSuperAdmin($user)) {
+        if (! $user->is_active || $user->isSoftDeleted() || app(Authority::class)->isSuperAdmin($user)) {
             return null;
         }
 

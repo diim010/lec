@@ -56,6 +56,12 @@ final class ImpersonationSession
 
     public function start(User $actor, User $target, string $panelId, string $sourcePanel): ImpersonationGrant
     {
+        // Session state is checked before authorization so a second attempt always fails
+        // with a specific error, regardless of which identity currently owns the session.
+        if ($this->current() !== null) {
+            throw new RuntimeException('already impersonating');
+        }
+
         Gate::authorize('impersonate', $target);
 
         $targetPanel = PartnerPanels::normalizePanel($panelId);
@@ -64,15 +70,11 @@ final class ImpersonationSession
             throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
         }
 
-        if ($this->current() !== null) {
-            throw new RuntimeException('already impersonating');
-        }
-
         $originalUserId = $actor->getKey();
         $originalPanelId = $sourcePanel;
 
         /** @var Store $requestSession */
-        $requestSession = request()->session();
+        $requestSession = app('session.store');
         $requestSession->invalidate();
 
         self::$suppressLoginEvent = true;
@@ -192,7 +194,7 @@ final class ImpersonationSession
 
         if (! $actor instanceof User
             || ! $actor->is_active
-            || $actor->trashed()
+            || $actor->isSoftDeleted()
             || ! app(Authority::class)->isSuperAdmin($actor)
         ) {
             $this->closeGrant($grant, 'actor_unavailable');
@@ -206,7 +208,7 @@ final class ImpersonationSession
         Auth::guard('web')->logout();
 
         /** @var Store $requestSession */
-        $requestSession = request()->session();
+        $requestSession = app('session.store');
         $requestSession->invalidate();
 
         self::$suppressLoginEvent = true;

@@ -95,7 +95,7 @@ final class UsersTable
                             'panel' => parse_url(PartnerPanels::url(PartnerPanels::panelFor($record) ?? 'dealer'), PHP_URL_HOST),
                             'minutes' => (int) config('identity.impersonation.ttl_minutes', 30),
                         ]))
-                        ->action(function (User $record): void {
+                        ->action(function (User $record, Action $action): void {
                             $panel = PartnerPanels::panelFor($record);
 
                             if ($panel === null) {
@@ -108,7 +108,7 @@ final class UsersTable
                             $actor = auth()->user();
                             ImpersonationSession::make()->start($actor, $record, $panel, 'admin');
 
-                            redirect()->to(PartnerPanels::url($panel));
+                            $action->redirect(PartnerPanels::url($panel), navigate: false);
                         }),
                     EditAction::make(),
                     DeleteAction::make(),

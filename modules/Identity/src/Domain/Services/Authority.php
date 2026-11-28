@@ -149,7 +149,7 @@ final class Authority
      */
     public function canImpersonate(User $actor, User $target): bool
     {
-        if (! $this->isSuperAdmin($actor) || ! $target->is_active || $target->trashed() || $this->isSuperAdmin($target)) {
+        if (! $this->isSuperAdmin($actor) || ! $target->is_active || $target->isSoftDeleted() || $this->isSuperAdmin($target)) {
             return false;
         }
 

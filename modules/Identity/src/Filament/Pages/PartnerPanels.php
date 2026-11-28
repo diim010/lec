@@ -85,7 +85,7 @@ final class PartnerPanels extends Page implements HasTable
                     ->sortable(),
                 TextColumn::make('panel')
                     ->label(__('identity::panels.fields.panel'))
-                    ->state(fn (User $record) => parse_url(PartnerPanelRegistry::url(PartnerPanelRegistry::panelFor($record) ?? 'dealer'), PHP_URL_HOST))
+                    ->state(fn (User $record): string => PartnerPanelRegistry::path(PartnerPanelRegistry::panelFor($record) ?? 'dealer'))
                     ->copyable()
                     ->placeholder('—'),
                 IconColumn::make('is_active')
@@ -111,7 +111,7 @@ final class PartnerPanels extends Page implements HasTable
             ->recordActions([
                 Action::make('open_panel')
                     ->label(fn (User $record): string => __('identity::impersonation.open_panel', [
-                        'panel' => (string) parse_url(PartnerPanelRegistry::url(PartnerPanelRegistry::panelFor($record) ?? 'dealer'), PHP_URL_HOST),
+                        'panel' => PartnerPanelRegistry::path(PartnerPanelRegistry::panelFor($record) ?? 'dealer'),
                     ]))
                     ->icon(Heroicon::OutlinedArrowRightOnRectangle)
                     ->color('primary')
@@ -121,7 +121,7 @@ final class PartnerPanels extends Page implements HasTable
                     ->modalDescription(fn (User $record): string => __('identity::impersonation.confirm_description', [
                         'name' => $record->name,
                         'role' => PartnerPanelRegistry::typeFor($record)?->getLabel() ?? '—',
-                        'panel' => parse_url(PartnerPanelRegistry::url(PartnerPanelRegistry::panelFor($record) ?? 'dealer'), PHP_URL_HOST),
+                        'panel' => PartnerPanelRegistry::path(PartnerPanelRegistry::panelFor($record) ?? 'dealer'),
                         'minutes' => (int) config('identity.impersonation.ttl_minutes', 30),
                     ]))
                     ->action(function (User $record, Action $action): void {

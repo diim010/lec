@@ -1,9 +1,10 @@
 @php
     use Modules\Identity\Application\PartnerPanels;
+    use Modules\Identity\Application\Services\ImpersonationSession;
     use Modules\Identity\Domain\Enums\PartnerType;
 
-    $grant = $grant ?? null;
-    $target = $target ?? ($user ?? null);
+    $grant = ImpersonationSession::make()->current();
+    $target = $grant?->target ?? auth()->user();
 
     $partnerType = null;
     if ($grant !== null && is_string($grant->target_panel)) {

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Modules\Core\Authorization\Roles;
 use Modules\Core\Domain\Concerns\HasPublicId;
 use Modules\Identity\Database\Factories\UserFactory;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
@@ -61,9 +62,32 @@ class User extends Authenticatable implements FilamentUser, HasName
         ];
     }
 
+    /**
+     * Unlike trashed(), this is safe on freshly created models where Laravel has not
+     * materialised the null `deleted_at` attribute in memory yet.
+     */
+    public function isSoftDeleted(): bool
+    {
+        return $this->getRawOriginal('deleted_at') !== null;
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->is_active && ($panel->getId() !== 'admin' || $this->roles()->exists());
+        if (! $this->is_active || $this->isSoftDeleted()) {
+            return false;
+        }
+
+        /** @var array<string, array{role: string, path: string}> $partnerPanels */
+        $partnerPanels = config('identity.impersonation.panels', []);
+
+        if (array_key_exists($panel->getId(), $partnerPanels)) {
+            // Super-admins enter partner panels only through an audited impersonation
+            // session, never with their own role.
+            return ! $this->hasRole(Roles::SUPER_ADMIN)
+                && $this->hasRole($partnerPanels[$panel->getId()]['role']);
+        }
+
+        return $panel->getId() !== 'admin' || $this->roles()->exists();
     }
 
     public function getFilamentName(): string

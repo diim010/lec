@@ -1,0 +1,286 @@
+<?php
+
+use Filament\Facades\Filament;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Modules\Identity\Application\Actions\SyncPermissions;
+use Modules\Identity\Application\PartnerPanels;
+use Modules\Identity\Application\Services\ImpersonationSession;
+use Modules\Identity\Domain\Models\ImpersonationGrant;
+use Modules\Identity\Domain\Models\User;
+use Spatie\Activitylog\Models\Activity;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
+
+beforeEach(fn () => Filament::setCurrentPanel('admin'));
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function makeImpersonationTarget(string $role, array $attributes = []): User
+{
+    SyncPermissions::make()->handle();
+
+    return tap(User::factory()->create($attributes), fn (User $user) => $user->assignRole(Role::findByName($role, 'web')));
+}
+
+function impersonateOverHttp(TestCase $test, User $actor, User $target, string $panel = 'dealer'): void
+{
+    $test->actingAs($actor)->post(route('identity.impersonation.start'), [
+        'target' => $target->public_id,
+        'panel' => $panel,
+    ])->assertRedirect(PartnerPanels::url($panel));
+
+    // Laravel's test client does not carry response cookies automatically; a browser does.
+    // Without this, the next request gets a new session id and correctly trips tamper checks.
+    $test->withCookie(config('session.cookie'), session()->getId());
+}
+
+it('starts an audited impersonation and redirects to the partner panel', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    $this->actingAs($admin)
+        ->post(route('identity.impersonation.start'), [
+            'target' => $dealer->public_id,
+            'panel' => 'dealer',
+        ])
+        ->assertRedirect(url('dealer'));
+
+    $grant = ImpersonationGrant::firstOrFail();
+
+    expect($grant->actor_id)->toBe($admin->id)
+        ->and($grant->target_id)->toBe($dealer->id)
+        ->and($grant->target_panel)->toBe('dealer')
+        ->and($grant->source_panel)->toBe('admin')
+        ->and($grant->guard)->toBe('web')
+        ->and($grant->ended_at)->toBeNull()
+        ->and((int) Auth::id())->toBe($dealer->id)
+        ->and(session('identity.impersonation.id'))->toBe($grant->public_id)
+        ->and(Activity::query()->where('event', 'impersonation.started')->count())->toBe(1);
+});
+
+it('rotates the session and refuses a grant pointer whose hash does not match the session', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+    $oldSessionId = session()->getId();
+
+    $this->actingAs($admin)->post(route('identity.impersonation.start'), [
+        'target' => $dealer->public_id,
+        'panel' => 'dealer',
+    ])->assertRedirect(url('dealer'));
+
+    $grant = ImpersonationGrant::firstOrFail();
+    $newSessionId = session()->getId();
+
+    expect($newSessionId)->not->toBe($oldSessionId)
+        ->and($grant->session_id_hash)->toBe(hash('sha256', $newSessionId))
+        ->and(ImpersonationSession::make()->current()?->public_id)->toBe($grant->public_id);
+
+    $grant->forceFill(['session_id_hash' => hash('sha256', $oldSessionId)])->save();
+
+    expect(ImpersonationSession::make()->current())->toBeNull();
+});
+
+it('forbids a non super-admin from starting an impersonation', function () {
+    $manager = $this->userWithPermissions(['identity.users.view', 'identity.users.update']);
+    $dealer = makeImpersonationTarget('dealer');
+
+    $this->actingAs($manager)->post(route('identity.impersonation.start'), [
+        'target' => $dealer->public_id,
+        'panel' => 'dealer',
+    ])->assertForbidden();
+
+    expect(ImpersonationGrant::query()->count())->toBe(0);
+});
+
+it('requires authentication to start an impersonation', function () {
+    $dealer = makeImpersonationTarget('dealer');
+
+    $this->post(route('identity.impersonation.start'), [
+        'target' => $dealer->public_id,
+        'panel' => 'dealer',
+    ])->assertRedirect(route('filament.admin.auth.login'));
+
+    expect(ImpersonationGrant::query()->count())->toBe(0);
+});
+
+it('rejects a request without a target or panel', function () {
+    $this->actingAs($this->superAdmin())
+        ->post(route('identity.impersonation.start'), [])
+        ->assertSessionHasErrors(['target', 'panel']);
+
+    expect(ImpersonationGrant::query()->count())->toBe(0);
+});
+
+it('rejects a target that is not a valid ulid', function () {
+    $this->actingAs($this->superAdmin())
+        ->post(route('identity.impersonation.start'), [
+            'target' => 'not-a-ulid',
+            'panel' => 'dealer',
+        ])
+        ->assertSessionHasErrors(['target']);
+});
+
+it('refuses to impersonate ineligible targets', function (string $setup, string $role, int $status) {
+    $admin = $this->superAdmin();
+
+    $target = match ($setup) {
+        'no-role' => User::factory()->create(),
+        'two-roles' => tap(User::factory()->create(), fn (User $user) => $user->assignRole(['dealer', 'distributor'])),
+        'inactive' => makeImpersonationTarget($role, ['is_active' => false]),
+        'deleted' => tap(makeImpersonationTarget($role), fn (User $user) => $user->delete()),
+        'super-admin' => $admin,
+    };
+
+    expect(Gate::forUser($admin)->allows('impersonate', $target))->toBeFalse()
+        ->and(PartnerPanels::isEligible($target))->toBeFalse();
+
+    $this->actingAs($admin)->post(route('identity.impersonation.start'), [
+        'target' => $target->public_id,
+        'panel' => $role,
+    ])->assertStatus($status);
+
+    expect(ImpersonationGrant::query()->count())->toBe(0);
+})->with([
+    'no partner role' => ['no-role', 'dealer', 403],
+    'two partner roles' => ['two-roles', 'dealer', 403],
+    'inactive partner' => ['inactive', 'dealer', 403],
+    'deleted partner' => ['deleted', 'dealer', 404],
+    'another super-admin' => ['super-admin', 'dealer', 403],
+]);
+
+it('only accepts allow-listed panel identifiers', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    $this->actingAs($admin);
+
+    expect(fn () => ImpersonationSession::make()->start($admin, $dealer, 'admin', 'admin'))
+        ->toThrow(InvalidArgumentException::class);
+
+    expect(fn () => ImpersonationSession::make()->start($admin, $dealer, '../../admin', 'admin'))
+        ->toThrow(InvalidArgumentException::class);
+
+    expect(ImpersonationGrant::query()->count())->toBe(0);
+});
+
+it('refuses to start a second impersonation from the same session', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+    $distributor = makeImpersonationTarget('distributor');
+
+    impersonateOverHttp($this, $admin, $dealer);
+
+    expect(fn () => ImpersonationSession::make()->start($admin, $distributor, 'distributor', 'admin'))
+        ->toThrow(RuntimeException::class, 'already impersonating');
+
+    expect(ImpersonationGrant::query()->count())->toBe(1);
+});
+
+it('restores the super-admin and closes the grant with an audit event on exit', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+    $grant = ImpersonationGrant::firstOrFail();
+
+    $this->post(route('identity.impersonation.end'))->assertRedirect(url('admin'));
+
+    $grant->refresh();
+
+    expect((int) Auth::id())->toBe($admin->id)
+        ->and($grant->end_reason)->toBe('manual')
+        ->and($grant->ended_at)->not->toBeNull()
+        ->and(session('identity.impersonation.id'))->toBeNull()
+        ->and(Activity::query()->where('event', 'impersonation.ended')->count())->toBe(1);
+});
+
+it('expires an impersonation and returns the actor to the admin panel', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+    $grant = ImpersonationGrant::firstOrFail();
+    $grant->forceFill(['expires_at' => now()->subMinute()])->save();
+
+    $this->get(url('dealer'))
+        ->assertRedirect(url('admin'))
+        ->assertSessionHas('error', __('identity::impersonation.expired'));
+
+    $grant->refresh();
+
+    expect((int) Auth::id())->toBe($admin->id)
+        ->and($grant->end_reason)->toBe('expired')
+        ->and(session('identity.impersonation.id'))->toBeNull();
+});
+
+it('terminates the grant and denies access when an impersonation leaves its panel', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+    $grant = ImpersonationGrant::firstOrFail();
+
+    $this->get(url('distributor'))->assertForbidden();
+
+    $grant->refresh();
+
+    expect($grant->ended_at)->not->toBeNull()
+        ->and($grant->end_reason)->toBe('context_mismatch')
+        ->and(Activity::query()->where('event', 'impersonation.denied')->count())->toBeGreaterThan(0);
+});
+
+it('denies privileged abilities for the duration of an impersonation', function (string $ability) {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+
+    expect(Gate::forUser($dealer)->allows($ability, $dealer))->toBeFalse();
+})->with([
+    'impersonate' => ['impersonate'],
+    'delete users' => ['identity.users.delete'],
+    'update users' => ['identity.users.update'],
+    'restore users' => ['identity.users.restore'],
+    'manage roles' => ['identity.roles.viewAny'],
+    'manage tokens' => ['identity.tokens.viewAny'],
+]);
+
+it('does not grant privileges that the target does not already have', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+
+    expect(Gate::forUser($dealer)->allows('identity.users.viewAny'))->toBeFalse()
+        ->and(Gate::forUser($dealer)->allows('viewAny', User::class))->toBeFalse();
+});
+
+it('escapes the impersonated user name in the banner', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer', ['name' => '<script>alert("xss")</script>']);
+
+    impersonateOverHttp($this, $admin, $dealer);
+
+    $this->followingRedirects()
+        ->get(url('dealer'))
+        ->assertOk()
+        ->assertSee('&lt;script&gt;', false)
+        ->assertDontSee('<script>alert("xss")</script>', false)
+        ->assertSee('data-testid="impersonation-banner"', false);
+});
+
+it('closes an active grant on logout without restoring the actor', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+    $grant = ImpersonationGrant::firstOrFail();
+
+    Auth::guard('web')->logout();
+
+    expect($grant->fresh()->end_reason)->toBe('logout')
+        ->and(session('identity.impersonation.id'))->toBeNull()
+        ->and(Activity::query()->where('event', 'impersonation.ended')->count())->toBe(1);
+});
