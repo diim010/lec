@@ -24,6 +24,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Modules\Core\Filament\NavigationGroup;
 use Modules\Core\Modules\ModuleRegistry;
 use Modules\Core\Modules\ModuleServiceProvider;
+use Modules\Identity\Http\Middleware\EnsureImpersonationContext;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -79,6 +80,7 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->navigationGroups(self::navigationGroups())
             ->renderHook(PanelsRenderHook::TOPBAR_START, self::environmentBadgeHook())
+            ->renderHook(PanelsRenderHook::BODY_START, fn () => view('identity::impersonation.banner'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->widgets([
@@ -89,6 +91,7 @@ class AdminPanelProvider extends PanelProvider
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 AuthenticateSession::class,
+                EnsureImpersonationContext::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
                 SubstituteBindings::class,

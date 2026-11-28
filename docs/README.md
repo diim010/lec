@@ -25,6 +25,8 @@
 | [users/10-users-and-roles.md](users/10-users-and-roles.md) | Пользователи, роли, права, API-токены, журнал действий |
 | [users/11-tenancy.md](users/11-tenancy.md) | Модуль Tenancy: тенанты и дистрибьюторы |
 | [users/12-api-quickstart.md](users/12-api-quickstart.md) | Быстрый старт интеграции по REST API |
+| [users/13-marketing.md](users/13-marketing.md) | Акции, сегменты, кампании; движок скидок и ограничения текущей версии |
+| [users/14-analytics-and-social.md](users/14-analytics-and-social.md) | Analytics и SocialPromotion: что уже есть, а что только в roadmap |
 
 Глубокая IA админки (контракт для дизайна и разработки) — [ux/admin-ia.md](ux/admin-ia.md). Персоны — [spec/personas.md](spec/personas.md).
 
@@ -43,6 +45,8 @@
 | [development/06-testing.md](development/06-testing.md) | Pest 4, сьюты, фабрики, запуск, тестовая БД |
 | [development/07-code-quality.md](development/07-code-quality.md) | Pint, PHPStan, deptrac, `composer ci` |
 | [development/08-contributing.md](development/08-contributing.md) | Git-воркфлоу, стиль кода, конвенции, ADR, правила проекта |
+| [development/09-marketing-module.md](development/09-marketing-module.md) | Движок промо, DTO, условия/действия, сегменты, расхождения с ADR-0011 |
+| [development/10-module-status.md](development/10-module-status.md) | Фактическое состояние всех модулей и roadmap-фаз |
 
 ---
 
@@ -54,7 +58,7 @@
 | [architecture/api.md](architecture/api.md) | Каталог REST API v1 |
 | [architecture/data-model.md](architecture/data-model.md) | Модель данных |
 | [architecture/module-contracts.md](architecture/module-contracts.md) | Контракты между модулями и события |
-| [adr/](adr/README.md) | Architecture Decision Records (0001–0010) |
+| [adr/](adr/README.md) | Architecture Decision Records (0001–0012) |
 | [ux/](ux/admin-ia.md) | Информационная архитектура админ-панели |
 | [spec/](spec/backlog.md) | Discovery: бэклог, персоны, трассируемость |
 | [spec/roadmap-marketing-social-analytics.md](spec/roadmap-marketing-social-analytics.md) | Roadmap и список задач: маркетинг, продвижение в соцсетях, аналитика |

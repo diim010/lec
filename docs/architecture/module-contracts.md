@@ -532,6 +532,8 @@ interface ReplenishmentPlanner
 
 ## Marketing
 
+> **Статус (2026-11-28):** ниже — целевые контракты. Фактически реализован только `SegmentMembership` (`EloquentSegmentMembership`); `CouponValidator`, `LoyaltyService` и `PromotionAdjuster` пока не реализованы (модуля Sales нет). Канонический расчёт сейчас — `Application\Actions\EvaluatePromotions`; подробности — [../development/09-marketing-module.md](../development/09-marketing-module.md).
+
 ```php
 namespace Modules\Marketing\Domain\Contracts;
 

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'sections' => ['identity' => 'Identity', 'rules' => 'Rules'],
     'label' => 'Promotion',
     'plural' => 'Promotions',
     'fields' => [

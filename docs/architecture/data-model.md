@@ -872,6 +872,8 @@ erDiagram
 
 ## 13. Marketing (`mkt_`)
 
+> **Статус (2026-11-28): целевая модель.** Реализовано только подмножество: `mkt_promotions`, `mkt_segments`, `mkt_segment_members`, `mkt_campaigns`, `mkt_campaign_promotions`. Таблиц `mkt_coupons`, `mkt_promotion_redemptions`, `mkt_loyalty_*` и перечисленных ниже расширенных полей пока нет. Фактические колонки и расхождения с планом — в [../development/09-marketing-module.md](../development/09-marketing-module.md).
+
 ```mermaid
 erDiagram
   mkt_promotions ||--o{ mkt_coupons : has

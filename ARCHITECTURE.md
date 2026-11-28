@@ -98,7 +98,7 @@ modules/<Name>/
                     └───────────┘    └───────────┘
 ```
 
-Current modules: **Core**, **Identity**, **Localization**, **Tax**, **Customer**, **Catalog**, **Pricing**, **Inventory**, **Tenancy**. Planned (composer PSR-4 reserved, no code yet): Sales, Finance, B2B, Procurement, Marketing.
+Current modules: **Core**, **Identity**, **Tenancy**, **Localization**, **Tax**, **Customer**, **Catalog**, **Inventory**, **Marketing** (partial: promotions, segments, campaigns), **Pricing**, plus skeletons **Analytics** and **SocialPromotion**. Planned (composer PSR-4 reserved, no code yet): Sales, Finance, B2B, Procurement. See `docs/development/10-module-status.md` for the verified state.
 
 ## Boundary Enforcement
 
@@ -194,7 +194,7 @@ API routes are registered per-module in `routes/api.php`, auto-prefixed under `a
 
 Modules register their Filament resources, pages, and widgets automatically (`modules/<Name>/src/Filament/{Clusters,Resources,Pages,Widgets}`). Filament 5 `/admin`, `->topNavigation()`, SPA mode. Navigation groups (`Modules\Core\Filament\NavigationGroup`) by business area:
 - **Sales** — sales screens (as modules are enabled)
-- **Commerce** — clusters: Catalog, Customers & B2B, Marketing
+- **Commerce** — clusters: Catalog, Customers & B2B, Marketing (promotions, segments, campaigns)
 - **Erp** — cluster: Warehouse & Procurement (inventory)
 - **System** — cluster: Settings, plus Users, Roles, Webhooks, Audit Log, Tenancy
 
@@ -304,9 +304,12 @@ Full ADRs in `docs/adr/`.
 │   ├── Tax/                      # tax zones, classes, rates, rules, calculator
 │   ├── Customer/                 # customers, groups, addresses
 │   ├── Catalog/                  # products, variants, categories, brands, attributes, options
-│   ├── Pricing/                  # price lists, rules, price resolver
 │   ├── Inventory/                # warehouses, stock, reservations, movements
-│   └── Tenancy/                  # tenants, distributors (super-admin only)
+│   ├── Marketing/                # promotions, segments, campaigns (partial)
+│   ├── Pricing/                  # price lists, rules, price resolver
+│   ├── Tenancy/                  # tenants, distributors (super-admin only)
+│   ├── Analytics/                # skeleton: permissions only
+│   └── SocialPromotion/          # skeleton: permissions only
 ├── config/                       # Laravel config files
 ├── database/                     # global migrations, seeders
 ├── docs/                         # docs hub: users/, development/, adr/, architecture/, ux/, spec/, qa/

@@ -14,6 +14,8 @@
 | [06-testing.md](06-testing.md) | Pest 4, сьюты, фабрики, запуск, тестовая БД |
 | [07-code-quality.md](07-code-quality.md) | Pint, PHPStan, deptrac, `composer ci` |
 | [08-contributing.md](08-contributing.md) | Git-воркфлоу, стиль, конвенции, ADR, правила проекта |
+| [09-marketing-module.md](09-marketing-module.md) | Marketing: промо-движок, сегменты, кампании, тесты, расхождения с планом |
+| [10-module-status.md](10-module-status.md) | Что реально реализовано: все модули, фазы roadmap, как проверить |
 
 ## Быстрая навигация по справочникам
 

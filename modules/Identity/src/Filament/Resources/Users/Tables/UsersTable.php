@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Filament\Resources\Users\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
@@ -23,7 +24,10 @@ use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Gate;
 use Modules\Identity\Application\Actions\DeactivateUsers;
+use Modules\Identity\Application\PartnerPanels;
+use Modules\Identity\Application\Services\ImpersonationSession;
 use Modules\Identity\Domain\Models\User;
 
 final class UsersTable
@@ -75,6 +79,37 @@ final class UsersTable
             ->recordActions([
                 ViewAction::make(),
                 ActionGroup::make([
+                    Action::make('open_panel')
+                        ->label(fn (User $record): string => __('identity::impersonation.open_panel', [
+                            'panel' => (string) parse_url(PartnerPanels::url(PartnerPanels::panelFor($record) ?? 'dealer'), PHP_URL_HOST),
+                        ]))
+                        ->icon(Heroicon::OutlinedArrowRightOnRectangle)
+                        ->color('primary')
+                        ->authorize('impersonate')
+                        ->visible(fn (User $record): bool => Gate::allows('impersonate', $record))
+                        ->requiresConfirmation()
+                        ->modalHeading(fn (User $record): string => __('identity::impersonation.confirm_heading', ['name' => $record->name]))
+                        ->modalDescription(fn (User $record): string => __('identity::impersonation.confirm_description', [
+                            'name' => $record->name,
+                            'role' => PartnerPanels::typeFor($record)?->getLabel() ?? '—',
+                            'panel' => parse_url(PartnerPanels::url(PartnerPanels::panelFor($record) ?? 'dealer'), PHP_URL_HOST),
+                            'minutes' => (int) config('identity.impersonation.ttl_minutes', 30),
+                        ]))
+                        ->action(function (User $record): void {
+                            $panel = PartnerPanels::panelFor($record);
+
+                            if ($panel === null) {
+                                Notification::make()->title(__('identity::impersonation.denied'))->danger()->send();
+
+                                return;
+                            }
+
+                            /** @var User $actor */
+                            $actor = auth()->user();
+                            ImpersonationSession::make()->start($actor, $record, $panel, 'admin');
+
+                            redirect()->to(PartnerPanels::url($panel));
+                        }),
                     EditAction::make(),
                     DeleteAction::make(),
                     RestoreAction::make(),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Marketing\Domain\Services;
 
+use Modules\Marketing\Application\Data\CartLineData;
 use Modules\Marketing\Application\Data\CartSnapshotData;
 
 /**
@@ -75,7 +76,7 @@ final class PromotionConditionEvaluator
     }
 
     /**
-     * @param  callable(\Modules\Marketing\Application\Data\CartLineData): bool  $predicate
+     * @param  callable(CartLineData): bool  $predicate
      */
     private function anyLine(CartSnapshotData $cart, callable $predicate): bool
     {

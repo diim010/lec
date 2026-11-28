@@ -36,7 +36,7 @@ final class EloquentSegmentMembership implements SegmentMembership
             customerId: $customerId,
             customerGroupId: $customer->groupId,
             attributes: [
-                'customer_type' => $customer->type instanceof \BackedEnum ? $customer->type->value : (string) $customer->type,
+                'customer_type' => $customer->type->value,
                 'accepts_marketing' => $customer->acceptsMarketing,
             ],
         );

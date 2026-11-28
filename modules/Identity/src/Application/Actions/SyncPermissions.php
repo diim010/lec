@@ -33,6 +33,12 @@ final class SyncPermissions extends Action
 
         Role::findOrCreate(Roles::SUPER_ADMIN, $guard);
 
+        // Partner roles carry no permissions: they only select the Filament panel a
+        // super-admin may impersonate into.
+        foreach (['dealer', 'distributor', 'sales-rep'] as $partnerRole) {
+            Role::findOrCreate($partnerRole, $guard);
+        }
+
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         return ['created' => $created, 'total' => count($this->registry->all())];

@@ -32,6 +32,13 @@ final class UserPolicy extends ResourcePolicy
         return parent::restore($user, $record) && $this->outranks($user, $record);
     }
 
+    public function impersonate(Authenticatable $user, Model $record): bool
+    {
+        return $user instanceof User
+            && $record instanceof User
+            && app(Authority::class)->canImpersonate($user, $record);
+    }
+
     private function outranks(Authenticatable $user, Model $record): bool
     {
         return $user instanceof User && $record instanceof User && app(Authority::class)->canManageUser($user, $record);

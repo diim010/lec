@@ -1,7 +1,7 @@
 # Roadmap: маркетинг, продвижение в соцсетях и аналитика
 
 > Статус: **черновик для согласования** · v0.3 · 2026-11-28
-> Прогресс: **P0 (контракты и скелеты) выполнен** — ADR-0011/0012 приняты, модули Marketing / SocialPromotion / Analytics зарегистрированы, `permissions:sync` и `module:boundaries` зелёные, расхождения X-008 сняты. Далее — P1.
+> Прогресс: **P0 выполнен**, **P1 частично выполнен** (2026-11-28) — ADR-0011/0012 приняты, модули Marketing / SocialPromotion / Analytics зарегистрированы, `permissions:sync` и `module:boundaries` зелёные; в Marketing есть движок промо, сегменты, кампании, Filament и 44 теста (включая права и безопасность). Далее — завершение P1 (интеграция с корзиной Sales, UI dry-run) и P2.
 > Документ — план, а не описание сделанного. Код, конфигурация и зависимости этим файлом не меняются.
 > Источники: [backlog.md](backlog.md) (MKT-001…006), [traceability.md](traceability.md), [personas.md](personas.md) (P4), [ux/admin-ia.md](../ux/admin-ia.md), [architecture/module-contracts.md](../architecture/module-contracts.md), [architecture/data-model.md](../architecture/data-model.md), ADR [0001](../adr/0001-modular-monolith-and-module-boundaries.md), [0007](../adr/0007-domain-events-and-transactional-outbox.md), [0009](../adr/0009-commerce-context-object.md), [0010](../adr/0010-extension-points-and-dependency-inversion.md), [ARCHITECTURE.md](../../ARCHITECTURE.md), [development/03-module-system.md](../development/03-module-system.md), [qa/phase-3-gate.md](../qa/phase-3-gate.md), `PRODUCT.md` делерской витрины.
 
@@ -13,9 +13,10 @@
 
 | Состояние | Модули | Следствие |
 |---|---|---|
-| Реализованы | Core, Identity, Localization, Tax, Customer, Catalog, Pricing, Inventory, **Tenancy** | Это единственная опора для новых модулей |
-| PSR-4 зарезервирован, каталогов нет | Sales, Finance, B2B, Procurement, **Marketing** | Marketing не может быть сдан до появления Sales |
-| Не зарезервированы даже в PSR-4 | **SocialPromotion**, **Analytics** | Нужно одобрение правки `composer.json` (правило проекта: зависимости без согласования не меняем) |
+| Реализованы | Core, Identity, Localization, Tax, Customer, Catalog, Pricing, Inventory, **Tenancy** | Опора для новых модулей |
+| Реализовано частично (2026-11-28) | **Marketing**: движок `EvaluatePromotions`, сегменты, кампании, Filament, демо-сидер, 44 теста (права/безопасность включены); REST API/купоны/лояльность — нет | P1 близок к завершению; P2 блокируется модулем Sales. См. [../development/09-marketing-module.md](../development/09-marketing-module.md) |
+| Каркас (2026-11-28) | **Analytics**, **SocialPromotion**: `module.json`, provider, permissions; таблиц/экранов/API нет | P3/P4 не начаты; решения зафиксированы в ADR-0012 |
+| PSR-4 зарезервирован, каталогов нет | Sales, Finance, B2B, Procurement | Marketing не может быть сдан до появления Sales; правка composer уже согласована для Analytics/SocialPromotion/Marketing |
 
 `Sales\CartAdjuster`, `Sales\OrderReader`, `CartSnapshot` и события `sales.order.*` — единственный легальный способ применить промо и баллы и измерить результат. `Sales` ещё не реализован → фазы 1–2 имеют внешний prerequisite (X-000).
 
@@ -67,9 +68,9 @@ North Star: **доля заказов с управляемого маркети
 
 | Модуль | Префикс таблиц | `depends_on` | Обоснование |
 |---|---|---|---|
-| `Marketing` | `mkt_` | Core, Localization, Customer, Catalog, **Sales** | реализует `Sales\CartAdjuster`; `Catalog` — условия по категориям с предками; `Customer` — сегменты и согласие. Pricing **не нужен**: промо корзины — не шаг цены |
+| `Marketing` | `mkt_` | Core, Localization, Customer, Catalog (факт); **Sales** — цель P2 | реализует `Sales\CartAdjuster`; `Catalog` — условия по категориям с предками; `Customer` — сегменты и согласие. Pricing **не нужен**: промо корзины — не шаг цены |
 | `SocialPromotion` | `social_` | Core, Localization, Customer, Catalog, Tenancy | контент из Catalog, согласие из Customer, локаль/валюта из Localization, субдомен из Tenancy. **Не зависит от Marketing и Sales** — интеграция через объявленные SocialPromotion extension-контракты и события |
-| `Analytics` | `analytics_` | **Core** | только `CommerceContext`, `Money`, `OutboxPublisher`, конверт события; tenant-измерение приходит как скаляр в payload. Запрещено `depends_on` на продюсеров: это вытягивает модули и ломает `MODULES_DISABLED` |
+| `Analytics` | `analytics_` | Core, Tenancy (факт); ADR-0012 | только `CommerceContext`, `Money`, `OutboxPublisher`, конверт события; tenant-измерение приходит как скаляр в payload. Запрещено `depends_on` на продюсеров: это вытягивает модули и ломает `MODULES_DISABLED` |
 
 `depends_on` означает «импортирую публичный API и вытягиваю модуль», а не «читаю события». Чтение событий — по имени через `core_inbox`, без зависимостей. Граф ацикличен; все три модуля — листья/промежуточные узлы без обратных рёбер.
 

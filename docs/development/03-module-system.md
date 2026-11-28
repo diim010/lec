@@ -83,6 +83,6 @@ php artisan permissions:sync
 
 ## Текущие модули
 
-**Core** (core) · **Identity** (core) · **Localization** · **Tax** · **Customer** · **Catalog** · **Pricing** · **Inventory** · **Tenancy**.
+**Core** (core) · **Identity** (core) · **Tenancy** · **Analytics** (каркас) · **Localization** · **Tax** · **Customer** · **Catalog** · **Inventory** · **Marketing** (частично) · **Pricing** · **SocialPromotion** (каркас).
 
-Composer резервирует PSR-4 для **Sales, Finance, B2B, Procurement, Marketing** (фаза 3), каталогов пока нет. Карта зависимостей — [../../ARCHITECTURE.md](../../ARCHITECTURE.md).
+Composer резервирует PSR-4 для **Sales, Finance, B2B, Procurement** — каталогов кода пока нет. Актуальная таблица статусов, зависимости и команды проверки — [10-module-status.md](10-module-status.md); карта зависимостей — [../../ARCHITECTURE.md](../../ARCHITECTURE.md).

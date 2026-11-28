@@ -23,6 +23,8 @@
 | Identity | [10-users-and-roles.md](10-users-and-roles.md) | Пользователи, роли, права, токены, журнал |
 | Tenancy | [11-tenancy.md](11-tenancy.md) | Тенанты и дистрибьюторы |
 | REST API | [12-api-quickstart.md](12-api-quickstart.md) | Интеграция внешних систем |
+| Marketing | [13-marketing.md](13-marketing.md) | Акции, условия/действия, сегменты, кампании |
+| Analytics / SocialPromotion | [14-analytics-and-social.md](14-analytics-and-social.md) | Каркасы модулей: метрики и соцпаблишинг пока не работают |
 
 ## Базовые понятия (глоссарий)
 

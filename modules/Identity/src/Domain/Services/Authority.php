@@ -141,4 +141,22 @@ final class Authority
     {
         return $actor->is($owner) || $this->canManageUser($actor, $owner);
     }
+
+    /**
+     * Impersonation is a privileged read-only support mode: only a super-admin may enter it,
+     * and only exactly one active, non-deleted partner user can be the target. The role list
+     * mirrors PartnerPanels::DEFINITIONS; the Domain layer must not import Application classes.
+     */
+    public function canImpersonate(User $actor, User $target): bool
+    {
+        if (! $this->isSuperAdmin($actor) || ! $target->is_active || $target->trashed() || $this->isSuperAdmin($target)) {
+            return false;
+        }
+
+        $partnerRoles = ['dealer', 'distributor', 'sales-rep'];
+
+        return $target->roles->pluck('name')
+            ->filter(static fn (string $role): bool => in_array($role, $partnerRoles, true))
+            ->count() === 1;
+    }
 }

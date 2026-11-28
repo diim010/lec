@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Marketing\Domain\Models;
 
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 final class SegmentMember extends Model
 {
-    /** @use HasFactory<\Illuminate\Database\Eloquent\Factories\Factory<SegmentMember>> */
+    /** @use HasFactory<Factory<SegmentMember>> */
     use HasFactory;
 
     protected $table = 'mkt_segment_members';

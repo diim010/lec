@@ -294,6 +294,8 @@
 
 ## Marketing
 
+> **Статус (2026-11-28): целевой каталог.** Фактически `modules/Marketing/routes/api.php` пуст — REST-эндпоинтов нет; работа идёт через Filament `/admin/marketing`. Реализован только движок расчёта промо ([../development/09-marketing-module.md](../development/09-marketing-module.md)); купоны, лояльность и события погашения пока не построены.
+
 | Метод | Путь | Ability | Примечания |
 |---|---|---|---|
 | GET | /api/v1/store/promotions | — | публичные активные промо канала (баннеры) |

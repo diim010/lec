@@ -37,8 +37,8 @@ modules/<Name>/
   database/ routes/api.php lang/{ru,en} tests/
 ```
 
-**Включённые модули** (`modules/`): Core (всегда), Identity (всегда, `"core": true`), Localization, Tax, Customer, Catalog, Pricing, Inventory, Tenancy.
-Composer содержит зарезервированные PSR-4-пространства для будущих модулей (Sales, Finance, B2B, Procurement, Marketing) — кода в них пока нет.
+**Включённые модули** (`modules/`): Core (всегда), Identity (всегда, `"core": true`), Tenancy, Localization, Tax, Customer, Catalog, Inventory, Marketing (частично), Pricing, а также каркасы Analytics и SocialPromotion.
+Composer содержит зарезервированные PSR-4-пространства для будущих модулей **Sales, Finance, B2B, Procurement** — кода в них пока нет. Фактическое состояние и команды проверки — [docs/development/10-module-status.md](docs/development/10-module-status.md).
 
 - **Границы модулей.** `php artisan module:boundaries` генерирует `deptrac.yaml` из `depends_on`. Модуль может использовать Core и *публичный* слой модулей, от которых зависит. CI падает на любом нарушении.
 - **Взаимодействие.** Синхронно через `Domain/Contracts`, привязанные в контейнере. Асинхронно через доменные события (`DomainEvent`), которые пишутся в transactional outbox и рассылаются слушателям и вебхукам (HMAC-подпись, ретраи, dead-letter).
@@ -104,7 +104,7 @@ Filament 5, `/admin`, топ-навигация. Группы: **Продажи*
 | 0. Discovery — `docs/spec/` | ✅ |
 | 1. Architecture — `docs/adr/`, `docs/architecture/`, `docs/ux/` | ✅ |
 | 2. Foundation — Core, Identity, инструменты, CI | ✅ гейт: `docs/qa/phase-2-gate.md` |
-| 3. Модули: Localization → Tax → Customer → Catalog → Pricing → Inventory → Sales → Finance → B2B → Procurement → Marketing | ⏳ гейт: `docs/qa/phase-3-gate.md` |
+| 3. Модули: Localization → Tax → Customer → Catalog → Pricing → Inventory; P0/P1 маркетинга (акции, сегменты, кампании) готовы; Sales/Finance/B2B/Procurement — впереди | ⏳ гейт: `docs/qa/phase-3-gate.md`, статус: [docs/development/10-module-status.md](docs/development/10-module-status.md) |
 
 ## Лицензия
 
