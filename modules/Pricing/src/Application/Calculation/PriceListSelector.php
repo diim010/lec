@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Pricing\Application\Calculation;
 
+use Illuminate\Support\Collection;
 use Modules\Core\Domain\Context\CommerceContext;
 use Modules\Core\Domain\Contracts\CurrencyProvider;
 use Modules\Core\Domain\Exceptions\DomainRuleViolation;
@@ -44,9 +45,9 @@ final class PriceListSelector implements PriceListResolver
     /**
      * Lists assigned to the context, most specific first.
      *
-     * @return \Illuminate\Support\Collection<int, PriceList>
+     * @return Collection<int, PriceList>
      */
-    private function assignedLists(CommerceContext $context): \Illuminate\Support\Collection
+    private function assignedLists(CommerceContext $context): Collection
     {
         $matches = fn (string $column, ?int $value): \Closure => fn ($q) => $value === null
             ? $q->whereNull($column)
@@ -70,9 +71,9 @@ final class PriceListSelector implements PriceListResolver
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, PriceList>
+     * @return Collection<int, PriceList>
      */
-    private function defaultLists(): \Illuminate\Support\Collection
+    private function defaultLists(): Collection
     {
         return PriceList::query()
             ->effective()

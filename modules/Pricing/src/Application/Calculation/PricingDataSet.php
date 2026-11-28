@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Pricing\Application\Calculation;
 
 use DateTimeImmutable;
+use Modules\Catalog\Application\Data\VariantData;
 use Modules\Catalog\Domain\Contracts\ProductCatalog;
 use Modules\Core\Domain\Contracts\CurrencyProvider;
 use Modules\Core\Domain\Money\ExchangeRateSnapshot;
@@ -26,7 +27,7 @@ final class PricingDataSet implements PriceDataSource
     /** @var array<int, ?VariantFacts> */
     private array $facts = [];
 
-    /** @var array<int, \Modules\Catalog\Application\Data\VariantData>|null */
+    /** @var array<int, VariantData>|null */
     private ?array $variants = null;
 
     /** @var array<int, array{int, list<int>}> productId => [brandId, categoryIds] */

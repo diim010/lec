@@ -34,6 +34,10 @@ final class EnsureImpersonationContext
         $grant = ImpersonationGrant::findByPublicId($publicId);
 
         if ($grant === null) {
+            // A stale pointer has no recoverable grant: clear it and log out so the
+            // request cannot fall into a permanent 403 loop with no visible exit.
+            $sessions->forgetPointer();
+            Auth::guard('web')->logout();
             $this->deny($request, null, 'grant_missing');
         }
 
@@ -41,6 +45,11 @@ final class EnsureImpersonationContext
 
         if ($active === null) {
             if ($grant->ended_at === null && ! $grant->isActiveAt(now())) {
+                if (! hash_equals($grant->session_id_hash, hash('sha256', $request->session()->getId()))) {
+                    $sessions->terminate($grant, 'context_mismatch');
+                    $this->deny($request, $grant, 'expired_context_mismatch');
+                }
+
                 try {
                     $sessions->expire($grant);
                 } catch (RuntimeException) {

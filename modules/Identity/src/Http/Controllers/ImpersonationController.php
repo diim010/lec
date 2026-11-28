@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Identity\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use Modules\Identity\Application\PartnerPanels;
 use Modules\Identity\Application\Services\ImpersonationSession;
 use Modules\Identity\Domain\Models\User;
@@ -23,7 +25,13 @@ final class ImpersonationController
 
         abort_if($target === null, 404);
 
-        $grant = $sessions->start($actor, $target, $request->string('panel')->toString(), 'admin');
+        try {
+            $grant = $sessions->start($actor, $target, $request->string('panel')->toString(), 'admin');
+        } catch (InvalidArgumentException) {
+            throw ValidationException::withMessages([
+                'panel' => __('identity::impersonation.invalid_target_panel'),
+            ]);
+        }
 
         return redirect()->to(PartnerPanels::url($grant->target_panel));
     }

@@ -145,7 +145,7 @@ final class Authority
     /**
      * Impersonation is a privileged read-only support mode: only a super-admin may enter it,
      * and only exactly one active, non-deleted partner user can be the target. The role list
-     * mirrors PartnerPanels::DEFINITIONS; the Domain layer must not import Application classes.
+     * mirrors PartnerPanels::definitions(); the Domain layer must not import Application classes.
      */
     public function canImpersonate(User $actor, User $target): bool
     {

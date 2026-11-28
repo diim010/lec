@@ -236,7 +236,7 @@ describe('prices', function () {
         $price = F::price($other, $this->variant, 500);
 
         $this->getJson("{$this->url}/{$price->public_id}")->assertNotFound();
-        $this->getJson("/api/v1/admin/price-lists/unknown/prices")->assertNotFound();
+        $this->getJson('/api/v1/admin/price-lists/unknown/prices')->assertNotFound();
         $this->deleteJson("{$this->url}/{$price->public_id}")->assertNotFound();
     });
 });

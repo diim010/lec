@@ -70,6 +70,14 @@ final class ImpersonationSession
             throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
         }
 
+        // The panel belongs to the target's canonical partner role. Without this check a
+        // mismatched grant would strand the session outside every panel it can access.
+        $expectedPanel = PartnerPanels::panelFor($target);
+
+        if ($expectedPanel === null || $expectedPanel !== $targetPanel) {
+            throw new InvalidArgumentException("Target [{$target->public_id}] does not belong to panel [{$panelId}].");
+        }
+
         $originalUserId = $actor->getKey();
         $originalPanelId = $sourcePanel;
 
@@ -243,6 +251,11 @@ final class ImpersonationSession
         }
 
         $grant->forceFill(['ended_at' => now(), 'end_reason' => $reason])->save();
+    }
+
+    public function forgetPointer(): void
+    {
+        $this->clearSessionKeys();
     }
 
     private function clearSessionKeys(): void

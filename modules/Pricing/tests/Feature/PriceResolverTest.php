@@ -5,12 +5,16 @@ use Modules\Catalog\Application\Data\OptionPriceModifier;
 use Modules\Catalog\Domain\Enums\PriceModifierType;
 use Modules\Catalog\Domain\Models\Brand;
 use Modules\Catalog\Domain\Models\Category;
+use Modules\Catalog\Domain\Models\Product;
+use Modules\Core\Domain\Exceptions\DomainRuleViolation;
 use Modules\Core\Domain\Money\Money;
 use Modules\Localization\Database\Seeders\LocalizationSeeder;
+use Modules\Pricing\Application\Calculation\PsychologicalRounding;
 use Modules\Pricing\Application\Data\PriceRequest;
 use Modules\Pricing\Domain\Contracts\PriceListResolver;
 use Modules\Pricing\Domain\Contracts\PriceResolver;
 use Modules\Pricing\Domain\Exceptions\PriceNotFound;
+use Modules\Pricing\Domain\Models\Price;
 use Modules\Pricing\Domain\Models\PriceRule;
 use Modules\Pricing\Tests\Support\PricingFixtures as F;
 
@@ -92,7 +96,7 @@ describe('price list resolution', function () {
     it('fails clearly when the installation has no list at all', function () {
         $this->retail->delete();
 
-        expect(fn () => ($this->price)())->toThrow(Modules\Core\Domain\Exceptions\DomainRuleViolation::class);
+        expect(fn () => ($this->price)())->toThrow(DomainRuleViolation::class);
     });
 
     it('takes missing prices from the parent list', function () {
@@ -127,7 +131,7 @@ describe('tiers and validity', function () {
 
     it('rejects non-numeric and non-positive quantities', function () {
         foreach (['0', '-1', 'abc', '1e3', '', '1.23456'] as $bad) {
-            expect(fn () => ($this->price)($bad))->toThrow(Modules\Core\Domain\Exceptions\DomainRuleViolation::class);
+            expect(fn () => ($this->price)($bad))->toThrow(DomainRuleViolation::class);
         }
     });
 
@@ -135,8 +139,8 @@ describe('tiers and validity', function () {
         $variant = F::variant('WINDOW');
         $list = $this->retail;
         $base = ['price_list_id' => $list->id, 'variant_id' => $variant->id, 'min_quantity' => '1'];
-        Modules\Pricing\Domain\Models\Price::factory()->create([...$base, 'price' => Money::ofMinor(70000, 'RUB'), 'valid_to' => now()->addDay()]);
-        Modules\Pricing\Domain\Models\Price::factory()->create([...$base, 'price' => Money::ofMinor(120000, 'RUB'), 'valid_from' => now()->addDay()]);
+        Price::factory()->create([...$base, 'price' => Money::ofMinor(70000, 'RUB'), 'valid_to' => now()->addDay()]);
+        Price::factory()->create([...$base, 'price' => Money::ofMinor(120000, 'RUB'), 'valid_from' => now()->addDay()]);
 
         $now = $this->resolver->price(new PriceRequest('w', $variant->id), F::context());
         $this->travel(2)->days();
@@ -290,7 +294,7 @@ describe('price rules', function () {
         $parent = Category::factory()->create();
         $child = Category::factory()->under($parent)->create();
         $brand = Brand::factory()->create();
-        $product = Modules\Catalog\Domain\Models\Product::query()->findOrFail($this->variant->product_id);
+        $product = Product::query()->findOrFail($this->variant->product_id);
         $product->categories()->attach($child->id);
         $product->forceFill(['brand_id' => $brand->id])->save();
         $otherVariant = F::variant('ELSEWHERE');
@@ -406,13 +410,13 @@ describe('invariants', function () {
 
     it('keeps the psychological rounding promises', function () {
         foreach (range(1, 2000, 7) as $minor) {
-            $ending = Modules\Pricing\Application\Calculation\PsychologicalRounding::apply(Money::ofMinor($minor, 'EUR'), ['strategy' => 'ending', 'ending' => 99])->minor;
-            $step = Modules\Pricing\Application\Calculation\PsychologicalRounding::apply(Money::ofMinor($minor, 'EUR'), ['strategy' => 'step', 'step' => 50])->minor;
+            $ending = PsychologicalRounding::apply(Money::ofMinor($minor, 'EUR'), ['strategy' => 'ending', 'ending' => 99])->minor;
+            $step = PsychologicalRounding::apply(Money::ofMinor($minor, 'EUR'), ['strategy' => 'step', 'step' => 50])->minor;
 
             expect($ending % 100)->toBe(99)->and($ending)->toBeGreaterThanOrEqual($minor)->and($ending - $minor)->toBeLessThan(100)
                 ->and($step % 50)->toBe(0)->and(abs($step - $minor))->toBeLessThanOrEqual(25);
         }
 
-        expect(Modules\Pricing\Application\Calculation\PsychologicalRounding::apply(Money::ofMinor(0, 'EUR'), ['strategy' => 'ending', 'ending' => 99])->minor)->toBe(0);
+        expect(PsychologicalRounding::apply(Money::ofMinor(0, 'EUR'), ['strategy' => 'ending', 'ending' => 99])->minor)->toBe(0);
     });
 });

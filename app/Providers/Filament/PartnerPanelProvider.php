@@ -68,13 +68,15 @@ abstract class PartnerPanelProvider extends PanelProvider
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 AuthenticateSession::class,
-                EnsureImpersonationContext::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            // Persistent so Livewire's signed snapshot path is replayed through the
+            // same context check on every component update.
+            ->middleware([EnsureImpersonationContext::class], isPersistent: true)
             ->authMiddleware([
                 Authenticate::class,
             ])

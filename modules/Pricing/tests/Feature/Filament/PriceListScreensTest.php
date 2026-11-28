@@ -1,9 +1,9 @@
 <?php
 
 use Filament\Actions\Testing\TestAction;
+use Filament\Facades\Filament;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Filament\Facades\Filament;
 use Livewire\Livewire;
 use Modules\Core\Filament\Clusters\CatalogCluster;
 use Modules\Localization\Database\Seeders\LocalizationSeeder;
@@ -169,7 +169,7 @@ describe('prices relation manager', function () {
             ->assertNotified(__('pricing::prices.import.failed'));
         expect(Price::query()->where('min_quantity', 1)->where('variant_id', $this->variant->id)->sole()->price->minor)->toBe(199990);
 
-        pricesManager($this->list)->callAction(TestAction::make('import')->table(), ['data' => "SKU-100;1;-3"])->assertNotified(__('pricing::prices.import.failed'));
+        pricesManager($this->list)->callAction(TestAction::make('import')->table(), ['data' => 'SKU-100;1;-3'])->assertNotified(__('pricing::prices.import.failed'));
     });
 
     it('filters tiers and validity states', function () {

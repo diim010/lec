@@ -1,10 +1,10 @@
 <?php
 
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Modules\Core\Http\ProblemDetails;
 use Modules\Identity\Http\Middleware\EnsureImpersonationContext;
 
@@ -22,10 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // The application has no global `login` route; guests belong in the admin panel.
         $middleware->redirectTo(guests: fn () => route('filament.admin.auth.login'));
 
-        // Runs before panel role checks so an escaped support session is always
-        // terminated and audited, even when the destination panel would deny access.
-        $middleware->web(append: EnsureImpersonationContext::class);
-        $middleware->prependToPriorityList(ShareErrorsFromSession::class, EnsureImpersonationContext::class);
+        // Panel route checks must see an escaped impersonation before Filament's
+        // Authenticate can redirect to the wrong panel's login page. This only affects
+        // ordering; the check itself is registered per panel (and for Livewire replay).
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureImpersonationContext::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

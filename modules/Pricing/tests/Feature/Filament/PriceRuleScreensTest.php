@@ -1,9 +1,9 @@
 <?php
 
 use Filament\Actions\Testing\TestAction;
+use Filament\Facades\Filament;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Filament\Facades\Filament;
 use Livewire\Livewire;
 use Modules\Localization\Database\Seeders\LocalizationSeeder;
 use Modules\Pricing\Domain\Enums\PriceRuleActionType;

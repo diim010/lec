@@ -34,7 +34,7 @@ final class PriceRuleFormState
 
     /**
      * @param  array<string, mixed>  $data  form state (amount rows already dehydrated to minor units)
-     * @return array<string, mixed>  attributes for SavePriceRule
+     * @return array<string, mixed> attributes for SavePriceRule
      */
     public static function toAttributes(array $data): array
     {

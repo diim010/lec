@@ -3,11 +3,13 @@
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Livewire\Mechanisms\PersistentMiddleware\PersistentMiddleware;
 use Modules\Identity\Application\Actions\SyncPermissions;
 use Modules\Identity\Application\PartnerPanels;
 use Modules\Identity\Application\Services\ImpersonationSession;
 use Modules\Identity\Domain\Models\ImpersonationGrant;
 use Modules\Identity\Domain\Models\User;
+use Modules\Identity\Http\Middleware\EnsureImpersonationContext;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -283,4 +285,59 @@ it('closes an active grant on logout without restoring the actor', function () {
     expect($grant->fresh()->end_reason)->toBe('logout')
         ->and(session('identity.impersonation.id'))->toBeNull()
         ->and(Activity::query()->where('event', 'impersonation.ended')->count())->toBe(1);
+});
+
+it('binds the requested panel to the target partner role', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    expect(fn () => ImpersonationSession::make()->start($admin, $dealer, 'seller', 'admin'))
+        ->toThrow(InvalidArgumentException::class);
+
+    $this->actingAs($admin)->post(route('identity.impersonation.start'), [
+        'target' => $dealer->public_id,
+        'panel' => 'seller',
+    ])->assertSessionHasErrors('panel');
+
+    expect(ImpersonationGrant::query()->count())->toBe(0)
+        ->and((int) Auth::id())->toBe($admin->id);
+});
+
+it('registers the context check on panel pages and Livewire updates', function () {
+    $panel = Filament::getPanel('dealer');
+
+    expect($panel->getMiddleware())->toContain(EnsureImpersonationContext::class)
+        ->and(app(PersistentMiddleware::class)->getPersistentMiddleware())
+        ->toContain(EnsureImpersonationContext::class);
+});
+
+it('clears a stale pointer and logs out instead of looping on a 403', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+    ImpersonationGrant::query()->delete();
+
+    $this->get(url('dealer'))->assertForbidden();
+
+    expect(Auth::check())->toBeFalse()
+        ->and(session('identity.impersonation.id'))->toBeNull()
+        ->and(Activity::query()->where('event', 'impersonation.denied')->count())->toBeGreaterThan(0);
+});
+
+it('terminates an expired grant when the session hash no longer matches', function () {
+    $admin = $this->superAdmin();
+    $dealer = makeImpersonationTarget('dealer');
+
+    impersonateOverHttp($this, $admin, $dealer);
+    $grant = ImpersonationGrant::firstOrFail();
+    $grant->forceFill([
+        'expires_at' => now()->subMinute(),
+        'session_id_hash' => hash('sha256', 'a-different-session'),
+    ])->save();
+
+    $this->get(url('dealer'))->assertForbidden();
+
+    expect($grant->fresh()->end_reason)->toBe('context_mismatch')
+        ->and(Activity::query()->where('event', 'impersonation.denied')->count())->toBeGreaterThan(0);
 });

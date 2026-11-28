@@ -8,6 +8,7 @@ use Closure;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Utilities\Get;
 use Modules\Core\Filament\Components\MoneyInput;
@@ -23,7 +24,7 @@ final class PriceForm
     /**
      * @param  Closure(Get): ?string  $currency  currency of the row (the list's currency)
      * @param  list<int>|null  $variantIds  restrict the variant picker (product tab)
-     * @return list<\Filament\Schemas\Components\Component>
+     * @return list<Component>
      */
     public static function components(Closure $currency, bool $withList = false, ?array $variantIds = null, bool $variantLocked = false): array
     {

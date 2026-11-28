@@ -28,7 +28,6 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Modules\Core\Domain\Exceptions\DomainRuleViolation;
-use Modules\Core\Domain\Money\Money;
 use Modules\Pricing\Application\Actions\ImportPrices;
 use Modules\Pricing\Application\Actions\SavePrice;
 use Modules\Pricing\Domain\Models\Price;

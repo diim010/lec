@@ -15,19 +15,18 @@ use Modules\Identity\Domain\Services\Authority;
  */
 final class PartnerPanels
 {
-    /** @var array<string, array{role: string, path: string}> */
-    public const DEFINITIONS = [
-        'dealer' => ['role' => 'dealer', 'path' => 'dealer'],
-        'distributor' => ['role' => 'distributor', 'path' => 'distributor'],
-        'seller' => ['role' => 'sales-rep', 'path' => 'seller'],
-    ];
-
     /**
+     * Config is the single source of truth for panel ids, roles and paths. This must stay
+     * aligned with User::canAccessPanel() and the panel providers.
+     *
      * @return array<string, array{role: string, path: string}>
      */
     public static function definitions(): array
     {
-        return self::DEFINITIONS;
+        /** @var array<string, array{role: string, path: string}> $panels */
+        $panels = config('identity.impersonation.panels', []);
+
+        return $panels;
     }
 
     /**
@@ -41,7 +40,7 @@ final class PartnerPanels
         }
 
         $matching = array_filter(
-            self::DEFINITIONS,
+            self::definitions(),
             static fn (array $definition): bool => $user->hasRole($definition['role']),
         );
 
@@ -76,17 +75,17 @@ final class PartnerPanels
 
     public static function url(string $panelId): string
     {
-        return url(self::DEFINITIONS[$panelId]['path'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}]."));
+        return url(self::definitions()[$panelId]['path'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}]."));
     }
 
     public static function path(string $panelId): string
     {
-        return self::DEFINITIONS[$panelId]['path'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
+        return self::definitions()[$panelId]['path'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
     }
 
     public static function role(string $panelId): string
     {
-        return self::DEFINITIONS[$panelId]['role'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
+        return self::definitions()[$panelId]['role'] ?? throw new InvalidArgumentException("Unknown partner panel [{$panelId}].");
     }
 
     public static function normalizePanel(?string $panelId): ?string
@@ -101,7 +100,7 @@ final class PartnerPanels
             return 'seller';
         }
 
-        foreach (array_keys(self::DEFINITIONS) as $id) {
+        foreach (array_keys(self::definitions()) as $id) {
             if ($normalized === strtolower($id)) {
                 return $id;
             }

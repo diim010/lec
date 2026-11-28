@@ -118,7 +118,6 @@ final class PriceController extends CrudController
         return response()->json(['data' => UpsertPrices::make()->handle($list, $rows)]);
     }
 
-
     /**
      * Nested routes carry the list before the record id and Laravel passes route parameters
      * positionally, so the record actions take both and delegate to the CRUD base.

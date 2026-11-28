@@ -77,7 +77,6 @@ final class AssignmentController extends CrudController
         );
     }
 
-
     /**
      * Nested routes carry the list before the record id and Laravel passes route parameters
      * positionally, so the record actions take both and delegate to the CRUD base.

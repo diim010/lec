@@ -15,6 +15,7 @@ use Modules\Catalog\Domain\Models\ProductVariant;
 use Modules\Catalog\Tests\Support\OptionFixtures as F;
 use Modules\Core\Domain\Context\CommerceContext;
 use Modules\Core\Domain\Money\Money;
+use Modules\Inventory\Tests\Support\InventoryFixtures;
 use Modules\Localization\Database\Seeders\LocalizationSeeder;
 
 beforeEach(function () {
@@ -43,9 +44,11 @@ beforeEach(function () {
 });
 
 it('resolves a valid selection to its variant, weight and modifiers', function () {
+    $variant = ProductVariant::query()->where('sku', 'POLO-RED-L')->firstOrFail();
+    InventoryFixtures::receive(InventoryFixtures::warehouse(['code' => 'WH-1']), $variant, '4');
+
     $result = ($this->resolve)(['color' => 'red', 'size' => 'l']);
 
-    $variant = ProductVariant::query()->where('sku', 'POLO-RED-L')->firstOrFail();
     expect($result->isValid)->toBeTrue()
         ->and($result->variantId)->toBe($variant->id)
         ->and($result->sku)->toBe('POLO-RED-L')
@@ -53,8 +56,13 @@ it('resolves a valid selection to its variant, weight and modifiers', function (
         ->and($result->options)->toHaveCount(2)
         ->and($result->priceModifiers)->toHaveCount(1)
         ->and($result->priceModifiers[0]->fixed->minor)->toBe(30000)
-        ->and($result->unitPrice)->toBeNull()   // no Pricing module bound
-        ->and($result->availability)->toBeNull();
+        ->and($result->unitPrice)->toBeNull()   // variant has no price
+        // Inventory is enabled, so availability comes from the stock ledger.
+        ->and($result->availability->jsonSerialize())->toBe([
+            'available_quantity' => '4',
+            'in_stock' => true,
+            'backorderable' => false,
+        ]);
 });
 
 it('returns selection errors in the result instead of throwing', function () {
