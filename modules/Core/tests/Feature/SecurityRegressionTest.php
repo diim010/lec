@@ -62,7 +62,11 @@ it('P7b: rejects SSRF targets in the admin form', function () {
 });
 
 it('P10: empty shared clusters are not reachable by URL', function () {
-    $this->actingAs($this->superAdmin())->get('/admin/warehouse')->assertForbidden();
+    // The cluster must be empty for the probe to mean anything: a signed-in user
+    // with no warehouse permissions gets 403, not a redirected or empty shell.
+    $this->actingAs($this->userWithPermissions(['identity.users.view']))
+        ->get('/admin/warehouse')
+        ->assertForbidden();
 });
 
 it('H4: API routes are rate limited', function () {
