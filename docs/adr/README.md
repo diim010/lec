@@ -15,6 +15,8 @@
 | [0008](0008-api-conventions.md) | Конвенции REST API: RFC 9457, Idempotency-Key, курсорная пагинация, store/admin | Accepted |
 | [0009](0009-commerce-context-object.md) | Единый объект контекста `CommerceContext` | Accepted |
 | [0010](0010-extension-points-and-dependency-inversion.md) | Точки расширения и инверсия зависимостей между модулями | Accepted |
+| [0011](0011-canonical-promotion-calculation.md) | Канонический расчёт промо через `Sales\CartAdjuster` | Accepted |
+| [0012](0012-analytics-read-models-and-publication-gate.md) | Read-модели аналитики и human gate для необратимых действий | Accepted |
 
 Связанные документы: [`../architecture/data-model.md`](../architecture/data-model.md), [`../architecture/module-contracts.md`](../architecture/module-contracts.md), [`../architecture/api.md`](../architecture/api.md).
 

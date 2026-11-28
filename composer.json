@@ -67,7 +67,13 @@
             "Modules\\Procurement\\": "modules/Procurement/src/",
             "Modules\\Procurement\\Database\\": "modules/Procurement/database/",
             "Modules\\Marketing\\": "modules/Marketing/src/",
-            "Modules\\Marketing\\Database\\": "modules/Marketing/database/"
+            "Modules\\Marketing\\Database\\": "modules/Marketing/database/",
+            "Modules\\Tenancy\\": "modules/Tenancy/src/",
+            "Modules\\Tenancy\\Database\\": "modules/Tenancy/database/",
+            "Modules\\SocialPromotion\\": "modules/SocialPromotion/src/",
+            "Modules\\SocialPromotion\\Database\\": "modules/SocialPromotion/database/",
+            "Modules\\Analytics\\": "modules/Analytics/src/",
+            "Modules\\Analytics\\Database\\": "modules/Analytics/database/"
         }
     },
     "autoload-dev": {
@@ -85,7 +91,10 @@
             "Modules\\Finance\\Tests\\": "modules/Finance/tests/",
             "Modules\\B2B\\Tests\\": "modules/B2B/tests/",
             "Modules\\Procurement\\Tests\\": "modules/Procurement/tests/",
-            "Modules\\Marketing\\Tests\\": "modules/Marketing/tests/"
+            "Modules\\Marketing\\Tests\\": "modules/Marketing/tests/",
+            "Modules\\Tenancy\\Tests\\": "modules/Tenancy/tests/",
+            "Modules\\SocialPromotion\\Tests\\": "modules/SocialPromotion/tests/",
+            "Modules\\Analytics\\Tests\\": "modules/Analytics/tests/"
         }
     },
     "scripts": {

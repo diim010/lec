@@ -1,0 +1,9 @@
+{
+    "name": "Tenancy",
+    "description": "",
+    "version": "0.1.0",
+    "provider": "Modules\\Tenancy\\Providers\\TenancyServiceProvider",
+    "depends_on": [
+        "Core"
+    ]
+}

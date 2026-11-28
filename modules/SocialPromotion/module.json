@@ -1,0 +1,13 @@
+{
+    "name": "SocialPromotion",
+    "description": "Управляемая публикация контента в социальные каналы",
+    "version": "0.1.0",
+    "provider": "Modules\\SocialPromotion\\Providers\\SocialPromotionServiceProvider",
+    "depends_on": [
+        "Core",
+        "Localization",
+        "Customer",
+        "Catalog",
+        "Tenancy"
+    ]
+}

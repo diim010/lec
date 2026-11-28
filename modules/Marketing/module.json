@@ -1,0 +1,12 @@
+{
+    "name": "Marketing",
+    "description": "Промо, купоны, сегменты, кампании и лояльность",
+    "version": "0.1.0",
+    "provider": "Modules\\Marketing\\Providers\\MarketingServiceProvider",
+    "depends_on": [
+        "Core",
+        "Localization",
+        "Customer",
+        "Catalog"
+    ]
+}

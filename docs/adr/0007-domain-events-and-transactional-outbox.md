@@ -47,3 +47,9 @@
 - Phase 2 delivers: `Outbox::record()` (refuses to run outside a transaction), `RelayOutbox` (SKIP LOCKED, per-message savepoint, back-off, parks after 10 attempts), webhook fan-out by `webhookAlias()`, `DeliverWebhook` (atomic claim, SSRF guard + IP pinning, no redirects, back-off 1m/5m/30m/2h/12h, dead after 6, endpoint disabled after 20 consecutive failures), retry sweeper every 5 min.
 - Signature header: `Webhook-Signature: t=<unix>,v1=<hex hmac-sha256(secret, "t.body")>`, plus `Webhook-Id`, `Webhook-Event`.
 - **Deferred to Phase 3** (first cross-module flow, OrderPlaced): named, inbox-deduplicated consumers using `core_inbox`. Until then in-process listeners run after commit via Laravel events and must be idempotent.
+
+## Addendum 2026-11-28 (P0, Marketing / SocialPromotion / Analytics)
+
+- §4 выше описывает целевой API `#[ConsumesEvent]` + `EventConsumer::handle(Envelope)`, но **в коде его нет**. Реализованный рабочий паттерн: константы `CONSUMER`/`EVENT` в классе `Application/Listeners/*`, метод `consume(string $messageId, array $data): void`, wildcard `Event::listen('Modules\*\Domain\Events\*')` и `insertOrIgnore` в `core_inbox` **в той же транзакции**, что и эффект (образец — `Inventory\Application\Listeners\ReserveStockForOrder`).
+- Все новые модули следуют **реальному** паттерну (константы + `consume()`), пока §4 не будет приведён к коду отдельной правкой. Имя `consumer` стабильно; версию события в него не включаем — версия живёт в envelope и реестре `(name, version)`.
+- §9 (ретеншн outbox 30 дней) недостаточно для перестроения аналитики: `Analytics` пишет `analytics_event_log` атомарно с записью в `core_inbox` и хранит его 12–24 месяца ([ADR-0012](0012-analytics-read-models-and-publication-gate.md)).

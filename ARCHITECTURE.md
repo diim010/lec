@@ -3,12 +3,13 @@
 **LEC Foundation** — modular DDD monolith for e-commerce, B2B, ERP, and marketing solutions.
 Built on **Laravel 13**, **Filament 5**, **PostgreSQL 16**, **Redis 7**.
 Single-tenant: each client gets their own installation; modules are toggled via config.
+Full documentation hub: `docs/README.md`. User docs: `docs/users/`. Developer docs: `docs/development/`.
 
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Runtime | PHP 8.5, Laravel 13 |
+| Runtime | PHP 8.5 (composer `^8.3`), Laravel 13 |
 | Admin UI | Filament 5 |
 | Database | PostgreSQL 16 |
 | Cache / Queues | Redis 7 |
@@ -97,7 +98,7 @@ modules/<Name>/
                     └───────────┘    └───────────┘
 ```
 
-Current modules: **Core**, **Identity**, **Localization**, **Tax**, **Customer**, **Catalog**, **Pricing**, **Inventory**. Planned: Sales, Finance, B2B, Procurement, Marketing.
+Current modules: **Core**, **Identity**, **Localization**, **Tax**, **Customer**, **Catalog**, **Pricing**, **Inventory**, **Tenancy**. Planned (composer PSR-4 reserved, no code yet): Sales, Finance, B2B, Procurement, Marketing.
 
 ## Boundary Enforcement
 
@@ -191,13 +192,13 @@ API routes are registered per-module in `routes/api.php`, auto-prefixed under `a
 
 ## Admin Panel (Filament)
 
-Modules register their Filament resources, pages, and widgets automatically. Navigation groups by business area:
-- **Sales** — orders, invoices
+Modules register their Filament resources, pages, and widgets automatically (`modules/<Name>/src/Filament/{Clusters,Resources,Pages,Widgets}`). Filament 5 `/admin`, `->topNavigation()`, SPA mode. Navigation groups (`Modules\Core\Filament\NavigationGroup`) by business area:
+- **Sales** — sales screens (as modules are enabled)
 - **Commerce** — clusters: Catalog, Customers & B2B, Marketing
-- **Operations** — cluster: Inventory & Procurement
-- **System** — Settings, Users, Roles, Webhooks, Audit Log
+- **Erp** — cluster: Warehouse & Procurement (inventory)
+- **System** — cluster: Settings, plus Users, Roles, Webhooks, Audit Log, Tenancy
 
-Visibility is driven by policies. Shared Filament components: `MoneyColumn`, `MoneyEntry`, `MoneyInput`, `TranslatableTabs`.
+Dashboard with period filter, per-module widgets, and a "needs attention" feed (`AttentionSource`). Visibility is driven by policies. Shared Filament components: `MoneyColumn`, `MoneyEntry`, `MoneyInput`, `TranslatableTabs`. See `docs/ux/admin-ia.md` and `docs/development/05-admin-panel-development.md`.
 
 ## Infrastructure Services
 
@@ -304,10 +305,11 @@ Full ADRs in `docs/adr/`.
 │   ├── Customer/                 # customers, groups, addresses
 │   ├── Catalog/                  # products, variants, categories, brands, attributes, options
 │   ├── Pricing/                  # price lists, rules, price resolver
-│   └── Inventory/                # warehouses, stock, reservations, movements
+│   ├── Inventory/                # warehouses, stock, reservations, movements
+│   └── Tenancy/                  # tenants, distributors (super-admin only)
 ├── config/                       # Laravel config files
 ├── database/                     # global migrations, seeders
-├── docs/                         # ADRs, architecture docs, specs, UX
+├── docs/                         # docs hub: users/, development/, adr/, architecture/, ux/, spec/, qa/
 ├── routes/                       # global routes (web, console)
 ├── tests/                        # global tests and arch tests
 ├── docker-compose.yml            # local dev services

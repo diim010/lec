@@ -13,6 +13,19 @@ deptrac:
           type: classNameRegex
           value: '#^App\\#'
     -
+      name: Analytics
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Analytics\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Analytics\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Analytics.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Analytics\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
       name: Catalog
       collectors:
         -
@@ -58,6 +71,19 @@ deptrac:
           type: classNameRegex
           value: '#^Modules\\Identity\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
     -
+      name: Inventory
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Inventory\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Inventory\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Inventory.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Inventory\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
       name: Localization
       collectors:
         -
@@ -71,6 +97,45 @@ deptrac:
           type: classNameRegex
           value: '#^Modules\\Localization\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
     -
+      name: Marketing
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Marketing\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Marketing\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Marketing.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Marketing\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
+      name: Pricing
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Pricing\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Pricing\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Pricing.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Pricing\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
+      name: SocialPromotion
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\SocialPromotion\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\SocialPromotion\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: SocialPromotion.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\SocialPromotion\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
       name: Tax
       collectors:
         -
@@ -83,8 +148,23 @@ deptrac:
         -
           type: classNameRegex
           value: '#^Modules\\Tax\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
+    -
+      name: Tenancy
+      collectors:
+        -
+          type: bool
+          must: [{ type: classNameRegex, value: '#^Modules\\Tenancy\\#' }]
+          must_not: [{ type: classNameRegex, value: '#^Modules\\Tenancy\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#' }]
+    -
+      name: Tenancy.Public
+      collectors:
+        -
+          type: classNameRegex
+          value: '#^Modules\\Tenancy\\(Domain\\(Contracts|Events|Enums|ValueObjects|Exceptions)|Application\\Data)\\#'
   ruleset:
     App:
+      - Analytics
+      - Analytics.Public
       - Catalog
       - Catalog.Public
       - Core
@@ -92,10 +172,27 @@ deptrac:
       - Customer.Public
       - Identity
       - Identity.Public
+      - Inventory
+      - Inventory.Public
       - Localization
       - Localization.Public
+      - Marketing
+      - Marketing.Public
+      - Pricing
+      - Pricing.Public
+      - SocialPromotion
+      - SocialPromotion.Public
       - Tax
       - Tax.Public
+      - Tenancy
+      - Tenancy.Public
+    Analytics:
+      - Core
+      - Analytics.Public
+      - Tenancy.Public
+    Analytics.Public:
+      - Core
+      - Tenancy.Public
     Catalog:
       - Core
       - Catalog.Public
@@ -118,11 +215,63 @@ deptrac:
       - Identity.Public
     Identity.Public:
       - Core
+    Inventory:
+      - Core
+      - Inventory.Public
+      - Localization.Public
+      - Catalog.Public
+      - Tax.Public
+    Inventory.Public:
+      - Core
+      - Localization.Public
+      - Catalog.Public
+      - Tax.Public
     Localization:
       - Core
       - Localization.Public
     Localization.Public:
       - Core
+    Marketing:
+      - Core
+      - Marketing.Public
+      - Localization.Public
+      - Customer.Public
+      - Catalog.Public
+      - Tax.Public
+    Marketing.Public:
+      - Core
+      - Localization.Public
+      - Customer.Public
+      - Catalog.Public
+      - Tax.Public
+    Pricing:
+      - Core
+      - Pricing.Public
+      - Localization.Public
+      - Tax.Public
+      - Catalog.Public
+      - Customer.Public
+    Pricing.Public:
+      - Core
+      - Localization.Public
+      - Tax.Public
+      - Catalog.Public
+      - Customer.Public
+    SocialPromotion:
+      - Core
+      - SocialPromotion.Public
+      - Localization.Public
+      - Customer.Public
+      - Catalog.Public
+      - Tax.Public
+      - Tenancy.Public
+    SocialPromotion.Public:
+      - Core
+      - Localization.Public
+      - Customer.Public
+      - Catalog.Public
+      - Tax.Public
+      - Tenancy.Public
     Tax:
       - Core
       - Tax.Public
@@ -130,3 +279,8 @@ deptrac:
     Tax.Public:
       - Core
       - Localization.Public
+    Tenancy:
+      - Core
+      - Tenancy.Public
+    Tenancy.Public:
+      - Core

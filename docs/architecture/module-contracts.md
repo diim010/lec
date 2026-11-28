@@ -1,6 +1,6 @@
 # Публичные контракты модулей и доменные события
 
-Публичный API модуля = `Domain/Contracts/*` + DTO в `Application/DTO/*` (laravel-data, `final`, только скаляры/VO Core) + схемы интеграционных событий (ADR 0001, 0007, 0010). Всё остальное — internal и недоступно другим модулям (deptrac).
+Публичный API модуля = `Domain/Contracts/*` + DTO в `Application/Data/*` (laravel-data, `final`, только скаляры/VO Core; так требуют код, deptrac и [03-module-system.md](../development/03-module-system.md)) + схемы интеграционных событий (ADR 0001, 0007, 0010). Всё остальное — internal и недоступно другим модулям (deptrac).
 
 Общие правила сигнатур:
 - Идентификаторы между модулями — `int` (внутренний id). ULID — только для API/webhooks.

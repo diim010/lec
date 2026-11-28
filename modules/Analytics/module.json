@@ -1,0 +1,10 @@
+{
+    "name": "Analytics",
+    "description": "Read-модели и метрики из доменных событий",
+    "version": "0.1.0",
+    "provider": "Modules\\Analytics\\Providers\\AnalyticsServiceProvider",
+    "depends_on": [
+        "Core",
+        "Tenancy"
+    ]
+}
