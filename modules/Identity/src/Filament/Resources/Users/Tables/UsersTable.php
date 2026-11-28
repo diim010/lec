@@ -7,12 +7,14 @@ namespace Modules\Identity\Filament\Resources\Users\Tables;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -31,6 +33,10 @@ final class UsersTable
         return $table
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['roles.permissions', 'permissions']))
             ->defaultSort('name')
+            ->persistFiltersInSession()
+            ->persistSortInSession()
+            ->persistSearchInSession()
+            ->defaultPaginationPageOption(25)
             ->columns([
                 TextColumn::make('name')
                     ->label(__('identity::users.fields.name'))
@@ -40,7 +46,7 @@ final class UsersTable
                 TextColumn::make('roles.name')
                     ->label(__('identity::users.fields.roles'))
                     ->badge()
-                    ->color('primary'),
+                    ->color('gray'),
                 IconColumn::make('is_active')
                     ->label(__('identity::users.fields.is_active'))
                     ->boolean()
@@ -95,6 +101,12 @@ final class UsersTable
                         ->deselectRecordsAfterCompletion(),
                     RestoreBulkAction::make()->authorizeIndividualRecords('restore'),
                 ]),
+            ])
+            ->emptyStateIcon(Heroicon::OutlinedUserPlus)
+            ->emptyStateHeading(__('identity::users.empty.heading'))
+            ->emptyStateDescription(__('identity::users.empty.description'))
+            ->emptyStateActions([
+                CreateAction::make(),
             ]);
     }
 }

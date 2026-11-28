@@ -18,4 +18,8 @@ return [
     'placeholders' => ['default' => 'Default', 'never' => 'Never'],
     'actions' => ['deactivate' => 'Deactivate'],
     'notifications' => ['deactivated' => 'Users deactivated: :count'],
+    'empty' => [
+        'heading' => 'No users yet',
+        'description' => 'Invite colleagues and give them roles to grant panel and API access.',
+    ],
 ];

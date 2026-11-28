@@ -1,557 +1,572 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import './fonts.css';
 
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../modules/*/src/Filament/**/*';
 
 /* ============================================================
-   Liquid Glass — iOS 27-inspired Filament theme
+   Royal Foam — admin theme
+   Tokens mirror frontend/DESIGN.md: royal blue + graphite,
+   porcelain surfaces on a cool canvas, one elevation family,
+   one out-curve (0.16, 1, 0.3, 1) across three durations.
    ============================================================ */
 
 @layer base {
     :root {
-        /* --- Glass surfaces --- */
-        --lg-bg-base: #f2f2f7;
-        --lg-bg-glass: rgba(255, 255, 255, 0.72);
-        --lg-bg-glass-thick: rgba(255, 255, 255, 0.88);
-        --lg-bg-glass-thin: rgba(255, 255, 255, 0.44);
-        --lg-bg-solid: #ffffff;
-        --lg-bg-grouped: #f2f2f7;
-        --lg-bg-grouped-secondary: #ffffff;
+        --rf-canvas: #f4f6fa;
+        --rf-surface: #ffffff;
+        --rf-fill: #eef2f8;
+        --rf-fill-strong: #e4eaf4;
 
-        /* --- Borders --- */
-        --lg-border-glass: rgba(0, 0, 0, 0.06);
-        --lg-border-separator: rgba(60, 60, 67, 0.12);
-        --lg-border-opaque: #c6c6c8;
+        --rf-line: #dfe5ee;
+        --rf-line-strong: #c9d3e1;
 
-        /* --- Ink --- */
-        --lg-ink: #000000;
-        --lg-ink-secondary: rgba(60, 60, 67, 0.6);
-        --lg-ink-tertiary: rgba(60, 60, 67, 0.3);
-        --lg-ink-quaternary: rgba(60, 60, 67, 0.18);
+        --rf-ink: #172033;
+        --rf-ink-soft: #59677c;
+        --rf-ink-muted: #5d6a7d;
 
-        /* --- Accent --- */
-        --lg-accent: #007aff;
-        --lg-accent-hover: #0071eb;
-        --lg-accent-soft: rgba(0, 122, 255, 0.12);
+        --rf-accent: #234fc4;
+        --rf-accent-strong: #173a9f;
+        --rf-accent-soft: #e8eefb;
+        --rf-on-accent: #ffffff;
+        --rf-header: #ffffff;
 
-        /* --- Status --- */
-        --lg-success: #34c759;
-        --lg-success-soft: rgba(52, 199, 89, 0.12);
-        --lg-warning: #ff9500;
-        --lg-warning-soft: rgba(255, 149, 0, 0.12);
-        --lg-danger: #ff3b30;
-        --lg-danger-soft: rgba(255, 59, 48, 0.12);
-        --lg-info: #5856d6;
-        --lg-info-soft: rgba(88, 86, 214, 0.12);
+        --rf-ok: #1d7053;
+        --rf-ok-soft: #e5f4ef;
+        --rf-warn: #b8581f;
+        --rf-warn-soft: #fbefe6;
+        --rf-warn-ink: #893f13;
+        --rf-info-soft: #eaf1f8;
+        --rf-info-ink: #24486b;
 
-        /* --- Fills --- */
-        --lg-fill-primary: rgba(120, 120, 128, 0.2);
-        --lg-fill-secondary: rgba(120, 120, 128, 0.16);
-        --lg-fill-tertiary: rgba(118, 118, 128, 0.12);
-        --lg-fill-quaternary: rgba(118, 118, 128, 0.08);
+        --rf-shadow: rgba(23, 32, 51, 0.22);
+        --rf-shadow-lg: 0 32px 64px -42px var(--rf-shadow);
+        --rf-shadow-md: 0 18px 40px -30px var(--rf-shadow);
 
-        /* --- Shadows --- */
-        --lg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-        --lg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-        --lg-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
-        --lg-shadow-glass: 0 2px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        --rf-r-xs: 6px;
+        --rf-r-sm: 10px;
+        --rf-r-md: 12px;
+        --rf-r-lg: 16px;
+        --rf-r-xl: 22px;
+        --rf-r-pill: 999px;
 
-        /* --- Blur --- */
-        --lg-blur-glass: 20px;
-        --lg-blur-thick: 40px;
-        --lg-blur-thin: 12px;
+        --rf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --rf-micro: 180ms;
+        --rf-state: 320ms;
 
-        /* --- Radius --- */
-        --lg-radius-xs: 4px;
-        --lg-radius-sm: 8px;
-        --lg-radius-md: 12px;
-        --lg-radius-lg: 16px;
-        --lg-radius-xl: 22px;
-        --lg-radius-pill: 9999px;
+        --rf-overlay: rgba(23, 32, 51, 0.35);
     }
 
     :root.dark {
-        --lg-bg-base: #000000;
-        --lg-bg-glass: rgba(44, 44, 46, 0.65);
-        --lg-bg-glass-thick: rgba(44, 44, 46, 0.82);
-        --lg-bg-glass-thin: rgba(44, 44, 46, 0.36);
-        --lg-bg-solid: #1c1c1e;
-        --lg-bg-grouped: #000000;
-        --lg-bg-grouped-secondary: #1c1c1e;
+        --rf-canvas: #111b2b;
+        --rf-surface: #141e2d;
+        --rf-fill: #172641;
+        --rf-fill-strong: #1e2b40;
 
-        --lg-border-glass: rgba(255, 255, 255, 0.08);
-        --lg-border-separator: rgba(84, 84, 88, 0.36);
-        --lg-border-opaque: #38383a;
+        --rf-line: #2b394d;
+        --rf-line-strong: #3a4c63;
 
-        --lg-ink: #ffffff;
-        --lg-ink-secondary: rgba(235, 235, 245, 0.6);
-        --lg-ink-tertiary: rgba(235, 235, 245, 0.3);
-        --lg-ink-quaternary: rgba(235, 235, 245, 0.18);
+        --rf-ink: #f0f3f9;
+        --rf-ink-soft: #bbc5d3;
+        --rf-ink-muted: #8f9cad;
 
-        --lg-accent: #0a84ff;
-        --lg-accent-hover: #409cff;
-        --lg-accent-soft: rgba(10, 132, 255, 0.18);
+        --rf-accent: #5177ec;
+        --rf-accent-strong: #7799ff;
+        --rf-accent-soft: #172641;
+        --rf-on-accent: #0d1421;
+        --rf-header: #0d1421;
 
-        --lg-success: #30d158;
-        --lg-success-soft: rgba(48, 209, 88, 0.18);
-        --lg-warning: #ff9f0a;
-        --lg-warning-soft: rgba(255, 159, 10, 0.18);
-        --lg-danger: #ff453a;
-        --lg-danger-soft: rgba(255, 69, 58, 0.18);
-        --lg-info: #5e5ce6;
-        --lg-info-soft: rgba(94, 92, 230, 0.18);
+        --rf-ok: #6bd1ae;
+        --rf-ok-soft: #17372f;
+        --rf-warn: #f0904f;
+        --rf-warn-soft: #3a2416;
+        --rf-warn-ink: #f5b68b;
+        --rf-info-soft: #172641;
+        --rf-info-ink: #bbc5d3;
 
-        --lg-fill-primary: rgba(120, 120, 128, 0.36);
-        --lg-fill-secondary: rgba(120, 120, 128, 0.32);
-        --lg-fill-tertiary: rgba(118, 118, 128, 0.24);
-        --lg-fill-quaternary: rgba(118, 118, 128, 0.18);
+        --rf-shadow: rgba(0, 0, 0, 0.7);
 
-        --lg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
-        --lg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36);
-        --lg-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.48);
-        --lg-shadow-glass: 0 2px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        --rf-overlay: rgba(0, 0, 0, 0.6);
+    }
+
+    ::selection {
+        background: var(--rf-accent-soft);
+        color: var(--rf-ink);
     }
 }
 
-/* ============================================================
-   Glass mixin — reused across all elevated surfaces
-   ============================================================ */
-
 @layer components {
 
-    /* --- Body / Layout --- */
+    /* --- Body / layout --- */
     .fi-body {
-        background-color: var(--lg-bg-base) !important;
-        color: var(--lg-ink) !important;
+        background-color: var(--rf-canvas) !important;
+        color: var(--rf-ink) !important;
+        font-family: var(--font-family), ui-sans-serif, system-ui, sans-serif !important;
+        -webkit-font-smoothing: antialiased;
     }
 
-    /* --- Main content area --- */
     .fi-main-ctn {
         background: transparent !important;
+    }
+
+    .fi-sidebar-nav,
+    .fi-main-ctn {
+        scrollbar-width: thin;
+        scrollbar-color: var(--rf-line-strong) transparent;
     }
 
     /* ==========================================================
        SIDEBAR
        ========================================================== */
     .fi-sidebar {
-        background: var(--lg-bg-glass-thin) !important;
-        backdrop-filter: blur(var(--lg-blur-thin));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thin));
-        border-right: 1px solid var(--lg-border-glass) !important;
+        background: var(--rf-surface) !important;
+        border-right: 1px solid var(--rf-line) !important;
         box-shadow: none !important;
     }
 
-    .fi-sidebar-nav {
-        scrollbar-color: var(--lg-fill-tertiary) transparent;
+    .fi-sidebar-header {
+        background: var(--rf-surface) !important;
+        border-bottom: 1px solid var(--rf-line) !important;
+        box-shadow: none !important;
+    }
+
+    .fi-logo {
+        color: var(--rf-ink) !important;
+        font-weight: 650 !important;
+        letter-spacing: -0.03em !important;
     }
 
     .fi-sidebar-item-btn {
-        border-radius: var(--lg-radius-sm) !important;
-        transition: background 0.15s ease, color 0.15s ease;
+        border-radius: var(--rf-r-sm) !important;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-        background: var(--lg-accent-soft) !important;
+        background: var(--rf-accent-soft) !important;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
-        color: var(--lg-accent) !important;
+        color: var(--rf-accent-strong) !important;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-grouped-border > .fi-sidebar-item-grouped-border-part {
-        background: var(--lg-accent) !important;
-    }
-
-    .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
-    .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
-        background: var(--lg-fill-tertiary) !important;
+        background: var(--rf-accent-strong) !important;
     }
 
     .fi-sidebar-group-label {
-        color: var(--lg-ink-secondary) !important;
-        text-transform: uppercase;
+        color: var(--rf-ink-muted) !important;
         font-size: 11px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase;
         letter-spacing: 0.06em;
     }
 
     .fi-sidebar-item-label {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-sidebar-item-btn > .fi-icon {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     .fi-sidebar-group-btn .fi-icon,
     .fi-sidebar-group-dropdown-trigger-btn .fi-icon {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
     .fi-sidebar-item-grouped-border-part {
-        background: var(--lg-ink-quaternary) !important;
+        background: var(--rf-line-strong) !important;
     }
 
     .fi-sidebar-item-grouped-border-part-not-first,
     .fi-sidebar-item-grouped-border-part-not-last {
-        background: var(--lg-border-separator) !important;
+        background: var(--rf-line) !important;
     }
 
     .fi-sidebar-header-controls::after {
-        border-color: var(--lg-border-separator) !important;
+        border-color: var(--rf-line) !important;
     }
 
     .fi-sidebar-footer {
-        border-color: var(--lg-border-separator) !important;
+        border-color: var(--rf-line) !important;
     }
 
     .fi-sidebar-database-notifications-btn > .fi-icon {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     .fi-sidebar-database-notifications-btn > .fi-sidebar-database-notifications-btn-label {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
-    .fi-sidebar-database-notifications-btn:hover,
-    .fi-sidebar-database-notifications-btn:focus-visible {
-        background: var(--lg-fill-tertiary) !important;
-    }
-
-    /* User menu in sidebar */
     .fi-sidebar .fi-user-menu-trigger {
-        transition: background 0.15s ease;
-    }
-
-    .fi-sidebar .fi-user-menu-trigger:hover,
-    .fi-sidebar .fi-user-menu-trigger:focus-visible {
-        background: var(--lg-fill-tertiary) !important;
+        transition: background-color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-sidebar .fi-user-menu-trigger .fi-icon {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
     /* ==========================================================
        TOPBAR
        ========================================================== */
     .fi-topbar {
-        background: var(--lg-bg-glass-thin) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border-bottom: 1px solid var(--lg-border-glass) !important;
+        background: var(--rf-header) !important;
+        border-bottom: 1px solid var(--rf-line) !important;
         box-shadow: none !important;
         outline: none !important;
     }
 
     .fi-body-has-topbar .fi-sidebar-header {
-        background: var(--lg-bg-glass-thin) !important;
-        backdrop-filter: blur(var(--lg-blur-thin));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thin));
-        border-bottom: 1px solid var(--lg-border-glass) !important;
+        background: var(--rf-header) !important;
+        border-bottom: 1px solid var(--rf-line) !important;
         box-shadow: none !important;
         outline: none !important;
+    }
+
+    /* Top navigation: single-row bar — the brand never wraps and the menu
+       scrolls horizontally as a last resort instead of folding to a second row. */
+    .fi-topbar .fi-logo {
+        white-space: nowrap;
+    }
+
+    .fi-topbar-nav-groups {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    /* Top navigation items. The base theme paints the active item with the same
+       translucent fill as the hover state of every other item, so in the dark
+       theme "where am I" and "what am I touching" look identical. The active item
+       gets its own persistent place-cue: accent wash + royal underline; hover
+       keeps the fill (added in the HOVER block). */
+    .fi-topbar-nav-groups .fi-topbar-item-btn {
+        position: relative;
+        border-radius: var(--rf-r-sm) !important;
+        transition: background-color var(--rf-micro) var(--rf-ease) !important;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item-btn::after {
+        content: "";
+        position: absolute;
+        inset-inline: 12px;
+        bottom: 2px;
+        height: 2px;
+        border-radius: var(--rf-r-xs);
+        background: var(--rf-accent);
+        transform: scaleX(0);
+        opacity: 0;
+        transition:
+            transform var(--rf-micro) var(--rf-ease),
+            opacity var(--rf-micro) var(--rf-ease);
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item.fi-active .fi-topbar-item-btn {
+        background: var(--rf-accent-soft) !important;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item.fi-active .fi-topbar-item-btn::after {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item.fi-active :is(.fi-topbar-item-label, .fi-topbar-item-icon) {
+        color: var(--rf-accent-strong) !important;
     }
 
     /* ==========================================================
        SECTIONS (cards, widget frames)
        ========================================================== */
     .fi-section:not(.fi-section-not-contained):not(.fi-aside) {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-glass) !important;
-        ring: unset !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: none !important;
     }
 
     .fi-section:not(.fi-section-not-contained):not(.fi-aside).fi-compact {
-        border-radius: var(--lg-radius-sm) !important;
+        border-radius: var(--rf-r-md) !important;
     }
 
     .fi-section:not(.fi-section-not-contained):not(.fi-aside).fi-secondary {
-        background: var(--lg-fill-quaternary) !important;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+        background: var(--rf-fill) !important;
         box-shadow: none !important;
     }
 
     .fi-section.fi-aside > .fi-section-content-ctn {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-glass) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: none !important;
     }
 
     .fi-section-header {
-        border-bottom-color: var(--lg-border-separator) !important;
+        border-bottom-color: var(--rf-line) !important;
     }
 
     .fi-section:not(.fi-section-not-contained) > .fi-section-content-ctn > .fi-section-footer {
-        border-color: var(--lg-border-separator) !important;
+        border-color: var(--rf-line) !important;
     }
 
     /* ==========================================================
        STAT WIDGETS
        ========================================================== */
     .fi-wi-stats-overview-stat {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-glass) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: none !important;
         outline: none !important;
     }
 
     .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-label {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-muted) !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
     }
 
     .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
+        font-weight: 650 !important;
+        letter-spacing: -0.02em;
     }
 
     .fi-wi-stats-overview-stat .fi-icon {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
-    .fi-wi-stats-overview-stat:focus-visible {
-        outline: 2px solid var(--lg-accent) !important;
-        outline-offset: 2px;
+    /* The account widget is a one-column card by default; give it room so
+       the welcome line and the logout action don't collide. */
+    @media (min-width: 1024px) {
+        .fi-account-widget {
+            grid-column: span 2 / span 2 !important;
+        }
+    }
+
+    .fi-account-widget-heading {
+        letter-spacing: -0.02em;
     }
 
     /* ==========================================================
        CHART WIDGETS
        ========================================================== */
     .fi-wi-chart .fi-wi-chart-tooltip-bg-color {
-        color: var(--lg-bg-glass-thick) !important;
+        color: var(--rf-surface) !important;
     }
 
     .fi-wi-chart .fi-wi-chart-tooltip-text-color {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-wi-chart .fi-wi-chart-tooltip-border-color {
-        color: var(--lg-border-glass) !important;
+        color: var(--rf-line) !important;
     }
 
     .fi-wi-chart .fi-wi-chart-grid-color {
-        color: var(--lg-border-separator) !important;
+        color: var(--rf-line) !important;
     }
 
     .fi-wi-chart .fi-wi-chart-text-color {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     /* ==========================================================
        TABLES
        ========================================================== */
     .fi-ta {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-glass) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: none !important;
         overflow: hidden;
     }
 
     .fi-ta-header-cell {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-muted) !important;
+        font-size: 11px !important;
         font-weight: 600 !important;
-        font-size: 12px !important;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
     }
 
     .fi-ta-row {
-        border-bottom: 1px solid var(--lg-border-separator);
-        transition: background 0.1s ease;
-    }
-
-    .fi-ta-row:hover {
-        background: var(--lg-fill-quaternary) !important;
+        border-bottom: 1px solid var(--rf-line);
+        transition: background-color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-ta-row:last-child {
         border-bottom: none;
     }
 
-    .fi-ta-row.fi-striped:nth-child(even) {
-        background: var(--lg-fill-quaternary) !important;
-    }
-
-    .fi-ta-row.fi-striped:nth-child(even):hover {
-        background: var(--lg-fill-tertiary) !important;
-    }
-
-    /* Table group headers */
     .fi-ta-group-header {
-        background: var(--lg-fill-quaternary) !important;
-        border-bottom: 1px solid var(--lg-border-separator);
+        background: var(--rf-fill) !important;
+        border-bottom: 1px solid var(--rf-line) !important;
     }
 
-    /* Table empty state */
     .fi-ta .fi-empty-state:not(.fi-empty-state-not-contained) {
         background: transparent !important;
-        box-shadow: none !important;
         border: none !important;
+        box-shadow: none !important;
     }
 
     /* ==========================================================
        MODALS
        ========================================================== */
     .fi-modal-window {
-        background: var(--lg-bg-glass-thick) !important;
-        backdrop-filter: blur(var(--lg-blur-thick));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-lg) !important;
-        box-shadow: var(--lg-shadow-lg) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-xl) !important;
+        box-shadow: var(--rf-shadow-lg) !important;
     }
 
-    /* Slide-over modals: no radius on the docked edge */
     .fi-modal.fi-modal-slide-over.fi-modal-slide-over-from-end > .fi-modal-window-ctn > .fi-modal-window {
-        border-radius: var(--lg-radius-lg) 0 0 var(--lg-radius-lg) !important;
+        border-radius: var(--rf-r-xl) 0 0 var(--rf-r-xl) !important;
     }
 
     .fi-modal.fi-modal-slide-over.fi-modal-slide-over-from-start > .fi-modal-window-ctn > .fi-modal-window {
-        border-radius: 0 var(--lg-radius-lg) var(--lg-radius-lg) 0 !important;
+        border-radius: 0 var(--rf-r-xl) var(--rf-r-xl) 0 !important;
     }
 
     .fi-modal-close-overlay {
-        background: rgba(0, 0, 0, 0.25) !important;
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-    }
-
-    :root.dark .fi-modal-close-overlay {
-        background: rgba(0, 0, 0, 0.5) !important;
+        background: var(--rf-overlay) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
     }
 
     .fi-modal-heading {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
+        font-weight: 620 !important;
+        letter-spacing: -0.02em;
     }
 
     .fi-modal-description {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
+    }
+
+    /* Filament animates modals from scale(0.95) + opacity; retime to our curve. */
+    .fi-modal .fi-transition-enter,
+    .fi-modal .fi-transition-leave {
+        transition-duration: var(--rf-state) !important;
+        transition-timing-function: var(--rf-ease) !important;
     }
 
     /* ==========================================================
        DROPDOWNS
        ========================================================== */
     .fi-dropdown-panel {
-        background: var(--lg-bg-glass-thick) !important;
-        backdrop-filter: blur(var(--lg-blur-thick));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-md) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-md) !important;
+        box-shadow: var(--rf-shadow-md) !important;
+    }
+
+    .fi-dropdown-panel.fi-transition-enter,
+    .fi-dropdown-panel.fi-transition-leave {
+        transition-duration: var(--rf-micro) !important;
+        transition-timing-function: var(--rf-ease) !important;
     }
 
     .fi-dropdown-list-item-btn {
-        border-radius: var(--lg-radius-xs) !important;
-        transition: background 0.1s ease;
-    }
-
-    .fi-dropdown-list-item-btn:hover,
-    .fi-dropdown-list-item-btn:focus-visible {
-        background: var(--lg-fill-tertiary) !important;
+        border-radius: var(--rf-r-xs) !important;
+        transition: background-color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-dropdown-header {
-        border-bottom-color: var(--lg-border-separator) !important;
+        border-bottom-color: var(--rf-line) !important;
     }
 
     /* ==========================================================
        INPUTS
        ========================================================== */
     .fi-input-wrp {
-        background: var(--lg-bg-grouped-secondary) !important;
-        border: 1px solid var(--lg-border-opaque) !important;
-        border-radius: var(--lg-radius-sm) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line-strong) !important;
+        border-radius: var(--rf-r-sm) !important;
         box-shadow: none !important;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        transition:
+            border-color var(--rf-micro) var(--rf-ease),
+            box-shadow var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-input-wrp:focus-within {
-        border-color: var(--lg-accent) !important;
-        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+        border-color: var(--rf-accent) !important;
+        box-shadow: 0 0 0 3px var(--rf-accent-soft) !important;
     }
 
     .fi-input {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-input::placeholder {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
-    /* Select wrapper */
+    /* iOS zooms the page below 16px on focus. */
+    @media (max-width: 639px) {
+        .fi-input,
+        .fi-select-input {
+            font-size: 16px !important;
+        }
+    }
+
     .fi-select-wrp {
-        border-radius: var(--lg-radius-sm) !important;
+        border-radius: var(--rf-r-sm) !important;
     }
 
-    /* Checkbox */
     input[type='checkbox'].fi-checkbox-input {
-        border-radius: var(--lg-radius-xs) !important;
-        background: var(--lg-bg-grouped-secondary) !important;
+        border-radius: var(--rf-r-xs) !important;
+        background: var(--rf-surface) !important;
         box-shadow: none !important;
-        outline: 1px solid var(--lg-border-opaque) !important;
+        outline: 1px solid var(--rf-line-strong) !important;
         outline-offset: -1px;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            outline-color var(--rf-micro) var(--rf-ease) !important;
     }
 
-    input[type='checkbox'].fi-checkbox-input:checked {
-        background: var(--lg-accent) !important;
-        outline-color: var(--lg-accent) !important;
-    }
-
-    input[type='checkbox'].fi-checkbox-input:focus {
-        outline-color: var(--lg-accent) !important;
-        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
-    }
-
+    input[type='checkbox'].fi-checkbox-input:checked,
     input[type='checkbox'].fi-checkbox-input:indeterminate {
-        background: var(--lg-accent) !important;
-        outline-color: var(--lg-accent) !important;
+        background: var(--rf-accent) !important;
+        outline-color: var(--rf-accent) !important;
     }
 
-    /* Radio */
+    input[type='checkbox'].fi-checkbox-input:focus,
+    input[type='radio'].fi-radio-input:focus {
+        outline-color: var(--rf-accent) !important;
+        box-shadow: 0 0 0 3px var(--rf-accent-soft) !important;
+    }
+
     input[type='radio'].fi-radio-input {
-        background: var(--lg-bg-grouped-secondary) !important;
+        background: var(--rf-surface) !important;
         box-shadow: none !important;
-        outline: 1px solid var(--lg-border-opaque) !important;
+        outline: 1px solid var(--rf-line-strong) !important;
         outline-offset: -1px;
     }
 
     input[type='radio'].fi-radio-input:checked {
-        background: var(--lg-accent) !important;
-        outline-color: var(--lg-accent) !important;
+        background: var(--rf-accent) !important;
+        outline-color: var(--rf-accent) !important;
     }
 
-    input[type='radio'].fi-radio-input:focus {
-        outline-color: var(--lg-accent) !important;
-        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
-    }
-
-    /* Toggle / Switch */
     .fi-toggle {
-        background: var(--lg-fill-primary) !important;
-        border-radius: var(--lg-radius-pill) !important;
-        transition: background 0.2s ease;
+        background: var(--rf-fill-strong) !important;
+        border-radius: var(--rf-r-pill) !important;
+        transition: background-color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-toggle.fi-toggle-on:not(.fi-color) {
-        background: var(--lg-accent) !important;
+        background: var(--rf-accent) !important;
     }
 
     .fi-toggle:focus-visible {
-        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+        box-shadow: 0 0 0 3px var(--rf-accent-soft) !important;
     }
 
     .fi-toggle > :first-child {
@@ -562,79 +577,121 @@
        BUTTONS
        ========================================================== */
     .fi-btn {
-        border-radius: var(--lg-radius-sm) !important;
+        border-radius: var(--rf-r-pill) !important;
         font-weight: 600 !important;
-        transition: filter 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            border-color var(--rf-micro) var(--rf-ease),
+            color var(--rf-micro) var(--rf-ease),
+            box-shadow var(--rf-micro) var(--rf-ease),
+            transform var(--rf-micro) var(--rf-ease) !important;
+    }
+
+    .fi-btn:active:not(:disabled) {
+        transform: scale(0.98);
     }
 
     .fi-btn:focus-visible {
-        outline: 2px solid var(--lg-accent) !important;
+        outline: 2px solid var(--rf-accent) !important;
         outline-offset: 2px !important;
         box-shadow: none !important;
     }
 
-    .fi-btn:hover {
-        filter: brightness(1.06);
+    /* Segmented controls (dashboard period, grouped toggles) keep square
+       interior corners inside one hairline shell instead of pill-on-pill. */
+    .fi-btn-group {
+        border-radius: var(--rf-r-sm) !important;
+        box-shadow: 0 0 0 1px var(--rf-line) !important;
     }
 
-    /* Icon buttons */
+    .fi-btn-group > .fi-btn {
+        border-radius: 0 !important;
+        flex: 1 1 auto;
+        white-space: nowrap;
+        padding-inline: 12px !important;
+    }
+
+    .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn) {
+        border-start-start-radius: var(--rf-r-sm) !important;
+        border-end-start-radius: var(--rf-r-sm) !important;
+    }
+
+    .fi-btn-group > .fi-btn:nth-last-child(1 of .fi-btn) {
+        border-start-end-radius: var(--rf-r-sm) !important;
+        border-end-end-radius: var(--rf-r-sm) !important;
+    }
+
+    .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input + .fi-btn {
+        background: var(--rf-surface) !important;
+        color: var(--rf-ink) !important;
+    }
+
+    .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input:checked + .fi-btn {
+        background: var(--rf-accent-soft) !important;
+        color: var(--rf-accent-strong) !important;
+    }
+
     .fi-icon-btn {
-        border-radius: var(--lg-radius-sm) !important;
-        color: var(--lg-ink-secondary) !important;
-        transition: background 0.12s ease, color 0.12s ease;
+        border-radius: var(--rf-r-sm) !important;
+        color: var(--rf-ink-soft) !important;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            color var(--rf-micro) var(--rf-ease),
+            transform var(--rf-micro) var(--rf-ease) !important;
     }
 
-    .fi-icon-btn:hover,
-    .fi-icon-btn:focus-visible {
-        color: var(--lg-ink) !important;
-        background: var(--lg-fill-tertiary) !important;
+    .fi-icon-btn:active {
+        transform: scale(0.96);
     }
 
     .fi-icon-btn:focus-visible {
-        outline: 2px solid var(--lg-accent) !important;
-        outline-offset: 0;
+        outline: 2px solid var(--rf-accent) !important;
+        outline-offset: 0 !important;
+        box-shadow: none !important;
     }
 
     /* ==========================================================
        NOTIFICATIONS
        ========================================================== */
     .fi-no-notification:not(.fi-inline) {
-        background: var(--lg-bg-glass-thick) !important;
-        backdrop-filter: blur(var(--lg-blur-thick));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-md) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-md) !important;
+        box-shadow: var(--rf-shadow-md) !important;
     }
 
     .fi-no-notification .fi-no-notification-title {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
+        font-weight: 600;
     }
 
     .fi-no-notification .fi-no-notification-body {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     .fi-no-notification .fi-no-notification-date {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
     .fi-no-notification .fi-no-notification-icon {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
-    /* Database notification modal */
+    .fi-no-notification.fi-transition-enter,
+    .fi-no-notification.fi-transition-leave {
+        transition-duration: var(--rf-state) !important;
+        transition-timing-function: var(--rf-ease) !important;
+    }
+
     .fi-no-database.fi-modal .fi-modal-window {
-        background: var(--lg-bg-glass-thick) !important;
-        backdrop-filter: blur(var(--lg-blur-thick));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
+        background: var(--rf-surface) !important;
     }
 
     /* ==========================================================
        BADGES
        ========================================================== */
     .fi-badge {
-        border-radius: var(--lg-radius-pill) !important;
+        border-radius: var(--rf-r-pill) !important;
         font-weight: 500 !important;
     }
 
@@ -642,232 +699,221 @@
        TABS
        ========================================================== */
     .fi-tabs {
-        border-bottom-color: var(--lg-border-separator) !important;
+        border-bottom-color: var(--rf-line) !important;
     }
 
     .fi-tabs-item-btn {
-        transition: color 0.12s ease, border-color 0.12s ease;
+        transition:
+            color var(--rf-micro) var(--rf-ease),
+            border-color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-tabs-item-btn.fi-active {
-        color: var(--lg-accent) !important;
-        border-bottom-color: var(--lg-accent) !important;
-    }
-
-    .fi-tabs-item-btn:not(.fi-active):hover {
-        color: var(--lg-ink) !important;
+        color: var(--rf-accent-strong) !important;
+        border-bottom-color: var(--rf-accent-strong) !important;
     }
 
     /* ==========================================================
        CALLOUTS
        ========================================================== */
     .fi-callout {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
+        background: var(--rf-fill) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-md) !important;
         box-shadow: none !important;
     }
 
     .fi-callout .fi-callout-heading {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-callout .fi-callout-description {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     .fi-callout .fi-callout-icon {
-        color: var(--lg-ink-tertiary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
     /* ==========================================================
        TOOLTIPS
        ========================================================== */
     .tippy-box {
-        background-color: var(--lg-bg-glass-thick) !important;
-        backdrop-filter: blur(var(--lg-blur-thick));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
-        border: 1px solid var(--lg-border-glass);
-        border-radius: var(--lg-radius-sm) !important;
-        box-shadow: var(--lg-shadow-md);
-        color: var(--lg-ink) !important;
+        background-color: var(--rf-ink) !important;
+        border: none !important;
+        border-radius: var(--rf-r-xs) !important;
+        box-shadow: var(--rf-shadow-md) !important;
+        color: var(--rf-canvas) !important;
         font-size: 13px;
     }
 
     .tippy-arrow {
-        color: var(--lg-bg-glass-thick) !important;
+        color: var(--rf-ink) !important;
     }
 
     .tippy-box[data-theme~='light'] {
-        --tippy-background-color: var(--lg-bg-glass-thick);
-        --tippy-box-shadow: var(--lg-shadow-md);
+        --tippy-background-color: var(--rf-ink);
+        --tippy-box-shadow: var(--rf-shadow-md);
     }
 
     /* ==========================================================
        EMPTY STATES
        ========================================================== */
     .fi-empty-state:not(.fi-empty-state-not-contained) {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-glass) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: none !important;
     }
 
     .fi-empty-state .fi-empty-state-icon-bg {
-        background: var(--lg-fill-tertiary) !important;
+        background: var(--rf-fill) !important;
     }
 
     .fi-empty-state .fi-empty-state-icon-bg .fi-icon {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     .fi-empty-state .fi-empty-state-heading {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-empty-state .fi-empty-state-description {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     /* ==========================================================
        GLOBAL SEARCH
        ========================================================== */
     .fi-global-search-field {
-        background: var(--lg-fill-secondary) !important;
-        border-radius: var(--lg-radius-pill) !important;
+        background: var(--rf-fill) !important;
         border: none !important;
-        transition: background 0.15s ease, box-shadow 0.15s ease;
+        border-radius: var(--rf-r-pill) !important;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            box-shadow var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-global-search-field:focus-within {
-        background: var(--lg-bg-grouped-secondary) !important;
-        box-shadow: 0 0 0 3px var(--lg-accent-soft) !important;
+        background: var(--rf-surface) !important;
+        box-shadow: 0 0 0 3px var(--rf-accent-soft) !important;
+    }
+
+    .fi-global-search-field .fi-input-wrp,
+    .fi-global-search-field .fi-input-wrp:focus-within {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .fi-global-search-field .fi-input {
+        background: transparent !important;
     }
 
     .fi-global-search-results-ctn {
-        background: var(--lg-bg-glass-thick) !important;
-        backdrop-filter: blur(var(--lg-blur-thick));
-        -webkit-backdrop-filter: blur(var(--lg-blur-thick));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-lg) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: var(--rf-shadow-lg) !important;
     }
 
     .fi-global-search-results {
-        border-color: var(--lg-border-separator) !important;
+        border-color: var(--rf-line) !important;
     }
 
     .fi-global-search-result-group-header {
-        background: var(--lg-fill-quaternary) !important;
-        border-bottom-color: var(--lg-border-separator) !important;
-        color: var(--lg-ink-secondary) !important;
-        text-transform: uppercase;
+        background: var(--rf-fill) !important;
+        border-bottom-color: var(--rf-line) !important;
+        color: var(--rf-ink-muted) !important;
         font-size: 11px !important;
-        letter-spacing: 0.04em;
+        font-weight: 600 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
     }
 
     .fi-global-search-result-group-results {
-        border-color: var(--lg-border-separator) !important;
-    }
-
-    .fi-global-search-result:hover,
-    .fi-global-search-result:focus-within {
-        background: var(--lg-fill-quaternary) !important;
+        border-color: var(--rf-line) !important;
     }
 
     .fi-global-search-result-heading {
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-global-search-result-detail {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     .fi-global-search-no-results-message {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     /* ==========================================================
        THEME SWITCHER
        ========================================================== */
     .fi-theme-switcher-btn {
-        border-radius: var(--lg-radius-sm) !important;
-        transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .fi-theme-switcher-btn:hover,
-    .fi-theme-switcher-btn:focus-visible {
-        background: var(--lg-fill-tertiary) !important;
+        border-radius: var(--rf-r-sm) !important;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-theme-switcher-btn.fi-active {
-        background: var(--lg-accent-soft) !important;
-        color: var(--lg-accent) !important;
+        background: var(--rf-accent-soft) !important;
+        color: var(--rf-accent-strong) !important;
     }
 
     .fi-theme-switcher-btn:not(.fi-active) {
-        color: var(--lg-ink-tertiary) !important;
-    }
-
-    .fi-theme-switcher-btn:not(.fi-active):hover {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-muted) !important;
     }
 
     /* ==========================================================
        PAGINATION
        ========================================================== */
     .fi-pagination-item-btn {
-        border-radius: var(--lg-radius-sm) !important;
-        transition: background 0.1s ease;
-    }
-
-    .fi-pagination-item-btn:hover {
-        background: var(--lg-fill-tertiary) !important;
+        border-radius: var(--rf-r-xs) !important;
+        transition: background-color var(--rf-micro) var(--rf-ease) !important;
     }
 
     /* ==========================================================
        BREADCRUMBS
        ========================================================== */
     .fi-breadcrumbs li {
-        color: var(--lg-ink-secondary);
+        color: var(--rf-ink-muted);
     }
 
     .fi-breadcrumbs li:last-child {
-        color: var(--lg-ink);
+        color: var(--rf-ink);
     }
 
     .fi-breadcrumbs .fi-icon {
-        color: var(--lg-ink-quaternary) !important;
+        color: var(--rf-line-strong) !important;
     }
 
     /* ==========================================================
        LINKS
        ========================================================== */
     .fi-link:not(.fi-color) {
-        color: var(--lg-accent) !important;
+        color: var(--rf-accent-strong) !important;
+        transition: color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-link:not(.fi-color) > .fi-icon {
-        color: var(--lg-accent) !important;
+        color: var(--rf-accent-strong) !important;
     }
 
     /* ==========================================================
        FIELDSET / FIELD WRAPPER
        ========================================================== */
     .fi-fieldset {
-        border: 1px solid var(--lg-border-separator) !important;
-        border-radius: var(--lg-radius-md) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
     }
 
     /* ==========================================================
        AVATARS
        ========================================================== */
     .fi-avatar {
-        border-radius: var(--lg-radius-sm) !important;
+        border-radius: var(--rf-r-sm) !important;
     }
 
     .fi-avatar.fi-circular {
@@ -878,37 +924,50 @@
        PAGE HEADERS
        ========================================================== */
     .fi-header-heading {
-        font-weight: 700 !important;
-        letter-spacing: -0.02em;
-        color: var(--lg-ink) !important;
+        color: var(--rf-ink) !important;
+        font-weight: 650 !important;
+        letter-spacing: -0.03em;
     }
 
     .fi-header-subheading {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
-    /* Simple page headers (login, register) */
     .fi-simple-header-heading {
-        color: var(--lg-ink) !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.02em;
+        color: var(--rf-ink) !important;
+        font-weight: 650 !important;
+        letter-spacing: -0.03em;
     }
 
     .fi-simple-header-subheading {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     /* ==========================================================
        LOGIN / SIMPLE PAGES
        ========================================================== */
     .fi-simple-page-content {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-xl) !important;
-        box-shadow: var(--lg-shadow-lg) !important;
+        background: var(--rf-surface) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-xl) !important;
+        box-shadow: var(--rf-shadow-lg) !important;
         padding: 32px !important;
+        animation: rf-simple-enter var(--rf-state) var(--rf-ease) both;
+    }
+
+    .fi-simple-layout {
+        background: var(--rf-canvas) !important;
+    }
+
+    @keyframes rf-simple-enter {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
     }
 
     /* ==========================================================
@@ -916,79 +975,216 @@
        ========================================================== */
     .fi-fo-repeater-item,
     .fi-fo-builder-block {
-        background: var(--lg-bg-glass) !important;
-        backdrop-filter: blur(var(--lg-blur-glass));
-        -webkit-backdrop-filter: blur(var(--lg-blur-glass));
-        border: 1px solid var(--lg-border-glass) !important;
-        border-radius: var(--lg-radius-md) !important;
-        box-shadow: var(--lg-shadow-sm) !important;
+        background: var(--rf-fill) !important;
+        border: 1px solid var(--rf-line) !important;
+        border-radius: var(--rf-r-lg) !important;
+        box-shadow: none !important;
     }
 
     .fi-fo-key-value {
-        border: 1px solid var(--lg-border-opaque) !important;
-        border-radius: var(--lg-radius-sm) !important;
+        border: 1px solid var(--rf-line-strong) !important;
+        border-radius: var(--rf-r-sm) !important;
         overflow: hidden;
     }
 
-    /* File upload — FilePond */
     .filepond--panel-root {
-        background: var(--lg-bg-grouped-secondary) !important;
-        border: 2px dashed var(--lg-border-opaque) !important;
-        border-radius: var(--lg-radius-md) !important;
+        background: var(--rf-surface) !important;
+        border: 2px dashed var(--rf-line-strong) !important;
+        border-radius: var(--rf-r-lg) !important;
     }
 
     .filepond--drop-label {
-        color: var(--lg-ink-secondary) !important;
+        color: var(--rf-ink-soft) !important;
     }
 
     /* ==========================================================
        SIDEBAR COLLAPSE OVERLAY
        ========================================================== */
     .fi-sidebar-close-overlay {
-        background: rgba(0, 0, 0, 0.25) !important;
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-    }
-
-    :root.dark .fi-sidebar-close-overlay {
-        background: rgba(0, 0, 0, 0.5) !important;
+        background: var(--rf-overlay) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
     }
 
     /* ==========================================================
        WIZARD
        ========================================================== */
     .fi-wizard-header {
-        border-bottom-color: var(--lg-border-separator) !important;
+        border-bottom-color: var(--rf-line) !important;
     }
 
     /* ==========================================================
        LOADING INDICATOR
        ========================================================== */
     .fi-loading-section {
-        background: var(--lg-fill-quaternary) !important;
-        border-radius: var(--lg-radius-md) !important;
+        background: var(--rf-fill) !important;
+        border-radius: var(--rf-r-lg) !important;
     }
 
     /* ==========================================================
        SORTABLE DRAG HANDLE
        ========================================================== */
     .fi-sortable-handle {
-        color: var(--lg-ink-quaternary) !important;
+        color: var(--rf-ink-muted) !important;
         cursor: grab;
     }
 
-    .fi-sortable-handle:hover {
-        color: var(--lg-ink-secondary) !important;
+    /* ==========================================================
+       FOCUS
+       ========================================================== */
+    :where(
+        .fi-btn,
+        .fi-icon-btn,
+        .fi-link,
+        .fi-sidebar-item-btn,
+        .fi-tabs-item-btn,
+        .fi-pagination-item-btn,
+        .fi-dropdown-list-item-btn,
+        .fi-theme-switcher-btn,
+        .fi-ta-col
+    ):focus-visible {
+        outline: 2px solid var(--rf-accent) !important;
+        outline-offset: 2px !important;
     }
 
     /* ==========================================================
-       SMOOTH GLOBAL TRANSITIONS
+       ENTRANCE — one rise family, never looped. Widgets and stat
+       cards enter once per DOM insertion (page load, SPA swap,
+       lazy widget reveal); Livewire morphs never replay them.
+       Reuses rf-simple-enter — the same movement as the login
+       card — per the "one out-curve, one enter" contract.
+       ========================================================== */
+    .fi-wi-widget {
+        animation: rf-simple-enter var(--rf-state) var(--rf-ease) both;
+    }
+
+    .fi-wi-stats-overview .fi-sc-component {
+        animation: rf-simple-enter var(--rf-state) var(--rf-ease) both;
+    }
+
+    .fi-wi-stats-overview .fi-sc-component:nth-child(2) {
+        animation-delay: 40ms;
+    }
+
+    .fi-wi-stats-overview .fi-sc-component:nth-child(3) {
+        animation-delay: 80ms;
+    }
+
+    .fi-wi-stats-overview .fi-sc-component:nth-child(4) {
+        animation-delay: 120ms;
+    }
+
+    .fi-ta-empty-state,
+    .fi-empty-state {
+        animation: rf-simple-enter var(--rf-state) var(--rf-ease) 60ms both;
+    }
+
+    /* ==========================================================
+       THEME + STATE TRANSITIONS
        ========================================================== */
     .fi-section,
     .fi-ta,
     .fi-wi-stats-overview-stat,
     .fi-empty-state,
     .fi-callout {
-        transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            border-color var(--rf-micro) var(--rf-ease),
+            box-shadow var(--rf-micro) var(--rf-ease) !important;
+    }
+
+    /* ==========================================================
+       HOVER (fine pointers only — touch fires false hovers)
+       ========================================================== */
+    @media (hover: hover) and (pointer: fine) {
+        .fi-topbar-nav-groups .fi-topbar-item:not(.fi-active) > .fi-topbar-item-btn:hover,
+        .fi-topbar-nav-groups .fi-topbar-item:not(.fi-active) > .fi-topbar-item-btn:focus-visible {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+        .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-sidebar-database-notifications-btn:hover,
+        .fi-sidebar-database-notifications-btn:focus-visible,
+        .fi-sidebar .fi-user-menu-trigger:hover,
+        .fi-sidebar .fi-user-menu-trigger:focus-visible {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-ta-row:hover {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-ta-row.fi-striped:nth-child(even):hover {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-dropdown-list-item-btn:hover,
+        .fi-dropdown-list-item-btn:focus-visible {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-icon-btn:hover,
+        .fi-icon-btn:focus-visible {
+            color: var(--rf-ink) !important;
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-tabs-item-btn:not(.fi-active):hover {
+            color: var(--rf-ink) !important;
+        }
+
+        .fi-global-search-result:hover,
+        .fi-global-search-result:focus-within {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-theme-switcher-btn:hover {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-theme-switcher-btn:not(.fi-active):hover {
+            color: var(--rf-ink-soft) !important;
+        }
+
+        .fi-pagination-item-btn:hover {
+            background: var(--rf-fill) !important;
+        }
+
+        .fi-sortable-handle:hover {
+            color: var(--rf-ink-soft) !important;
+        }
+
+        .fi-btn:hover:not(:disabled) {
+            filter: none !important;
+        }
+
+        .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input:not(:checked) + .fi-btn:hover {
+            background: var(--rf-fill) !important;
+        }
+    }
+}
+
+/* ============================================================
+   Reduced motion — collapse durations, drop transform feedback.
+   Mirrors the frontend contract: gentler, not less legible.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .fi-btn:active,
+    .fi-icon-btn:active {
+        transform: none !important;
     }
 }

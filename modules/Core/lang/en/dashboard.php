@@ -9,6 +9,19 @@ return [
     ],
     'vs_previous' => ':change vs previous period',
     'no_baseline' => 'No data for the previous period',
+    'attention' => [
+        'heading' => 'Needs attention',
+        'description' => 'Tasks from every section, most urgent first',
+        'columns' => [
+            'source' => 'Section',
+            'item' => 'Task',
+            'metric' => 'Metric',
+            'when' => 'When',
+        ],
+        'open' => 'Open',
+        'empty_heading' => 'Everything is under control',
+        'empty_description' => 'Nothing needs attention in the selected period.',
+    ],
     'integration_health' => [
         'heading' => 'Integrations',
         'delivery_rate' => 'Webhook success rate',

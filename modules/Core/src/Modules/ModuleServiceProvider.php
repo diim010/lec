@@ -7,6 +7,7 @@ namespace Modules\Core\Modules;
 use Filament\Panel;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Modules\Core\Filament\Dashboard\Attention\AttentionSource;
 
 /**
  * Base provider every module extends. Wires the conventional module layout:
@@ -27,6 +28,16 @@ abstract class ModuleServiceProvider extends ServiceProvider
      * @return list<string>
      */
     public function permissions(): array
+    {
+        return [];
+    }
+
+    /**
+     * Sources contributing actionable rows to the dashboard's "needs attention" widget.
+     *
+     * @return list<class-string<AttentionSource>>
+     */
+    public function attentionSources(): array
     {
         return [];
     }

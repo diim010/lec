@@ -18,4 +18,8 @@ return [
     'placeholders' => ['default' => 'По умолчанию', 'never' => 'Никогда'],
     'actions' => ['deactivate' => 'Деактивировать'],
     'notifications' => ['deactivated' => 'Деактивировано пользователей: :count'],
+    'empty' => [
+        'heading' => 'Пользователей пока нет',
+        'description' => 'Пригласите коллег и выдайте им роли — это откроет доступ к панели и API.',
+    ],
 ];

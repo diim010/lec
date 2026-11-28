@@ -56,6 +56,9 @@ it('searches and filters the customer table', function () {
         ->assertCountTableRecords(1);
 
     Livewire::test(ListCustomers::class)
+        // The directory persists search in the session (IA §3.5), so a fresh component
+        // inherits "smirnova" from the instance above — clear it before testing filters.
+        ->call('resetTableSearch')
         ->set('tableRecordsPerPage', 50)
         ->filterTable('group_id', [$wholesale->id])
         ->assertCanSeeTableRecords(Customer::query()->where('group_id', $wholesale->id)->get())

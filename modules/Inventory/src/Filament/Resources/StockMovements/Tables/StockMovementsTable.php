@@ -12,6 +12,7 @@ use Filament\Notifications\Notification;
 use Filament\Support\Enums\FontFamily;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Enums\PaginationMode;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -83,6 +84,10 @@ final class StockMovementsTable
                     ->schema([TextInput::make('reference_type')->label(__('inventory::movements.filters.document_type'))->maxLength(64)])
                     ->query(fn (Builder $query, array $data): Builder => $query->when(filled($data['reference_type'] ?? null), fn (Builder $q) => $q->where('reference_type', 'ilike', '%'.addcslashes((string) $data['reference_type'], '%_\\').'%'))),
             ])
+            // The journal is audited by hunting, not paging: filters sit above the
+            // table and are applied on demand (docs/ux/admin-ia.md §3.5).
+            ->filtersLayout(FiltersLayout::AboveContentCollapsible)
+            ->deferFilters()
             ->recordActions([
                 self::reverseAction(),
             ])

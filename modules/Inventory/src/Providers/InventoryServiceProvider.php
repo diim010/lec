@@ -31,6 +31,7 @@ use Modules\Inventory\Domain\Models\Warehouse;
 use Modules\Inventory\Domain\Policies\StockItemPolicy;
 use Modules\Inventory\Domain\Policies\StockMovementPolicy;
 use Modules\Inventory\Domain\Policies\WarehousePolicy;
+use Modules\Inventory\Filament\Dashboard\StockAttentionSource;
 use Modules\Inventory\Infrastructure\ChannelConfigurationAvailability;
 use Modules\Inventory\Infrastructure\EloquentReservationService;
 use Modules\Inventory\Infrastructure\EloquentStockAvailability;
@@ -56,6 +57,11 @@ final class InventoryServiceProvider extends ModuleServiceProvider
             'inventory.stock.transfer',
             ...Permissions::readOnly('inventory.movements'),
         ];
+    }
+
+    public function attentionSources(): array
+    {
+        return [StockAttentionSource::class];
     }
 
     public function register(): void

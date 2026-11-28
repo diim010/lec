@@ -16,6 +16,7 @@ use Modules\Catalog\Domain\Models\OptionRule;
 use Modules\Catalog\Domain\Models\Product;
 use Modules\Catalog\Domain\Models\ProductVariant;
 use Modules\Catalog\Domain\Policies;
+use Modules\Catalog\Filament\Dashboard\DraftProductsAttentionSource;
 use Modules\Catalog\Infrastructure\DefaultConfigurationResolver;
 use Modules\Catalog\Infrastructure\EloquentProductCatalog;
 use Modules\Catalog\Infrastructure\PublicAttributeCodes;
@@ -39,6 +40,11 @@ final class CatalogServiceProvider extends ModuleServiceProvider
             ...Permissions::crud('catalog.options'),
             ...Permissions::crud('catalog.attributes'),
         ];
+    }
+
+    public function attentionSources(): array
+    {
+        return [DraftProductsAttentionSource::class];
     }
 
     public function register(): void

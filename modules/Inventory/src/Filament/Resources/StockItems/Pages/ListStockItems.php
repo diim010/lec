@@ -10,6 +10,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\Core\Filament\Concerns\LinksListStateFromQuery;
 use Modules\Inventory\Domain\Models\StockItem;
 use Modules\Inventory\Filament\Actions\ReceiveStockAction;
 use Modules\Inventory\Filament\Resources\StockItems\StockItemResource;
@@ -17,6 +18,8 @@ use Modules\Inventory\Filament\Support\StockLookups;
 
 final class ListStockItems extends ListRecords
 {
+    use LinksListStateFromQuery;
+
     protected static string $resource = StockItemResource::class;
 
     protected function getHeaderActions(): array

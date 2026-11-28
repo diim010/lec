@@ -10,15 +10,37 @@ use Modules\Core\Authorization\ResourcePolicy;
  * Dashboard widgets are shown per role through the "dashboard.widget.<key>" permission
  * (docs/ux/admin-ia.md §4). The declaring module lists it in permissions() via
  * Permissions::dashboardWidget().
+ *
+ * Until a widget-specific permission is published, a widget can declare the resource
+ * permission that grants the same insight, so a catalog manager sees catalog KPIs without
+ * a new permission row.
  */
 trait AuthorizesDashboardWidget
 {
     abstract public static function dashboardKey(): string;
 
+    /**
+     * Fallback permission that grants the widget when "dashboard.widget.<key>" is not defined.
+     */
+    public static function dashboardPermission(): ?string
+    {
+        return null;
+    }
+
     public static function canView(): bool
     {
         $user = auth()->user();
 
-        return $user !== null && ResourcePolicy::check($user, DashboardWidgets::permission(static::dashboardKey()));
+        if ($user === null) {
+            return false;
+        }
+
+        if (ResourcePolicy::check($user, DashboardWidgets::permission(static::dashboardKey()))) {
+            return true;
+        }
+
+        $fallback = static::dashboardPermission();
+
+        return $fallback !== null && ResourcePolicy::check($user, $fallback);
     }
 }

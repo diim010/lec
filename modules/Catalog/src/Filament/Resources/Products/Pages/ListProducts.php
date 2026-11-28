@@ -11,9 +11,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Modules\Catalog\Domain\Enums\ProductStatus;
 use Modules\Catalog\Domain\Models\Product;
 use Modules\Catalog\Filament\Resources\Products\ProductResource;
+use Modules\Core\Filament\Concerns\LinksListStateFromQuery;
 
 final class ListProducts extends ListRecords
 {
+    use LinksListStateFromQuery;
+
     protected static string $resource = ProductResource::class;
 
     protected function getHeaderActions(): array

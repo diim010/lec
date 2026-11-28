@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Filament\Resources\Roles\Tables;
 
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,6 +21,8 @@ final class RolesTable
         return $table
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->withCount(['permissions', 'users']))
             ->defaultSort('name')
+            ->persistSortInSession()
+            ->defaultPaginationPageOption(25)
             ->columns([
                 TextColumn::make('name')
                     ->label(__('identity::roles.fields.name'))
@@ -39,6 +43,12 @@ final class RolesTable
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),
+            ])
+            ->emptyStateIcon(Heroicon::OutlinedUserGroup)
+            ->emptyStateHeading(__('identity::roles.empty.heading'))
+            ->emptyStateDescription(__('identity::roles.empty.description'))
+            ->emptyStateActions([
+                CreateAction::make(),
             ]);
     }
 }

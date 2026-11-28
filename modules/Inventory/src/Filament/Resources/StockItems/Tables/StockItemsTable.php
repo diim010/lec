@@ -12,6 +12,7 @@ use Filament\Notifications\Notification;
 use Filament\Support\Enums\FontFamily;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Grouping\Group;
@@ -46,6 +47,7 @@ final class StockItemsTable
             ->persistFiltersInSession()
             ->persistSortInSession()
             ->persistSearchInSession()
+            ->defaultPaginationPageOption(25)
             ->columns([
                 TextColumn::make('sku')
                     ->label(__('inventory::stock.fields.sku'))
@@ -100,6 +102,11 @@ final class StockItemsTable
                         blank: fn (Builder $query): Builder => $query,
                     ),
             ])
+            // Stock is scanned rather than browsed: the filter form stays visible above
+            // the table and applies only on demand, so a low-stock hunt is not slowed
+            // by a round-trip per picked value (docs/ux/admin-ia.md §3.5).
+            ->filtersLayout(FiltersLayout::AboveContentCollapsible)
+            ->deferFilters()
             ->recordActions([
                 AdjustStockAction::make()->iconButton(),
                 ActionGroup::make([

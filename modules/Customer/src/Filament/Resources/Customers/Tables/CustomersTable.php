@@ -37,6 +37,10 @@ final class CustomersTable
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with('group'))
             ->defaultSort('created_at', 'desc')
+            ->persistFiltersInSession()
+            ->persistSortInSession()
+            ->persistSearchInSession()
+            ->defaultPaginationPageOption(25)
             ->columns([
                 TextColumn::make('full_name')->label(__('customer::customers.fields.name'))
                     ->weight('semibold')
@@ -68,6 +72,8 @@ final class CustomersTable
                 TernaryFilter::make('accepts_marketing')->label(__('customer::customers.fields.accepts_marketing')),
                 TrashedFilter::make(),
             ])
+            // No ->deferFilters() here: the directory is small and the group/type
+            // filters are one-click navigation — an Apply step would only add a click.
             ->recordActions([
                 ViewAction::make(),
                 ActionGroup::make([
