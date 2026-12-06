@@ -12,6 +12,8 @@ enum ChannelPlatform: string implements HasColor, HasLabel
     case Website = 'website';
     case Telegram = 'telegram';
     case Vkontakte = 'vk';
+    case Linkedin = 'linkedin';
+    case X = 'x';
 
     public function getLabel(): string
     {
@@ -24,6 +26,8 @@ enum ChannelPlatform: string implements HasColor, HasLabel
             self::Website => 'info',
             self::Telegram => 'primary',
             self::Vkontakte => 'primary',
+            self::Linkedin => 'info',
+            self::X => 'gray',
         };
     }
 }

@@ -161,7 +161,17 @@ final class PricingLookups
         $values = is_string($json) ? (json_decode($json, true) ?: []) : (array) $json;
         $locale = app()->getLocale();
 
-        return (string) ($values[$locale] ?? $values[config('app.fallback_locale', 'en')] ?? (collect($values)->filter()->first() ?? $fallback));
+        return (string) ($values[$locale] ?? $values[config('app.fallback_locale', 'en')] ?? self::firstTranslation($values) ?? $fallback);
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $values
+     */
+    private static function firstTranslation(array $values): ?string
+    {
+        $first = collect($values)->filter()->first();
+
+        return $first === null ? null : (string) $first;
     }
 
     /**

@@ -40,6 +40,15 @@ final class RoleResource extends Resource
         return __('identity::roles.plural');
     }
 
+    /**
+     * Filament title-cases the plural model label by default, which turns
+     * Russian menu copy into "Роли И Права". The menu uses sentence case.
+     */
+    public static function getNavigationLabel(): string
+    {
+        return __('identity::roles.plural');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return RoleForm::configure($schema);

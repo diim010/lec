@@ -9,7 +9,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
-use Illuminate\Contracts\Support\Htmlable;
 use Modules\Core\Authorization\ResourcePolicy;
 use Modules\Core\Filament\Dashboard\Attention\AttentionFeed;
 use Modules\Core\Filament\Dashboard\AuthorizesDashboardWidget;
@@ -94,7 +93,7 @@ final class NeedsAttentionTable extends TableWidget
             ->emptyStateDescription(__('core::dashboard.attention.empty_description'));
     }
 
-    protected function getTableHeading(): string|Htmlable|null
+    protected function getTableHeading(): string
     {
         return __('core::dashboard.attention.heading');
     }

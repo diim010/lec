@@ -25,14 +25,14 @@ final class PsychologicalRounding
     {
         $strategy = RoundingStrategy::tryFrom((string) ($config['strategy'] ?? '')) ?? RoundingStrategy::None;
 
-        if ($money->minor <= 0 || $strategy === RoundingStrategy::None) {
+        if ($money->minor <= 0) {
             return $money;
         }
 
         $minor = match ($strategy) {
+            RoundingStrategy::None => $money->minor,
             RoundingStrategy::Ending => self::toEnding($money->minor, (int) ($config['ending'] ?? 99)),
             RoundingStrategy::Step => self::toStep($money->minor, (int) ($config['step'] ?? 1)),
-            RoundingStrategy::None => $money->minor,
         };
 
         return Money::ofMinor($minor, $money->currency, $money->scale);

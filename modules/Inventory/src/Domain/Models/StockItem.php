@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Inventory\Domain\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,12 @@ use Spatie\Activitylog\Support\LogOptions;
 /**
  * Stock of one variant in one warehouse. on_hand and reserved are a projection maintained only by the
  * ledger and the reservation service (never mass-assigned); only the policy settings are editable.
+ *
+ * @property int $positions Aggregate row count selected by the dashboard snapshot query.
+ * @property int $warehouses Aggregate distinct warehouse count selected by the dashboard snapshot query.
+ * @property numeric-string $available Aggregate available balance selected by the dashboard snapshot query.
+ * @property int $low_stock Aggregate low-stock count selected by the dashboard snapshot query.
+ * @property int $out_of_stock Aggregate out-of-stock count selected by the dashboard snapshot query.
  */
 #[Fillable(['low_stock_threshold', 'reorder_quantity', 'backorder_policy'])]
 final class StockItem extends Model
@@ -80,6 +87,7 @@ final class StockItem extends Model
      * @param  Builder<StockItem>  $query
      * @return Builder<StockItem>
      */
+    #[Scope]
     public function scopeLowStock(Builder $query): Builder
     {
         return $query->whereNotNull('low_stock_threshold')->whereColumn('available', '<=', 'low_stock_threshold');

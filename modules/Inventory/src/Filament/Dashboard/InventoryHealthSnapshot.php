@@ -39,7 +39,7 @@ final readonly class InventoryHealthSnapshot
                  count(*) filter (where low_stock_threshold is not null and available <= low_stock_threshold) as low_stock,
                  count(*) filter (where available <= 0) as out_of_stock',
             )
-            ->first();
+            ->sole();
 
         return new self(
             positions: (int) $counts->positions,

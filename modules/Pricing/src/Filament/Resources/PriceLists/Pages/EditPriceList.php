@@ -22,7 +22,7 @@ final class EditPriceList extends EditRecord
         return [PriceListResource::deleteAction()];
     }
 
-    public function getSubheading(): ?string
+    public function getSubheading(): string
     {
         /** @var PriceList $list */
         $list = $this->getRecord();

@@ -8,10 +8,10 @@ use Filament\Support\Contracts\Collapsible;
 use Filament\Support\Contracts\HasLabel;
 
 /**
- * Top-level sidebar groups, in order (docs/ux/admin-ia.md §2.1). Domains with many
+ * Top-level navigation groups, in order (docs/ux/admin-ia.md §2.1). Domains with many
  * screens live in Clusters inside these groups (Catalog, Customers & B2B, Marketing,
- * Warehouse & Procurement, Settings) to keep the sidebar short.
- * Groups have no icons on purpose: items carry icons.
+ * Warehouse & Procurement, Settings) to keep the menu short.
+ * Groups have no icons on purpose: items carry icons, and Filament forbids both.
  */
 enum NavigationGroup: string implements Collapsible, HasLabel
 {

@@ -78,7 +78,7 @@ final class StockItemResource extends Resource
         return 'danger';
     }
 
-    public static function getNavigationBadgeTooltip(): ?string
+    public static function getNavigationBadgeTooltip(): string
     {
         return __('inventory::stock.navigation_badge');
     }

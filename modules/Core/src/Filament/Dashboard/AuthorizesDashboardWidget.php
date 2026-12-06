@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Core\Filament\Dashboard;
 
+use Illuminate\Contracts\Auth\Authenticatable;
 use Modules\Core\Authorization\ResourcePolicy;
 
 /**
@@ -39,8 +40,11 @@ trait AuthorizesDashboardWidget
             return true;
         }
 
-        $fallback = static::dashboardPermission();
+        return self::allowsFallback($user, static::dashboardPermission());
+    }
 
-        return $fallback !== null && ResourcePolicy::check($user, $fallback);
+    private static function allowsFallback(Authenticatable $user, ?string $permission): bool
+    {
+        return $permission !== null && ResourcePolicy::check($user, $permission);
     }
 }

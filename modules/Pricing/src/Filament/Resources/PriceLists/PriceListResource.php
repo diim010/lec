@@ -240,6 +240,7 @@ final class PriceListResource extends Resource
             ->modalDescription(__('pricing::price_lists.delete_description'))
             ->using(function (PriceList $record, DeleteAction $action): bool {
                 try {
+                    /** @throws DomainRuleViolation */
                     return (bool) $record->delete();
                 } catch (DomainRuleViolation $violation) {
                     $action->failureNotificationTitle($violation->getMessage());
@@ -272,6 +273,7 @@ final class PriceListResource extends Resource
                     }
 
                     try {
+                        /** @throws DomainRuleViolation */
                         $deleted += $record->delete() ? 1 : 0;
                     } catch (DomainRuleViolation) {
                         // reported through the skipped count below

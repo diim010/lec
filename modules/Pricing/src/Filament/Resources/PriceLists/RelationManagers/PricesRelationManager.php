@@ -66,6 +66,8 @@ final class PricesRelationManager extends RelationManager
 
     /**
      * Variant labels of the whole page are loaded in one batch instead of per row.
+     *
+     * @return Collection<int, Price>|Paginator<int, Price>|CursorPaginator<int, Price>
      */
     public function getTableRecords(): Collection|Paginator|CursorPaginator
     {
@@ -105,11 +107,15 @@ final class PricesRelationManager extends RelationManager
                         'scheduled' => __('pricing::prices.filters.scheduled'),
                         'expired' => __('pricing::prices.filters.expired'),
                     ])
-                    ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
-                        'current' => $query->effective(),
-                        'scheduled' => $query->where('valid_from', '>', now()),
-                        'expired' => $query->where('valid_to', '<=', now()),
-                        default => $query,
+                    ->query(function (Builder $query, array $data): Builder {
+                        return match ($data['value'] ?? null) {
+                            'current' => tap($query, static function (Builder $builder): void {
+                                (new Price)->scopeEffective($builder);
+                            }),
+                            'scheduled' => $query->where('valid_from', '>', now()),
+                            'expired' => $query->where('valid_to', '<=', now()),
+                            default => $query,
+                        };
                     }),
             ])
             ->headerActions([

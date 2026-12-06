@@ -17,14 +17,14 @@ return new class extends Migration
             $table->string('platform', 32)->default('website');
             $table->string('status', 16)->default('draft');
             $table->string('timezone', 64)->default('UTC');
-            $table->char('locale', 5)->default('en');
+            $table->string('locale', 5)->default('en');
             $table->smallInteger('reach_factor')->default(100);
             $table->string('base_url', 2048)->nullable();
             $table->boolean('is_active')->default(true);
             $table->softDeletesTz();
             $table->timestampsTz();
         });
-        DB::statement("ALTER TABLE social_channels ADD CONSTRAINT social_channels_platform_chk CHECK (platform IN ('website','telegram','vk'))");
+        DB::statement("ALTER TABLE social_channels ADD CONSTRAINT social_channels_platform_chk CHECK (platform IN ('website','telegram','vk','linkedin','x'))");
         DB::statement("ALTER TABLE social_channels ADD CONSTRAINT social_channels_status_chk CHECK (status IN ('draft','active','paused','disabled'))");
         DB::statement('ALTER TABLE social_channels ADD CONSTRAINT social_channels_reach_factor_chk CHECK (reach_factor BETWEEN 1 AND 1000)');
 
@@ -48,7 +48,7 @@ return new class extends Migration
             $table->string('code', 64)->unique();
             $table->jsonb('name');
             $table->jsonb('description')->default('{}');
-            $table->char('locale', 5)->default('en');
+            $table->string('locale', 5)->default('en');
             $table->jsonb('segment_codes')->default('[]');
             $table->jsonb('include_keywords')->default('[]');
             $table->jsonb('negative_keywords')->default('[]');
@@ -65,7 +65,7 @@ return new class extends Migration
             $table->ulid('public_id')->unique();
             $table->string('phrase', 150);
             $table->string('normalized', 150);
-            $table->char('locale', 5)->default('en');
+            $table->string('locale', 5)->default('en');
             $table->string('match_type', 16)->default('broad');
             $table->string('intent', 16)->default('include');
             $table->string('topic', 64)->nullable();
@@ -128,7 +128,7 @@ return new class extends Migration
         Schema::create('social_articles', function (Blueprint $table): void {
             $table->id();
             $table->ulid('public_id')->unique();
-            $table->char('locale', 5)->default('en');
+            $table->string('locale', 5)->default('en');
             $table->string('slug', 150);
             $table->jsonb('title');
             $table->jsonb('excerpt')->default('{}');

@@ -23,6 +23,10 @@ use Spatie\Translatable\HasTranslations;
 /**
  * Sellable catalog item. Every sellable unit is a variant: simple/service products own exactly one
  * default variant, configurable products one per option combination (ADR "variants everywhere").
+ *
+ * @property int $total Aggregate row count selected by the dashboard snapshot query.
+ * @property int $active Aggregate active count selected by the dashboard snapshot query.
+ * @property int $drafts Aggregate draft count selected by the dashboard snapshot query.
  */
 #[Fillable([
     'type', 'status', 'sku', 'name', 'slug', 'short_description', 'description', 'brand_id', 'attribute_set_id',

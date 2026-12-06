@@ -37,7 +37,9 @@ final class StockSettingsAction
             ])
             ->schema(self::fields())
             ->action(function (array $data, StockItem $record, Action $action): void {
-                NotifiesRuleViolations::run($action, fn () => UpdateStockItemSettings::make()->handle($record, self::clean($data)));
+                NotifiesRuleViolations::run($action, function () use ($record, $data): void {
+                    UpdateStockItemSettings::make()->handle($record, self::clean($data));
+                });
 
                 Notification::make()->success()->title(__('inventory::stock.notifications.settings_saved'))->send();
             });

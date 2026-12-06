@@ -56,6 +56,29 @@
         --rf-state: 320ms;
 
         --rf-overlay: rgba(23, 32, 51, 0.35);
+
+        /* One-column sheet measure: wide enough for paired date/time fields
+           stacked vertically to breathe, narrow enough to stay readable. */
+        --rf-modal-measure: 44rem;
+
+        /* Segmented-control thumb: white on the light track, one step
+           lighter than the track on the dark one so it still reads raised. */
+        --rf-segment-thumb: var(--rf-surface);
+
+        /* Liquid Glass materials. The bar is a light, adaptive layer over the
+           canvas; menus are the heavier material that must stay legible over
+           content. Both keep a specular top edge so they read as a surface,
+           not as a flat tint. */
+        --rf-glass-bg: color-mix(in srgb, var(--rf-surface) 70%, transparent);
+        --rf-glass-bg-strong: color-mix(in srgb, var(--rf-surface) 88%, transparent);
+        --rf-glass-tint: color-mix(in srgb, var(--rf-accent) 5%, transparent);
+        --rf-glass-well: color-mix(in srgb, var(--rf-ink) 5%, transparent);
+        --rf-glass-border: color-mix(in srgb, var(--rf-ink) 12%, transparent);
+        --rf-glass-edge: rgba(255, 255, 255, 0.65);
+        --rf-glass-blur: 22px;
+        --rf-glass-shadow: 0 18px 46px -30px var(--rf-shadow), 0 1px 0 0 var(--rf-glass-edge) inset;
+        --rf-glass-shadow-lg: 0 30px 70px -34px var(--rf-shadow), 0 1px 0 0 var(--rf-glass-edge) inset;
+        --rf-glass-active: color-mix(in srgb, var(--rf-accent) 14%, transparent);
     }
 
     :root.dark {
@@ -88,6 +111,18 @@
         --rf-shadow: rgba(0, 0, 0, 0.7);
 
         --rf-overlay: rgba(0, 0, 0, 0.6);
+
+        --rf-segment-thumb: var(--rf-fill-strong);
+
+        --rf-glass-bg: color-mix(in srgb, var(--rf-surface) 68%, transparent);
+        --rf-glass-bg-strong: color-mix(in srgb, var(--rf-surface) 84%, transparent);
+        --rf-glass-tint: color-mix(in srgb, var(--rf-accent) 9%, transparent);
+        --rf-glass-well: rgba(255, 255, 255, 0.05);
+        --rf-glass-border: rgba(255, 255, 255, 0.14);
+        --rf-glass-edge: rgba(255, 255, 255, 0.12);
+        --rf-glass-shadow: 0 22px 54px -30px rgba(0, 0, 0, 0.85), 0 1px 0 0 rgba(255, 255, 255, 0.09) inset;
+        --rf-glass-shadow-lg: 0 34px 80px -34px rgba(0, 0, 0, 0.9), 0 1px 0 0 rgba(255, 255, 255, 0.1) inset;
+        --rf-glass-active: color-mix(in srgb, var(--rf-accent) 16%, transparent);
     }
 
     ::selection {
@@ -101,6 +136,14 @@
     /* --- Body / layout --- */
     .fi-body {
         background-color: var(--rf-canvas) !important;
+        /* One ambient wash behind the content, iOS-style: the page has a
+           light source at the top instead of a flat fill. Static, no repaint. */
+        background-image: radial-gradient(
+            1100px 460px at 50% -12%,
+            color-mix(in srgb, var(--rf-accent) 7%, transparent),
+            transparent 72%
+        );
+        background-repeat: no-repeat;
         color: var(--rf-ink) !important;
         font-family: var(--font-family), ui-sans-serif, system-ui, sans-serif !important;
         -webkit-font-smoothing: antialiased;
@@ -117,17 +160,20 @@
     }
 
     /* ==========================================================
-       SIDEBAR
+       SIDEBAR — the mobile drawer is the same glass language as
+       the top bar: one floating sheet over dimmed content.
        ========================================================== */
     .fi-sidebar {
-        background: var(--rf-surface) !important;
-        border-right: 1px solid var(--rf-line) !important;
-        box-shadow: none !important;
+        background: var(--rf-glass-bg-strong) !important;
+        border-inline-end: 1px solid var(--rf-glass-border) !important;
+        box-shadow: var(--rf-glass-shadow-lg) !important;
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        backdrop-filter: blur(28px) saturate(180%);
     }
 
     .fi-sidebar-header {
-        background: var(--rf-surface) !important;
-        border-bottom: 1px solid var(--rf-line) !important;
+        background: transparent !important;
+        border-bottom: 1px solid var(--rf-glass-border) !important;
         box-shadow: none !important;
     }
 
@@ -138,19 +184,23 @@
     }
 
     .fi-sidebar-item-btn {
-        border-radius: var(--rf-r-sm) !important;
+        min-height: 44px !important;
+        border-radius: var(--rf-r-md) !important;
         transition:
             background-color var(--rf-micro) var(--rf-ease),
-            color var(--rf-micro) var(--rf-ease) !important;
+            color var(--rf-micro) var(--rf-ease),
+            box-shadow var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
         background: var(--rf-accent-soft) !important;
+        box-shadow: inset 0 1px 0 var(--rf-glass-edge) !important;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
         color: var(--rf-accent-strong) !important;
+        font-weight: 600 !important;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-grouped-border > .fi-sidebar-item-grouped-border-part {
@@ -212,67 +262,175 @@
     }
 
     /* ==========================================================
-       TOPBAR
+       TOPBAR — Liquid Glass
+       The bar is one floating material layer above the page. It stays
+       translucent (content scrolls under it) but is opaque enough that
+       the menu labels never depend on what happens to be behind them.
        ========================================================== */
+    .fi-topbar-ctn {
+        padding: 8px 12px 0;
+        /* Hide the sliver of content above the floating bar; below it the
+           bar's blur does the work. */
+        background: linear-gradient(to bottom, var(--rf-canvas) 0 8px, transparent 8px);
+        /* Vendor sets overflow-x: clip. Floating UI treats the sticky bar as a
+           clipping ancestor, sees no room below the trigger inside 74px, and
+           flips every menu above the bar (off-screen). The bar always fits at
+           desktop widths, so nothing needs to be clipped horizontally. */
+        overflow: visible !important;
+    }
+
     .fi-topbar {
-        background: var(--rf-header) !important;
-        border-bottom: 1px solid var(--rf-line) !important;
-        box-shadow: none !important;
+        min-height: 64px;
+        padding: 0 10px 0 14px;
+        border: 1px solid var(--rf-glass-border) !important;
+        border-radius: var(--rf-r-lg) !important;
         outline: none !important;
+        background-color: var(--rf-glass-bg) !important;
+        background-image:
+            linear-gradient(180deg, color-mix(in srgb, #fff 10%, transparent), transparent 46%),
+            linear-gradient(var(--rf-glass-tint), var(--rf-glass-tint)) !important;
+        box-shadow: var(--rf-glass-shadow) !important;
+        -webkit-backdrop-filter: blur(var(--rf-glass-blur)) saturate(180%);
+        backdrop-filter: blur(var(--rf-glass-blur)) saturate(180%);
+    }
+
+    /* Right cluster: round controls and a tighter rhythm so the bar reads as
+       one strip instead of a row of unrelated buttons. */
+    .fi-topbar .fi-topbar-end {
+        gap: 8px;
+    }
+
+    .fi-topbar .fi-icon-btn {
+        border-radius: var(--rf-r-pill) !important;
+    }
+
+    /* Phones pay for the floating inset in horizontal room, so keep it small. */
+    @media (max-width: 40rem) {
+        .fi-topbar-ctn {
+            padding: 6px 6px 0;
+        }
+
+        .fi-topbar {
+            padding-inline: 6px 8px;
+        }
     }
 
     .fi-body-has-topbar .fi-sidebar-header {
-        background: var(--rf-header) !important;
-        border-bottom: 1px solid var(--rf-line) !important;
+        background: transparent !important;
+        border-bottom: 1px solid var(--rf-glass-border) !important;
         box-shadow: none !important;
         outline: none !important;
     }
 
-    /* Top navigation: single-row bar — the brand never wraps and the menu
-       scrolls horizontally as a last resort instead of folding to a second row. */
+    /* Top navigation: one fixed row. The brand never wraps, and the group
+       strip keeps its natural width instead of folding to a second row. */
     .fi-topbar .fi-logo {
+        font-size: 18px !important;
+        font-weight: 600;
+        letter-spacing: -0.015em;
         white-space: nowrap;
     }
 
+    /* Text sits directly on the bar. The previous tinted capsule inside the
+       glass capsule read as a control inside a control; without it the bar is
+       one surface and the items are just labels on it. */
     .fi-topbar-nav-groups {
+        /* Natural width: the strip is a measured reference for Floating UI, so
+           it must not become a scroll container (the menu would flip above the
+           bar). The media query below tightens spacing on narrower desktops. */
+        flex: 0 0 auto;
         flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
+        gap: 2px;
+        margin-inline: 18px 12px;
+        padding: 0;
+        overflow: visible;
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    @media (min-width: 64rem) and (max-width: 74.999rem) {
+        .fi-topbar-nav-groups {
+            gap: 0;
+            margin-inline: 12px 8px;
+        }
+
+        .fi-topbar-nav-groups .fi-topbar-item-btn {
+            padding: 0 10px;
+        }
+
+        .fi-topbar-nav-groups .fi-topbar-item-btn .fi-topbar-item-label {
+            font-size: 13px;
+        }
+    }
+
+    /* The bar is a list of destinations, not a legend: every glyph is gone,
+       including the dropdown chevrons. The sidebar keeps its icons because the
+       mobile drawer is a scan list, but the topbar is words only. The menus
+       opened from it follow the same rule — rows stay text, so the bar and its
+       panels read as one menu instead of two visual languages. */
+    .fi-topbar-nav-groups .fi-topbar-item-icon,
+    .fi-topbar-nav-groups .fi-topbar-group-toggle-icon,
+    .fi-topbar-nav-groups .fi-dropdown-list-item > .fi-icon {
+        display: none !important;
     }
 
     /* Top navigation items. The base theme paints the active item with the same
        translucent fill as the hover state of every other item, so in the dark
        theme "where am I" and "what am I touching" look identical. The active item
-       gets its own persistent place-cue: accent wash + royal underline; hover
-       keeps the fill (added in the HOVER block). */
+       is a persistent accent pill with heavier label; hover (fine pointers only)
+       keeps a lighter fill so the two never match. */
     .fi-topbar-nav-groups .fi-topbar-item-btn {
         position: relative;
-        border-radius: var(--rf-r-sm) !important;
-        transition: background-color var(--rf-micro) var(--rf-ease) !important;
+        gap: 0;
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: var(--rf-r-pill) !important;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            color var(--rf-micro) var(--rf-ease),
+            box-shadow var(--rf-micro) var(--rf-ease),
+            transform var(--rf-micro) var(--rf-ease) !important;
     }
 
-    .fi-topbar-nav-groups .fi-topbar-item-btn::after {
-        content: "";
-        position: absolute;
-        inset-inline: 12px;
-        bottom: 2px;
-        height: 2px;
-        border-radius: var(--rf-r-xs);
-        background: var(--rf-accent);
-        transform: scaleX(0);
-        opacity: 0;
-        transition:
-            transform var(--rf-micro) var(--rf-ease),
-            opacity var(--rf-micro) var(--rf-ease);
+    .fi-topbar-nav-groups .fi-topbar-item-btn:active {
+        transform: scale(0.975);
+    }
+
+    /* Without a chevron, the open menu still needs to say which group owns it.
+       The trigger keeps the hover fill while its panel is open. */
+    .fi-topbar-nav-groups
+        .fi-topbar-item:not(.fi-active)
+        .fi-topbar-item-btn[aria-expanded="true"] {
+        background-color: color-mix(in srgb, var(--rf-ink) 8%, transparent) !important;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item-btn:focus-visible,
+    .fi-dropdown-list-item:focus-visible {
+        outline: 2px solid var(--rf-accent-strong) !important;
+        outline-offset: 2px !important;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item-btn .fi-topbar-item-label {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        white-space: nowrap;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item-btn > .fi-icon:not(.fi-color) {
+        color: var(--rf-ink-soft) !important;
+        transition: color var(--rf-micro) var(--rf-ease) !important;
     }
 
     .fi-topbar-nav-groups .fi-topbar-item.fi-active .fi-topbar-item-btn {
-        background: var(--rf-accent-soft) !important;
+        background-color: var(--rf-glass-active) !important;
+        background-image: none !important;
+        box-shadow: inset 0 1px 0 var(--rf-glass-edge) !important;
     }
 
-    .fi-topbar-nav-groups .fi-topbar-item.fi-active .fi-topbar-item-btn::after {
-        transform: scaleX(1);
-        opacity: 1;
+    .fi-topbar-nav-groups .fi-topbar-item.fi-active .fi-topbar-item-btn .fi-topbar-item-label {
+        font-weight: 600;
     }
 
     .fi-topbar-nav-groups .fi-topbar-item.fi-active :is(.fi-topbar-item-label, .fi-topbar-item-icon) {
@@ -320,7 +478,7 @@
         background: var(--rf-surface) !important;
         border: 1px solid var(--rf-line) !important;
         border-radius: var(--rf-r-lg) !important;
-        box-shadow: none !important;
+        box-shadow: inset 0 1px 0 var(--rf-glass-edge) !important;
         outline: none !important;
     }
 
@@ -419,11 +577,74 @@
     /* ==========================================================
        MODALS
        ========================================================== */
+    /* Sheets are the heaviest material. The overlay owns the blur (one
+       full-viewport pass); the window itself stays near-opaque glass, so
+       forms keep contrast and the window reads as a surface floating over
+       the page instead of a rectangle punched out of it. */
     .fi-modal-window {
-        background: var(--rf-surface) !important;
-        border: 1px solid var(--rf-line) !important;
+        background-color: var(--rf-glass-bg-strong) !important;
+        background-image:
+            linear-gradient(180deg, color-mix(in srgb, #fff 10%, transparent), transparent 42%),
+            linear-gradient(var(--rf-glass-tint), var(--rf-glass-tint)) !important;
+        border: 1px solid var(--rf-glass-border) !important;
         border-radius: var(--rf-r-xl) !important;
-        box-shadow: var(--rf-shadow-lg) !important;
+        box-shadow: var(--rf-glass-shadow-lg) !important;
+    }
+
+    /* One column, always. A modal is a short task, not a dashboard: a second
+       column splits the reading order and turns paired fields into two
+       competing starting points. Every schema grid inside a sheet collapses,
+       including nested ones and column-flow checkbox/radio groups. */
+    .fi-modal-window .fi-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .fi-modal-window .fi-grid.fi-grid-direction-col {
+        columns: 1 !important;
+    }
+
+    /* Wide sheets were sized for two-column forms. Now that the body is one
+       column, a 48–80rem dialog only stretches each input, so wide variants
+       are capped at a comfortable measure. Narrow confirmations keep their
+       own width, and slide-overs keep the drawer width. */
+    .fi-modal:not(.fi-modal-slide-over):not(.fi-width-screen)
+        > .fi-modal-window-ctn
+        > .fi-modal-window:is(
+            .fi-width-3xl,
+            .fi-width-4xl,
+            .fi-width-5xl,
+            .fi-width-6xl,
+            .fi-width-7xl
+        ) {
+        max-width: min(100%, var(--rf-modal-measure)) !important;
+    }
+
+    /* A sheet with a body gets a hairline under its title, and a sheet with
+       actions gets one above its footer. Confirmations without either stay a
+       single uninterrupted block. */
+    .fi-modal-window-has-content > .fi-modal-header {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--rf-line);
+    }
+
+    .fi-modal-window-has-footer > .fi-modal-footer {
+        padding-block: 14px !important;
+        border-top: 1px solid var(--rf-line);
+        background: color-mix(in srgb, var(--rf-fill) 40%, transparent);
+    }
+
+    /* The tinted footer must end on the window radius, not on a square. */
+    .fi-modal:not(.fi-modal-slide-over)
+        > .fi-modal-window-ctn
+        > .fi-modal-window
+        > .fi-modal-footer {
+        border-end-start-radius: calc(var(--rf-r-xl) - 1px);
+        border-end-end-radius: calc(var(--rf-r-xl) - 1px);
+    }
+
+    .fi-modal-close-btn {
+        border-radius: var(--rf-r-pill) !important;
+        background: var(--rf-glass-well) !important;
     }
 
     .fi-modal.fi-modal-slide-over.fi-modal-slide-over-from-end > .fi-modal-window-ctn > .fi-modal-window {
@@ -436,8 +657,8 @@
 
     .fi-modal-close-overlay {
         background: var(--rf-overlay) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        -webkit-backdrop-filter: blur(10px) saturate(120%);
+        backdrop-filter: blur(10px) saturate(120%);
     }
 
     .fi-modal-heading {
@@ -460,22 +681,97 @@
     /* ==========================================================
        DROPDOWNS
        ========================================================== */
+    /* Menus are the heavy glass material: they sit over tables and forms,
+       so they need more body than the bar to keep every row legible. */
     .fi-dropdown-panel {
-        background: var(--rf-surface) !important;
-        border: 1px solid var(--rf-line) !important;
-        border-radius: var(--rf-r-md) !important;
-        box-shadow: var(--rf-shadow-md) !important;
+        border: 1px solid var(--rf-glass-border) !important;
+        border-radius: var(--rf-r-lg) !important;
+        background-color: var(--rf-glass-bg-strong) !important;
+        background-image:
+            linear-gradient(180deg, color-mix(in srgb, #fff 8%, transparent), transparent 40%),
+            linear-gradient(var(--rf-glass-tint), var(--rf-glass-tint)) !important;
+        box-shadow: var(--rf-glass-shadow-lg) !important;
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        backdrop-filter: blur(30px) saturate(180%);
+        transform-origin: top center;
+        will-change: transform;
     }
 
-    .fi-dropdown-panel.fi-transition-enter,
-    .fi-dropdown-panel.fi-transition-leave {
-        transition-duration: var(--rf-micro) !important;
-        transition-timing-function: var(--rf-ease) !important;
+    /* Filament already fades the panel through fi-opacity-0; add the scale
+       and rise that make it read as a surface arriving, not a rectangle
+       blinking on. */
+    .fi-dropdown-panel {
+        transition:
+            opacity var(--rf-micro) var(--rf-ease) !important,
+            transform var(--rf-micro) var(--rf-ease) !important;
     }
 
+    .fi-dropdown-panel.fi-opacity-0 {
+        transform: translateY(-4px) scale(0.98);
+    }
+
+    .fi-dropdown-list {
+        gap: 2px !important;
+        padding: 5px !important;
+    }
+
+    /* Grouped sections (clusters vs. direct links) get a hairline so the eye
+       reads them as blocks instead of one long column. */
+    .fi-dropdown-list + .fi-dropdown-list {
+        margin-top: 1px;
+        border-top: 1px solid var(--rf-glass-border);
+        padding-top: 6px !important;
+    }
+
+    .fi-dropdown-list-item,
     .fi-dropdown-list-item-btn {
-        border-radius: var(--rf-r-xs) !important;
-        transition: background-color var(--rf-micro) var(--rf-ease) !important;
+        min-height: 44px;
+        padding: 8px 10px !important;
+        gap: 11px !important;
+        border-radius: var(--rf-r-md) !important;
+        transition:
+            background-color var(--rf-micro) var(--rf-ease),
+            color var(--rf-micro) var(--rf-ease) !important;
+    }
+
+    .fi-dropdown-list-item-label {
+        font-size: 14px !important;
+        font-weight: 500;
+        letter-spacing: 0.005em;
+    }
+
+    /* Icon tiles give menu rows the iOS "list with glyphs" rhythm and keep
+       long Russian labels optically aligned. */
+    .fi-dropdown-list-item > .fi-icon {
+        box-sizing: content-box;
+        width: 18px;
+        height: 18px;
+        padding: 4px;
+        border-radius: var(--rf-r-sm);
+        background: var(--rf-glass-well);
+    }
+
+    /* Keep semantic icon colors (danger, warning, primary) intact. */
+    .fi-dropdown-list-item > .fi-icon:not(.fi-color) {
+        color: var(--rf-ink-soft) !important;
+    }
+
+    .fi-dropdown-list-item.fi-selected,
+    .fi-dropdown-list-item[aria-current="page"] {
+        background: var(--rf-glass-active) !important;
+        box-shadow: inset 0 1px 0 var(--rf-glass-edge) !important;
+    }
+
+    .fi-dropdown-list-item.fi-selected > .fi-icon,
+    .fi-dropdown-list-item[aria-current="page"] > .fi-icon {
+        background: transparent;
+        color: var(--rf-accent-strong) !important;
+    }
+
+    .fi-dropdown-list-item.fi-selected .fi-dropdown-list-item-label,
+    .fi-dropdown-list-item[aria-current="page"] .fi-dropdown-list-item-label {
+        color: var(--rf-accent-strong) !important;
+        font-weight: 600;
     }
 
     .fi-dropdown-header {
@@ -597,28 +893,37 @@
         box-shadow: none !important;
     }
 
-    /* Segmented controls (dashboard period, grouped toggles) keep square
-       interior corners inside one hairline shell instead of pill-on-pill. */
+    /* Segmented controls (dashboard period, grouped toggles) follow the iOS
+       control: one quiet well with a raised thumb, not a row of boxed buttons.
+       The thumb carries the only shadow, so the whole group reads as a single
+       object and the selected segment as the part currently lifted. */
     .fi-btn-group {
-        border-radius: var(--rf-r-sm) !important;
-        box-shadow: 0 0 0 1px var(--rf-line) !important;
+        display: inline-flex !important;
+        gap: 2px !important;
+        padding: 3px !important;
+        border-radius: var(--rf-r-pill) !important;
+        background: var(--rf-fill) !important;
+        box-shadow:
+            inset 0 0 0 1px var(--rf-line),
+            inset 0 1px 0 var(--rf-glass-edge) !important;
     }
 
     .fi-btn-group > .fi-btn {
-        border-radius: 0 !important;
-        flex: 1 1 auto;
+        flex: 0 0 auto !important;
         white-space: nowrap;
-        padding-inline: 12px !important;
+        min-height: 32px;
+        padding-inline: 14px !important;
+        margin-inline-end: 0 !important;
+        border: none !important;
+        border-radius: var(--rf-r-pill) !important;
+        background: transparent !important;
+        color: var(--rf-ink-soft) !important;
+        box-shadow: none !important;
     }
 
-    .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn) {
-        border-start-start-radius: var(--rf-r-sm) !important;
-        border-end-start-radius: var(--rf-r-sm) !important;
-    }
-
-    .fi-btn-group > .fi-btn:nth-last-child(1 of .fi-btn) {
-        border-start-end-radius: var(--rf-r-sm) !important;
-        border-end-end-radius: var(--rf-r-sm) !important;
+    .fi-btn-group > .fi-btn:hover {
+        background: color-mix(in srgb, var(--rf-ink) 6%, transparent) !important;
+        color: var(--rf-ink) !important;
     }
 
     .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input + .fi-btn {
@@ -626,9 +931,39 @@
         color: var(--rf-ink) !important;
     }
 
-    .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input:checked + .fi-btn {
-        background: var(--rf-accent-soft) !important;
-        color: var(--rf-accent-strong) !important;
+    .fi-fo-toggle-buttons.fi-btn-group .fi-fo-toggle-buttons-input + .fi-btn {
+        background: transparent !important;
+        color: var(--rf-ink-soft) !important;
+        box-shadow: none !important;
+    }
+
+    .fi-fo-toggle-buttons .fi-fo-toggle-buttons-input:checked + .fi-btn,
+    .fi-fo-toggle-buttons.fi-btn-group .fi-fo-toggle-buttons-input:checked + .fi-btn {
+        background: var(--rf-segment-thumb) !important;
+        color: var(--rf-ink) !important;
+        font-weight: 600;
+        box-shadow:
+            inset 0 1px 0 var(--rf-glass-edge),
+            0 1px 3px color-mix(in srgb, var(--rf-shadow) 40%, transparent) !important;
+    }
+
+    /* Five period presets do not fit 375px at full padding; let the well
+       scroll instead of pushing the page wider. The scrollbar stays hidden —
+       the thumb and the clipped edge already show there is more to the right. */
+    @media (max-width: 40rem) {
+        .fi-btn-group {
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .fi-btn-group::-webkit-scrollbar {
+            display: none;
+        }
+
+        .fi-btn-group > .fi-btn {
+            padding-inline: 11px !important;
+        }
     }
 
     .fi-icon-btn {
@@ -653,11 +988,19 @@
     /* ==========================================================
        NOTIFICATIONS
        ========================================================== */
+    /* Banners are transient layers over content, so they take the menu
+       material: translucent enough to sit above the page, opaque enough for
+       the title and body to stay at full contrast. */
     .fi-no-notification:not(.fi-inline) {
-        background: var(--rf-surface) !important;
-        border: 1px solid var(--rf-line) !important;
+        background-color: var(--rf-glass-bg-strong) !important;
+        background-image:
+            linear-gradient(180deg, color-mix(in srgb, #fff 8%, transparent), transparent 40%),
+            linear-gradient(var(--rf-glass-tint), var(--rf-glass-tint)) !important;
+        border: 1px solid var(--rf-glass-border) !important;
         border-radius: var(--rf-r-md) !important;
-        box-shadow: var(--rf-shadow-md) !important;
+        box-shadow: var(--rf-glass-shadow-lg) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
     }
 
     .fi-no-notification .fi-no-notification-title {
@@ -810,11 +1153,18 @@
         background: transparent !important;
     }
 
+    /* Global search is a menu, so it takes the same heavy glass as the
+       dropdowns instead of a solid card — one material for every overlay. */
     .fi-global-search-results-ctn {
-        background: var(--rf-surface) !important;
-        border: 1px solid var(--rf-line) !important;
+        background-color: var(--rf-glass-bg-strong) !important;
+        background-image:
+            linear-gradient(180deg, color-mix(in srgb, #fff 8%, transparent), transparent 40%),
+            linear-gradient(var(--rf-glass-tint), var(--rf-glass-tint)) !important;
+        border: 1px solid var(--rf-glass-border) !important;
         border-radius: var(--rf-r-lg) !important;
-        box-shadow: var(--rf-shadow-lg) !important;
+        box-shadow: var(--rf-glass-shadow-lg) !important;
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        backdrop-filter: blur(30px) saturate(180%);
     }
 
     .fi-global-search-results {
@@ -1002,8 +1352,8 @@
        ========================================================== */
     .fi-sidebar-close-overlay {
         background: var(--rf-overlay) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        -webkit-backdrop-filter: blur(8px) saturate(120%);
+        backdrop-filter: blur(8px) saturate(120%);
     }
 
     /* ==========================================================
@@ -1099,7 +1449,7 @@
     @media (hover: hover) and (pointer: fine) {
         .fi-topbar-nav-groups .fi-topbar-item:not(.fi-active) > .fi-topbar-item-btn:hover,
         .fi-topbar-nav-groups .fi-topbar-item:not(.fi-active) > .fi-topbar-item-btn:focus-visible {
-            background: var(--rf-fill) !important;
+            background: color-mix(in srgb, var(--rf-ink) 8%, transparent) !important;
         }
 
         .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
@@ -1122,6 +1472,8 @@
             background: var(--rf-fill) !important;
         }
 
+        .fi-dropdown-list-item:not(.fi-selected):not([aria-current="page"]):hover,
+        .fi-dropdown-list-item:not(.fi-selected):not([aria-current="page"]):focus-visible,
         .fi-dropdown-list-item-btn:hover,
         .fi-dropdown-list-item-btn:focus-visible {
             background: var(--rf-fill) !important;
@@ -1169,6 +1521,69 @@
 }
 
 /* ============================================================
+   Glass fallbacks — the material never outranks legibility.
+   ============================================================ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .fi-topbar,
+    .fi-dropdown-panel,
+    .fi-sidebar,
+    .fi-modal-window,
+    .fi-no-notification,
+    .fi-global-search-results-ctn {
+        background: var(--rf-surface) !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .fi-topbar,
+    .fi-dropdown-panel,
+    .fi-sidebar,
+    .fi-modal-window,
+    .fi-no-notification,
+    .fi-global-search-results-ctn {
+        background: var(--rf-surface) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .fi-modal-close-overlay,
+    .fi-sidebar-close-overlay {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .fi-topbar,
+    .fi-dropdown-panel,
+    .fi-sidebar,
+    .fi-modal-window,
+    .fi-no-notification,
+    .fi-global-search-results-ctn {
+        background: var(--rf-surface) !important;
+        border-color: var(--rf-ink-soft) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .fi-modal-close-overlay,
+    .fi-sidebar-close-overlay {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .fi-modal-window-has-content > .fi-modal-header,
+    .fi-modal-window-has-footer > .fi-modal-footer {
+        border-color: var(--rf-ink-soft) !important;
+    }
+
+    .fi-topbar-nav-groups .fi-topbar-item.fi-active .fi-topbar-item-btn {
+        outline: 2px solid var(--rf-accent-strong);
+        outline-offset: -2px;
+    }
+}
+
+/* ============================================================
    Reduced motion — collapse durations, drop transform feedback.
    Mirrors the frontend contract: gentler, not less legible.
    ============================================================ */
@@ -1184,7 +1599,12 @@
     }
 
     .fi-btn:active,
-    .fi-icon-btn:active {
+    .fi-icon-btn:active,
+    .fi-topbar-nav-groups .fi-topbar-item-btn:active {
+        transform: none !important;
+    }
+
+    .fi-dropdown-panel.fi-opacity-0 {
         transform: none !important;
     }
 }

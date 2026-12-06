@@ -97,7 +97,7 @@ final class StockItemsTable
                 TernaryFilter::make('low_stock')
                     ->label(__('inventory::stock.filters.low_stock'))
                     ->queries(
-                        true: fn (Builder $query): Builder => $query->lowStock(),
+                        true: self::lowStock(...),
                         false: fn (Builder $query): Builder => $query->where(fn (Builder $q) => $q->whereNull('low_stock_threshold')->orWhereColumn('available', '>', 'low_stock_threshold')),
                         blank: fn (Builder $query): Builder => $query,
                     ),
@@ -157,5 +157,14 @@ final class StockItemsTable
             ->emptyStateHeading(__('inventory::stock.empty.heading'))
             ->emptyStateDescription(__('inventory::stock.empty.description'))
             ->emptyStateActions([ReceiveStockAction::make()]);
+    }
+
+    /**
+     * @param  Builder<StockItem>  $query
+     * @return Builder<StockItem>
+     */
+    private static function lowStock(Builder $query): Builder
+    {
+        return $query->lowStock();
     }
 }

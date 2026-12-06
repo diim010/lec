@@ -35,7 +35,7 @@ final readonly class CatalogHealthSnapshot
                 'count(*) as total, count(*) filter (where status = ?) as active, count(*) filter (where status = ?) as drafts',
                 [ProductStatus::Active->value, ProductStatus::Draft->value],
             )
-            ->first();
+            ->sole();
 
         $locales = app(LocaleProvider::class);
         $missingLocale = collect($locales->active())

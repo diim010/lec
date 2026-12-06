@@ -31,7 +31,7 @@ final class StockItemLocks
 
     /**
      * @param  list<array{0: int, 1: int}>  $pairs  [warehouse id, variant id]
-     * @return Collection<int, StockItem> locked, keyed by "warehouse:variant"
+     * @return Collection<string, StockItem> locked, keyed by "warehouse:variant"
      */
     public function lockPairs(array $pairs): Collection
     {

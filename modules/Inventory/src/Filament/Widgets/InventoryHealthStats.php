@@ -31,7 +31,7 @@ final class InventoryHealthStats extends StatsOverviewWidget
 
     protected int|array|null $columns = 2;
 
-    protected function getHeading(): ?string
+    protected function getHeading(): string
     {
         return __('inventory::dashboard.heading');
     }
@@ -41,7 +41,7 @@ final class InventoryHealthStats extends StatsOverviewWidget
         return 'inventory.health';
     }
 
-    public static function dashboardPermission(): ?string
+    public static function dashboardPermission(): string
     {
         return 'inventory.stock.view';
     }
@@ -85,7 +85,7 @@ final class InventoryHealthStats extends StatsOverviewWidget
                 ->description(__('inventory::dashboard.movements_description', ['days' => $this->period()->days()]))
                 ->icon(Heroicon::OutlinedArrowsRightLeft)
                 ->color('info')
-                ->chart($health->movementsPerBucket)
+                ->chart(array_map(fn (int $count): float => (float) $count, $health->movementsPerBucket))
                 ->chartColor('info')
                 ->url(StockMovementResource::getUrl('index')),
         ];

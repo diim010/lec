@@ -129,8 +129,11 @@ final class StockOperationController
 
     private function variantId(string $sku): int
     {
-        return $this->catalog->findVariantBySku($sku)?->id
-            ?? throw ValidationException::withMessages(['sku' => [__('inventory::errors.unknown_variant')]]);
+        $variant = $this->catalog->findVariantBySku($sku);
+
+        return $variant === null
+            ? throw ValidationException::withMessages(['sku' => [__('inventory::errors.unknown_variant')]])
+            : $variant->id;
     }
 
     /**

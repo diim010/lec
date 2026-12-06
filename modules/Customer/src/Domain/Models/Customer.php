@@ -30,6 +30,12 @@ use Spatie\Activitylog\Support\LogOptions;
 /**
  * Customer aggregate root. `user_id` links to an Identity user by id only (NULL = guest / offline customer).
  * Anonymized customers keep their ids so orders and invoices stay intact, but hold no personal data.
+ *
+ * @property int $total Aggregate row count selected by the dashboard snapshot query.
+ * @property int $persons Aggregate person count selected by the dashboard snapshot query.
+ * @property int $businesses Aggregate business count selected by the dashboard snapshot query.
+ * @property int $marketing Aggregate marketing-opt-in count selected by the dashboard snapshot query.
+ * @property int $aggregate Aggregate count selected by the grouped dashboard query.
  */
 #[Fillable(['user_id', 'group_id', 'type', 'email', 'first_name', 'last_name', 'phone', 'locale', 'currency', 'tax_id', 'birth_date', 'accepts_marketing', 'is_active', 'notes'])]
 final class Customer extends Model

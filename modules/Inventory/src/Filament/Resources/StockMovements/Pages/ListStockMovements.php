@@ -16,6 +16,10 @@ final class ListStockMovements extends ListRecords
 {
     protected static string $resource = StockMovementResource::class;
 
+    /**
+     * @param  Builder<StockMovement>  $query
+     * @return Paginator<int, StockMovement>|CursorPaginator<int, StockMovement>
+     */
     protected function paginateTableQuery(Builder $query): Paginator|CursorPaginator
     {
         $page = parent::paginateTableQuery($query);

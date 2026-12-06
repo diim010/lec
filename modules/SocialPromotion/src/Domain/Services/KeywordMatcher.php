@@ -17,7 +17,7 @@ final class KeywordMatcher
 {
     public static function normalize(string $phrase): string
     {
-        $normalized = Normalizer::normalize($phrase, Normalizer::FORM_KC);
+        $normalized = Normalizer::normalize($phrase, Normalizer::FORM_D);
 
         if ($normalized === false) {
             return '';
@@ -115,7 +115,7 @@ final class KeywordMatcher
      */
     private function containsSequence(array $haystack, array $needle): bool
     {
-        if ($needle === []) {
+        if ($needle === [] || count($needle) > count($haystack)) {
             return false;
         }
 

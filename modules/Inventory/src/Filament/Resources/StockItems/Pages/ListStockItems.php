@@ -38,8 +38,8 @@ final class ListStockItems extends ListRecords
             'all' => Tab::make(__('inventory::stock.tabs.all')),
             'low' => Tab::make(__('inventory::stock.tabs.low'))
                 ->icon(Heroicon::OutlinedExclamationTriangle)
-                ->badge(fn (): int => $count(fn (Builder $q) => $q->lowStock()))->badgeColor('danger')->deferBadge()
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query->lowStock()),
+                ->badge(fn (): int => $count(self::lowStock(...)))->badgeColor('danger')->deferBadge()
+                ->modifyQueryUsing(self::lowStock(...)),
             'out' => Tab::make(__('inventory::stock.tabs.out'))
                 ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('available', '<=', 0)),
             'negative' => Tab::make(__('inventory::stock.tabs.negative'))
@@ -52,6 +52,9 @@ final class ListStockItems extends ListRecords
 
     /**
      * Product names come from the catalog contract: fetch them for the whole page at once.
+     *
+     * @param  Builder<StockItem>  $query
+     * @return Paginator<int, StockItem>|CursorPaginator<int, StockItem>
      */
     protected function paginateTableQuery(Builder $query): Paginator|CursorPaginator
     {
@@ -60,5 +63,14 @@ final class ListStockItems extends ListRecords
         StockLookups::preloadVariantNames(collect($page->items())->map(fn (StockItem $item): int => $item->variant_id)->all());
 
         return $page;
+    }
+
+    /**
+     * @param  Builder<StockItem>  $query
+     * @return Builder<StockItem>
+     */
+    private static function lowStock(Builder $query): Builder
+    {
+        return $query->lowStock();
     }
 }

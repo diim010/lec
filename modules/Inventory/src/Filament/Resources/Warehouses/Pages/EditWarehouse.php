@@ -43,6 +43,8 @@ final class EditWarehouse extends EditRecord
             Notification::make()->danger()->title($e->getMessage())->send();
 
             $this->halt();
+
+            throw $e;
         }
     }
 }

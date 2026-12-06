@@ -98,6 +98,8 @@ final class ProductPricesPanel extends Component implements HasActions, HasSchem
 
     /**
      * Variant labels of the page in one batch instead of per row.
+     *
+     * @return Collection<int, Price>|Paginator<int, Price>|CursorPaginator<int, Price>
      */
     public function getTableRecords(): Collection|Paginator|CursorPaginator
     {
@@ -159,8 +161,10 @@ final class ProductPricesPanel extends Component implements HasActions, HasSchem
      */
     private function save(Action $action, ?Price $price, array $data): Price
     {
-        $list = PriceList::query()->findOrFail((int) ($price?->price_list_id ?? $data['price_list_id']));
-        $variantId = (int) ($price?->variant_id ?? $data['variant_id']);
+        $listId = $price === null ? $data['price_list_id'] : $price->price_list_id;
+        $variantId = $price === null ? $data['variant_id'] : $price->variant_id;
+
+        $list = PriceList::query()->findOrFail((int) $listId);
 
         // The picker is limited to this product's variants, but the request is user input: enforce it.
         abort_unless(in_array($variantId, $this->variantIds(), true), 403);

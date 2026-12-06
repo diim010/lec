@@ -44,6 +44,15 @@ final class ActivityResource extends Resource
         return __('identity::activity.plural');
     }
 
+    /**
+     * Filament title-cases the plural model label by default, which turns
+     * Russian menu copy into "Журнал Аудита". The menu uses sentence case.
+     */
+    public static function getNavigationLabel(): string
+    {
+        return __('identity::activity.plural');
+    }
+
     public static function infolist(Schema $schema): Schema
     {
         return $schema->columns(2)->components([

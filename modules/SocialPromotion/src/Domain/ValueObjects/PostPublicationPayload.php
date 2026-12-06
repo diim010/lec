@@ -22,6 +22,7 @@ final readonly class PostPublicationPayload
         public string $caption,
         public array $media,
         public array $utm,
+        public ?string $linkUrl,
         public ?string $scheduledAt,
     ) {}
 }

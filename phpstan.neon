@@ -14,4 +14,3 @@ parameters:
     parseModelCastsMethod: true
     ignoreErrors:
         - identifier: missingType.iterableValue
-        - identifier: trait.unused

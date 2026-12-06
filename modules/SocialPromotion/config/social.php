@@ -9,14 +9,14 @@ return [
      */
     'allowed_hosts' => array_values(array_filter(array_map(
         static fn (string $host): string => strtolower(trim($host)),
-        explode(',', (string) env('SOCIAL_ALLOWED_HOSTS', '')),
+        explode(',', (string) (getenv('SOCIAL_ALLOWED_HOSTS') ?: 'example.test,localhost')),
     ))),
 
-    'kill_switch' => (bool) env('SOCIAL_KILL_SWITCH', false),
+    'kill_switch' => filter_var(getenv('SOCIAL_KILL_SWITCH') ?: false, FILTER_VALIDATE_BOOLEAN),
 
-    'self_approval' => (bool) env('SOCIAL_SELF_APPROVAL', false),
+    'self_approval' => filter_var(getenv('SOCIAL_SELF_APPROVAL') ?: false, FILTER_VALIDATE_BOOLEAN),
 
-    'click_retention_days' => (int) env('SOCIAL_CLICK_RETENTION_DAYS', 30),
+    'click_retention_days' => max(1, (int) (getenv('SOCIAL_CLICK_RETENTION_DAYS') ?: 30)),
 
-    'default_locale' => (string) env('SOCIAL_DEFAULT_LOCALE', 'en'),
+    'default_locale' => (string) (getenv('SOCIAL_DEFAULT_LOCALE') ?: 'en'),
 ];

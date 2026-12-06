@@ -29,7 +29,7 @@ final class CatalogHealthStats extends StatsOverviewWidget
 
     protected int|array|null $columns = 2;
 
-    protected function getHeading(): ?string
+    protected function getHeading(): string
     {
         return __('catalog::dashboard.heading');
     }
@@ -39,7 +39,7 @@ final class CatalogHealthStats extends StatsOverviewWidget
         return 'catalog.health';
     }
 
-    public static function dashboardPermission(): ?string
+    public static function dashboardPermission(): string
     {
         return 'catalog.products.view';
     }
@@ -58,7 +58,7 @@ final class CatalogHealthStats extends StatsOverviewWidget
                 ->description(__('catalog::dashboard.total_description', ['added' => $format($health->added)]))
                 ->icon(Heroicon::OutlinedCube)
                 ->color('primary')
-                ->chart($health->newPerBucket)
+                ->chart(array_map(fn (int $count): float => (float) $count, $health->newPerBucket))
                 ->chartColor('primary')
                 ->url($index),
 

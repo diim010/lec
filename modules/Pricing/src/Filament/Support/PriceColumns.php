@@ -46,7 +46,11 @@ final class PriceColumns
                 )),
             TextColumn::make('variant_name')
                 ->label(__('pricing::prices.fields.variant'))
-                ->state(fn (Price $record): ?string => PricingLookups::label(app(VariantLookup::class)->find($record->variant_id)?->name ?? [], ''))
+                ->state(function (Price $record): string {
+                    $variant = app(VariantLookup::class)->find($record->variant_id);
+
+                    return PricingLookups::label($variant === null ? [] : $variant->name, '');
+                })
                 ->limit(40)
                 ->toggleable(isToggledHiddenByDefault: ! $withList),
         ];
@@ -82,7 +86,7 @@ final class PriceColumns
             ->extraInputAttributes(['inputmode' => 'decimal', 'style' => 'text-align:end;min-width:7rem'])
             ->suffix(fn (Price $record): string => $record->currency)
             ->getStateUsing(fn (Price $record): ?string => $record->{$attribute}?->decimal())
-            ->rules(array_filter([$required ? 'required' : 'nullable', 'regex:/^\d{1,13}([.,]\d{1,4})?$/']))
+            ->rules([$required ? 'required' : 'nullable', 'regex:/^\d{1,13}([.,]\d{1,4})?$/'])
             ->disabled(fn (Price $record): bool => ! Gate::allows('update', $record))
             ->updateStateUsing(function (Price $record, ?string $state) use ($attribute): ?string {
                 Gate::authorize('update', $record);

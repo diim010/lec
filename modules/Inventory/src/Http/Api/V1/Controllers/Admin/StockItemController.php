@@ -33,13 +33,22 @@ final class StockItemController extends CrudController
             AllowedFilter::callback('warehouse', fn (Builder $query, mixed $value) => $query->whereHas('warehouse', fn (Builder $q) => $q->whereIn('public_id', Filters::strings($value)))),
             AllowedFilter::callback('sku', fn (Builder $query, mixed $value) => ($term = Filters::string($value)) === null ? $query : $query->where('sku', 'ilike', Filters::contains($term))),
             AllowedFilter::callback('variant_id', fn (Builder $query, mixed $value) => $query->whereIn('variant_id', array_map('intval', array_filter(Filters::strings($value), 'ctype_digit')))),
-            AllowedFilter::callback('low', fn (Builder $query, mixed $value) => match (Filters::boolean($value)) {
-                true => $query->lowStock(),
-                false => $query->where(fn (Builder $q) => $q->whereNull('low_stock_threshold')->orWhereColumn('available', '>', 'low_stock_threshold')),
-                null => $query,
-            }),
+            AllowedFilter::callback('low', self::filterLow(...)),
             AllowedFilter::callback('backorder_policy', fn (Builder $query, mixed $value) => $query->whereIn('backorder_policy', array_filter(Filters::strings($value), fn (string $v): bool => BackorderPolicy::tryFrom($v) !== null))),
         ];
+    }
+
+    /**
+     * @param  Builder<StockItem>  $query
+     * @return Builder<StockItem>
+     */
+    private static function filterLow(Builder $query, mixed $value): Builder
+    {
+        return match (Filters::boolean($value)) {
+            true => $query->lowStock(),
+            false => $query->where(fn (Builder $q) => $q->whereNull('low_stock_threshold')->orWhereColumn('available', '>', 'low_stock_threshold')),
+            null => $query,
+        };
     }
 
     protected function sorts(): array

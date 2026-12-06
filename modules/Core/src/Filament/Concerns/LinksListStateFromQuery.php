@@ -26,7 +26,7 @@ trait LinksListStateFromQuery
 
         $search = request()->query('search');
 
-        if (is_string($search) && trim($search) !== '' && property_exists($this, 'tableSearch')) {
+        if (is_string($search) && trim($search) !== '') {
             $this->tableSearch = trim($search);
         }
     }

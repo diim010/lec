@@ -31,7 +31,7 @@ final class CustomerHealthStats extends StatsOverviewWidget
 
     protected int|array|null $columns = 2;
 
-    protected function getHeading(): ?string
+    protected function getHeading(): string
     {
         return __('customer::dashboard.heading');
     }
@@ -41,7 +41,7 @@ final class CustomerHealthStats extends StatsOverviewWidget
         return 'customer.health';
     }
 
-    public static function dashboardPermission(): ?string
+    public static function dashboardPermission(): string
     {
         return 'customer.customers.view';
     }
@@ -70,7 +70,7 @@ final class CustomerHealthStats extends StatsOverviewWidget
                 ]))
                 ->icon(Heroicon::OutlinedUsers)
                 ->color('primary')
-                ->chart($customers->newPerBucket)
+                ->chart(array_map(fn (int $count): float => (float) $count, $customers->newPerBucket))
                 ->chartColor('primary')
                 ->url($index),
 

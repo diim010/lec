@@ -1,6 +1,6 @@
 {
     "name": "SocialPromotion",
-    "description": "Управляемая публикация контента в социальные каналы",
+    "description": "Продвижение в социальных сетях: каналы, медиа, блог, аудитории, ключевые слова и охваты",
     "version": "0.1.0",
     "provider": "Modules\\SocialPromotion\\Providers\\SocialPromotionServiceProvider",
     "depends_on": [

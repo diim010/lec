@@ -49,6 +49,15 @@ final class TenantResource extends Resource
         return __('tenancy::tenants.plural');
     }
 
+    /**
+     * Filament title-cases the plural model label by default, which turns
+     * Russian menu copy into "Тенанты И Субдомены". The menu uses sentence case.
+     */
+    public static function getNavigationLabel(): string
+    {
+        return __('tenancy::tenants.plural');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

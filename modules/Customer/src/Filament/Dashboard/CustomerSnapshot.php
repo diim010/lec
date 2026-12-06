@@ -37,7 +37,7 @@ final readonly class CustomerSnapshot
                  count(*) filter (where accepts_marketing) as marketing',
                 [CustomerType::Person->value, CustomerType::Business->value],
             )
-            ->first();
+            ->sole();
 
         $previous = $period->previous();
 
@@ -66,7 +66,7 @@ final readonly class CustomerSnapshot
             ->orderByDesc('aggregate')
             ->get()
             ->map(fn (Customer $row): array => [
-                'label' => trim((string) ($row->group?->name ?? '')) ?: __('customer::dashboard.no_group'),
+                'label' => trim((string) ($row->group->name ?? '')) ?: __('customer::dashboard.no_group'),
                 'count' => (int) $row->aggregate,
             ])
             ->values()

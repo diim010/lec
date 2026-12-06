@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Customer\Filament\Widgets;
 
 use Filament\Widgets\ChartWidget;
-use Illuminate\Contracts\Support\Htmlable;
 use Modules\Core\Filament\Dashboard\AuthorizesDashboardWidget;
 use Modules\Customer\Filament\Dashboard\CustomerSnapshot;
 
@@ -26,12 +25,12 @@ final class CustomerMixChart extends ChartWidget
     /** @var list<array{label: string, count: int}>|null */
     private ?array $groups = null;
 
-    public function getHeading(): string|Htmlable|null
+    public function getHeading(): string
     {
         return __('customer::dashboard.groups_heading');
     }
 
-    public function getDescription(): string|Htmlable|null
+    public function getDescription(): string
     {
         return __('customer::dashboard.groups_description');
     }
@@ -41,7 +40,7 @@ final class CustomerMixChart extends ChartWidget
         return 'customer.mix';
     }
 
-    public static function dashboardPermission(): ?string
+    public static function dashboardPermission(): string
     {
         return 'customer.customers.view';
     }
@@ -103,19 +102,19 @@ final class CustomerMixChart extends ChartWidget
         return $this->groups() === [];
     }
 
-    public function getChartAssistiveContent(): string|Htmlable|null
+    public function getChartAssistiveContent(): string
     {
         return collect($this->groups())
             ->map(fn (array $group): string => $group['label'].': '.$group['count'])
             ->implode('; ');
     }
 
-    public function getEmptyStateHeading(): string|Htmlable
+    public function getEmptyStateHeading(): string
     {
         return __('customer::dashboard.groups_empty_heading');
     }
 
-    public function getEmptyStateDescription(): string|Htmlable|null
+    public function getEmptyStateDescription(): string
     {
         return __('customer::dashboard.groups_empty_description');
     }
