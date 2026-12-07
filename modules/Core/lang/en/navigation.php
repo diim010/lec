@@ -6,6 +6,7 @@ return [
         'commerce' => 'Commerce',
         'erp' => 'Operations',
         'system' => 'System',
+        'knowledge_base' => 'Knowledge Base',
     ],
     'clusters' => [
         'catalog' => 'Catalog',

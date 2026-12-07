@@ -19,6 +19,7 @@ enum NavigationGroup: string implements Collapsible, HasLabel
     case Commerce = 'commerce';
     case Erp = 'erp';
     case System = 'system';
+    case KnowledgeBase = 'knowledge_base';
 
     public function getLabel(): string
     {

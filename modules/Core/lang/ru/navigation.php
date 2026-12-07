@@ -6,6 +6,7 @@ return [
         'commerce' => 'Коммерция',
         'erp' => 'Учёт',
         'system' => 'Система',
+        'knowledge_base' => 'База знаний',
     ],
     'clusters' => [
         'catalog' => 'Каталог',
